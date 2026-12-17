@@ -1,0 +1,21 @@
+#VALIDAR CONTRASEÑA
+
+#DEFINIR UNA CONTRASEÑA
+password = "Igro123"
+
+#SOLICITAMOS LA CONTRASEÑA POR PRIMERA VEZ
+credencial = input("Ingrese su contraseña: ")
+
+#MIENTRAS QUE LA CONTRASEÑA SEA DIFERENTE DE LA CORRECTA
+while password != credencial:
+    #INFORMAMOS QUE LA CONTRASEÑA ES INCORRECTA
+    print("Contraseña INCORRECTA")
+
+    #VOLVEMOS A SOLICITAR LA CONTRASEÑA
+    credencial = input("Inserte nuevamente: ")
+
+#CUANDO LA CONTRASEÑA COINCIDE, TERMINA EL BUCLE O CICLO
+print("Acceso PERMITIDO")
+
+#MOSTRAMOS UN MENSAJE DE BIENVENIDA
+print("Bienvenido al Sistema")

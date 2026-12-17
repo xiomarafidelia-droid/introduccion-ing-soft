@@ -1,0 +1,878 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 12: Estructuras de Control Iterativas — Ingeniería de Software</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(20px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:780px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(20px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:20px;color:#ffffff;display:flex;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  .gs-dk-card:last-child{margin-bottom:0}
+  .gs-dk-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .gs-dk-card h3{margin:0 0 8px;font-size:16px;color:#35e0e3}
+  .gs-dk-card-top h3{margin:0}
+  .gs-dk-card p,.gs-dk-card li{font-size:13.5px;color:#b2cccf;margin:0 0 8px}
+  .gs-dk-card ul{margin:0 0 8px;padding-left:18px}
+  .gs-dk-num{display:inline-block;background:rgba(53,224,227,.14);border:1px solid rgba(53,224,227,.45);color:#35e0e3;font-weight:800;padding:0 7px;border-radius:5px;font-size:11.5px;margin-right:6px}
+  .gs-dk-badge{font-family:Consolas,'Courier New',monospace;font-size:11.5px;color:#89a7ab;background:#02080a;border:1px solid #123339;padding:2px 8px;border-radius:6px}
+  .gs-dk-prob{background:#02090b;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:10px 14px;margin:10px 0 12px;font-size:13.5px;color:#d2e7ea}
+  .gs-dk-prob strong{color:#35e0e3}
+  .gs-dk-pre{margin:10px 0 14px;background:#02080a;border:1px solid #0d272c;border-radius:10px;padding:14px 16px;overflow-x:auto;max-height:520px;overflow-y:auto;font-family:Consolas,'Courier New',monospace;font-size:12.8px;line-height:1.5;color:#d6eef0;white-space:pre}
+  .gs-dk-res{background:#020a0d;border:1px solid #113238;border-radius:10px;padding:14px 16px;margin:12px 0}
+  .gs-dk-res-title{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-res p{margin:0 0 10px;font-size:13.5px;color:#cde4e7}
+  .gs-dk-res p:last-child{margin-bottom:0}
+  .gs-dk-img-box{background:#010608;border:1px solid #0f2a2f;border-radius:10px;padding:12px;margin:10px 0}
+  .gs-dk-img-cap{font-size:11.5px;font-weight:700;color:#89a7ab;margin-bottom:8px}
+  .gs-dk-img-box img{width:100%;max-width:860px;height:auto;border-radius:8px;border:1px solid #123339;display:block;margin:0 auto}
+  .gs-dk-exp{background:#031115;border:1px solid #133940;border-left:3px solid #35e0e3;border-radius:8px;padding:11px 14px;margin-top:12px;font-size:13.5px;color:#d4ebee}
+  .gs-dk-exp strong{color:#35e0e3}
+  .gs-dk-exp ul{margin:6px 0 0;padding-left:18px}
+  .gs-dk-exp li{margin-bottom:4px;color:#c2dfe3}
+  .gs-dk-foot{padding:18px clamp(20px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  .gs-dk-code-wrap{position:relative;margin:10px 0 14px}
+  .gs-dk-code-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#051317;border:1px solid #0d272c;border-bottom:none;border-radius:10px 10px 0 0;padding:6px 12px;font-size:11.5px;color:#7fa3a8}
+  .gs-dk-code-wrap .gs-dk-pre{margin:0;border-radius:0 0 10px 10px}
+  .gs-dk-copy{background:#071d22;color:#35e0e3;border:1px solid #14414a;border-radius:6px;padding:3px 10px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .gs-dk-copy:hover{background:#0c2e35;border-color:#35e0e3}
+  .tk-cm{color:#6a8e94;font-style:italic}.tk-kw{color:#c084fc;font-weight:600}.tk-bi{color:#35e0e3}.tk-st{color:#86efac}.tk-nb{color:#7dd3fc}
+  .gs-dk-nota{background:#030b0d;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13.5px;color:#cde4e7}
+  .gs-dk-nota-warn{border-left-color:#c084fc;background:#070a14;border-color:#231f42}
+  .gs-dk-nota-warn strong{color:#c4b5fd}
+  .gs-dk-fig{margin:10px 0;background:#02080a;border:1px solid #0f2a2f;border-radius:12px;padding:12px;text-align:center}
+  .gs-dk-fig-head{text-align:left;font-size:11.5px;font-weight:700;color:#35e0e3;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .gs-dk-fig img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid #102e34;cursor:zoom-in}
+  .gs-dk-fig img[src*="TKINTER"]{max-height:520px;width:auto}
+  .gs-dk-fig figcaption{margin-top:9px;font-size:12px;color:#89a7ab;text-align:left;line-height:1.45}
+  .gs-dk-hd-wrap{margin-top:8px;border:1px solid #12363e;border-radius:12px;background:#02090c;padding:12px 16px}
+  .gs-dk-hd-wrap summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#35e0e3;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .gs-dk-hd-wrap summary::-webkit-details-marker{display:none}
+  .gs-dk-hd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+  .gs-dk-lb{display:none;position:fixed;inset:0;z-index:9999;background:rgba(1,5,7,.92);padding:20px;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+  .gs-dk-lb.open{display:flex}
+  .gs-dk-lb img{max-width:95vw;max-height:82vh;border-radius:10px;border:1px solid #1b4d56;box-shadow:0 12px 40px rgba(0,0,0,.7)}
+  .gs-dk-lb-cap{color:#cde4e7;font-size:13px;text-align:center;max-width:760px}
+  .gs-dk-lb-close{position:absolute;top:16px;right:20px;background:#071d22;color:#35e0e3;border:1px solid #1b4d56;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}</style>
+
+<div class="gs-dk">
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software · Sesión 12</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Estructuras de Control Iterativas</span> y Condición de Salida</h1>
+    <p class="gs-dk-sub">Material teórico, pseudocódigo y parte práctica en Visual Studio Code (if, elif, match case, while, for y Tkinter).</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#s12-temario">Temario</a>
+      <a class="gs-dk-pill" href="#s12-while">Ciclo WHILE</a>
+      <a class="gs-dk-pill" href="#s12-for">Ciclo FOR</a>
+      <a class="gs-dk-pill" href="#s12-salida">Condición de salida</a>
+      <a class="gs-dk-pill" href="#s12-casos-1-4">Casos 1–4</a>
+      <a class="gs-dk-pill" href="#s12-casos-5-8">Casos 5–8</a>
+      <a class="gs-dk-pill" href="#s12-caso-9">Caso 9 (Tkinter)</a>
+      <a class="gs-dk-pill" href="#s12-capturas-hd">Capturas HD</a>
+      <a class="gs-dk-pill" href="#s12-cierre">Conclusión</a>
+    </div>
+  </div>
+
+  <!-- 01. TEMARIO -->
+  <div class="gs-dk-sec" id="s12-temario">
+    <h2><span class="gs-dk-tag">01</span> Temario: Estructuras de control iterativas</h2>
+    <div class="gs-dk-card">
+      <p>Las estructuras de control iterativas, también llamadas bucles o estructuras repetitivas, permiten que un algoritmo repita un conjunto de instrucciones varias veces mientras se cumpla una condición o durante un número determinado de repeticiones. Se utilizan para automatizar tareas, es decir, realizar acciones repetitivas sin escribir el mismo código varias veces. Estas estructuras pueden funcionar mediante una condición lógica (WHILE) o mediante un contador (FOR). Por ejemplo, un programa puede seguir solicitando una nota mientras sea inválida y detenerse cuando se ingrese una nota correcta. Gracias a ello, ayudan a ahorrar tiempo, evitar errores y reducir la repetición innecesaria de código.</p>
+    </div>
+  </div>
+
+  <!-- 02. CICLO WHILE -->
+  <div class="gs-dk-sec" id="s12-while">
+    <h2><span class="gs-dk-tag">02</span> Ciclo WHILE ("mientras")</h2>
+    <div class="gs-dk-card">
+      <p>El ciclo WHILE repite un conjunto de instrucciones mientras una condición sea verdadera. Antes de ejecutar las instrucciones, verifica la condición; si esta se cumple, el ciclo continúa, y si es falsa, termina. Este tipo de estructura es útil cuando no se conoce de antemano cuántas veces será necesario repetir un proceso. Además, es muy utilizada en algoritmos de búsqueda, validación de datos y procesamiento de información, ya que permite controlar la repetición mediante la evaluación continua de una condición lógica. Por ello, resulta ideal para procesos cuya duración no puede determinarse con anticipación.</p>
+      <div class="gs-dk-grid">
+        <div>
+          <p class="gs-dk-res-title">Ejemplo</p>
+          <pre class="gs-dk-pre"><code>INICIO
+   Leer nota
+
+   MIENTRAS nota &lt; 0 O nota &gt; 20 HACER
+      Escribir "Nota inválida"
+      Leer nota
+   FIN MIENTRAS
+
+   Escribir "Nota registrada"
+FIN</code></pre>
+        </div>
+        <div>
+          <p class="gs-dk-res-title">Resultado</p>
+          <pre class="gs-dk-pre"><code>25
+Nota inválida. Ingrese nuevamente:
+18
+Nota registrada: 18</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03. CICLO FOR -->
+  <div class="gs-dk-sec" id="s12-for">
+    <h2><span class="gs-dk-tag">03</span> Ciclo FOR ("para")</h2>
+    <div class="gs-dk-card">
+      <p>El ciclo FOR permite repetir un bloque de instrucciones un número definido de veces mediante el uso de un contador de control, generalmente representado por una variable como <code>i</code>. Se utiliza cuando se conoce previamente la cantidad de repeticiones que debe realizar el algoritmo. Este ciclo permite aumentar o disminuir el contador de forma automática, lo que facilita el recorrido de listas, arreglos y secuencias de datos. Además, es ampliamente utilizado en la programación estructurada y en lenguajes modernos como Python, Java, C y JavaScript. Gracias a que el número de iteraciones es predecible, el ciclo FOR resulta más ordenado y fácil de comprender en procesos repetitivos con una cantidad fija de repeticiones.</p>
+      <div class="gs-dk-grid">
+        <div>
+          <p class="gs-dk-res-title">Ejemplo</p>
+          <pre class="gs-dk-pre"><code>INICIO
+   PARA i ← 1 HASTA 5 HACER
+      Escribir i
+   FIN PARA
+FIN</code></pre>
+        </div>
+        <div>
+          <p class="gs-dk-res-title">Resultado</p>
+          <pre class="gs-dk-pre"><code>1
+2
+3
+4
+5</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04. CONDICIÓN DE SALIDA -->
+  <div class="gs-dk-sec" id="s12-salida">
+    <h2><span class="gs-dk-tag">04</span> Concepto de condición de salida</h2>
+    <div class="gs-dk-card">
+      <p>La condición de salida es el criterio que decide cuándo debe detenerse un ciclo. Sin ella, el ciclo no terminaría nunca (un ciclo infinito, que deja el programa trabado). Puede basarse en:</p>
+      <ul>
+        <li>Una expresión lógica (por ejemplo, <code>x &lt; 10</code>).</li>
+        <li>Un estado del sistema (por ejemplo, una lista vacía).</li>
+        <li>Un valor válido ingresado por el usuario.</li>
+        <li>Cumplir un objetivo (por ejemplo, encontrar un dato).</li>
+      </ul>
+      <p class="gs-dk-res-title" style="margin-top:12px">Ejemplo: Validar una edad</p>
+      <pre class="gs-dk-pre"><code>Leer edad
+MIENTRAS edad &lt; 0 O edad &gt; 120 HACER
+    Escribir "Dato inválido. Intente nuevamente:"
+    Leer edad
+FIN MIENTRAS</code></pre>
+    </div>
+  </div>
+
+  <!-- 05. PARTE PRÁCTICA: CASOS 1 AL 4 -->
+  <div class="gs-dk-sec" id="s12-casos-1-4">
+    <h2><span class="gs-dk-tag">05</span> Parte práctica en Visual Studio Code (Casos 1–4)</h2>
+    <div class="gs-dk-prob">Esta semana el profesor combinó dos temas: primero las decisiones (<code>if</code>, <code>elif</code>, <code>match case</code>) y los ciclos (<code>while</code> y <code>for</code>).</div>
+
+    <!-- CASO 1 -->
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 1</span> Determinar si un estudiante aprobó</h3>
+        <span class="gs-dk-badge">if / else</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Ingresar una nota y verificar si es mayor o igual que 10.5. Si se cumple esta condición, mostrar el mensaje «Aprobado»; de lo contrario, mostrar «Desaprobado».</div>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_01.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm">#Solicitar  la nota del estudiante</span>
+nota= (<span class="tk-bi">float</span>(<span class="tk-st">&quot;Ingrese la nota del estudiante: &quot;</span>))
+<span class="tk-cm">#Evaluamos si la nota es mayor o igual a 10.5</span>
+<span class="tk-kw">if</span> nota &gt;= <span class="tk-nb">10.5</span>:
+    <span class="tk-cm">#Respuesta correcta</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;Estudiante: APROBRADO&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-cm">#Respuesta incorrecta</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;Estudiante: DESAPROBADO&quot;</span>)</code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO01_RESULTADO_APROBADO.png" loading="lazy" alt="Resultado Caso 1 con nota 12: Estudiante APROBADO" />
+          <figcaption>Con la nota 12, sale "Estudiante : APROBADO"</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO01_RESULTADO_DESAPROBADO.png" loading="lazy" alt="Resultado Caso 1 con nota 8: Estudiante DESAPROBADO" />
+          <figcaption>Con la nota 8, sale "Estudiante : DESAPROBADO"</figcaption>
+        </figure>
+      </div>
+      <div class="gs-dk-nota gs-dk-nota-warn"><strong>Observación sobre el código original:</strong> En el material original recuperado del Google Sites, la línea 2 omite <code>input</code> en <code>float("Ingrese...")</code> y la línea 6 escribe <code>APROBRADO</code>. Se conserva el código original sin alteraciones; las capturas de resultado corresponden a la ejecución con lectura de entrada.</div>
+      <div class="gs-dk-exp"><strong>Explicación corta:</strong> <code>float(input(...))</code> lee la nota como número. El <code>if / else</code> compara con 10.5 y elige uno de los dos caminos.</div>
+    </div>
+
+    <!-- CASO 2 -->
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 2</span> Identificar si un número es positivo, negativo o cero</h3>
+        <span class="gs-dk-badge">if / elif / else</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Solicitar un número y determinar si es positivo, negativo o igual a cero.</div>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_02.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm">#Solicitar un numero al usuario</span>
+numero=<span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">&quot;Ingrese un numero:&quot;</span>))
+<span class="tk-cm">#Comprobadmos si el numeo ingresado es mayor que cero</span>
+<span class="tk-kw">if</span> numero &gt; <span class="tk-nb">0</span>:
+    <span class="tk-cm">#Visualizar condicion verdadera               #SI</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;El numero es POSITIVO&quot;</span>)
+<span class="tk-cm">#Ahora comprobamos si el numero es menor que cero</span>
+<span class="tk-kw">elif</span> numero &lt; <span class="tk-nb">0</span>:
+    <span class="tk-cm">#Si la codicion cumple entonces el numero es negativo           #SINO</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;El numero es NEGATIVO&quot;</span>)
+<span class="tk-cm">#Si la primera condicion no cumple y la segunda tampoco entonces la tercera debera cumplir</span>
+<span class="tk-kw">else</span>:
+    <span class="tk-cm">#Si no es positivo y ni negativo es cero              #NO</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;El numero es 0&quot;</span>)</code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO02_RESULTADO_NEGATIVO.png" loading="lazy" alt="Resultado Caso 2 con número -5: NEGATIVO" />
+          <figcaption>Con el número -5, sale "NEGATIVO"</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO02_RESULTADO_POSITIVO.png" loading="lazy" alt="Resultado Caso 2 con número 5: POSITIVO" />
+          <figcaption>Con el número 5, sale "POSITIVO"</figcaption>
+        </figure>
+      </div>
+      <div class="gs-dk-exp"><strong>Explicación corta:</strong> <code>elif</code> ("si no, y si...") agrega una segunda condición. Python revisa en orden y se queda con la primera que sea verdadera; si ninguna lo es, entra al <code>else</code>.</div>
+    </div>
+
+    <!-- CASO 3 -->
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 3</span> Crear una calculadora utilizando match case</h3>
+        <span class="gs-dk-badge">match / case</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Desarrollar una calculadora básica que permita realizar las cuatro operaciones matemáticas: suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>) y división (<code>/</code>).</div>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_03.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm">#EJERCICIO CALCULADORA USANDO MATCH CASE</span>
+<span class="tk-cm">#Mostraremos las opciones de la calculadora </span>
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;======CALCULADORA======&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;1.Sumar&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;2.Restar&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;3.Multiplicar&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;4.Dividir&quot;</span>)
+<span class="tk-cm">#SOLICITAR LA OPCION DEL USUARIO</span>
+opcion=<span class="tk-bi">int</span>(<span class="tk-bi">input</span>(<span class="tk-st">&quot;Seleccione una opcion:&quot;</span>))
+<span class="tk-cm">#SOLICITAR LOS DOS NUMEROS</span>
+numero1=<span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">&quot;Ingrese el primer numero:&quot;</span>))
+numero2=<span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">&quot;Ingrese el segundo numero:&quot;</span>))
+<span class="tk-cm">#QUE HACEMOS,EVALUAR LA OPCION SELECCIONAR?</span>
+<span class="tk-kw">match</span> opcion:
+    <span class="tk-cm">#Si selecciona 1,realizamos la suma</span>
+    <span class="tk-kw">case</span> <span class="tk-nb">1</span>:
+        resultado=numero1+numero2
+        <span class="tk-bi">print</span>(<span class="tk-st">&quot;Resultado de la suma:&quot;</span> , resultado)
+    <span class="tk-cm">#Si seleciona 2 , realizamos la resta  </span>
+    <span class="tk-kw">case</span> <span class="tk-nb">2</span>:
+            resultado=numero1-numero2
+            <span class="tk-bi">print</span>(<span class="tk-st">&quot;Resultado de la resta:&quot;</span> , resultado)
+    <span class="tk-cm">#Si selecciona 3;realizamos la multiplicacion</span>
+    <span class="tk-kw">case</span> <span class="tk-nb">3</span>:
+            resultado=numero1*numero2
+            <span class="tk-bi">print</span>(<span class="tk-st">&quot;Resultado de la multiplicacion:&quot;</span> , resultado)
+    <span class="tk-cm">#Si selecciona 4,realizamos la division</span>
+    <span class="tk-kw">case</span> <span class="tk-nb">4</span>:
+            <span class="tk-kw">if</span> numero2!=<span class="tk-nb">0</span>:
+                resultado=numero1/numero2
+                <span class="tk-bi">print</span>(<span class="tk-st">&quot;Resultado de la division:&quot;</span> , resultado)
+            <span class="tk-kw">else</span> :
+                <span class="tk-bi">print</span>(<span class="tk-st">&quot;ERROR:No se puede dividir entre cero&quot;</span>)
+           
+    <span class="tk-cm">#Si el usuario selecciona una opcion incorrecta</span>
+    <span class="tk-kw">case</span> _:
+        <span class="tk-bi">print</span>(<span class="tk-st">&quot;Opcion no valida&quot;</span>)</code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO03_RESULTADO_CALCULADORA.png" loading="lazy" alt="Resultado Caso 3 calculadora opción 1 con 8 y 2" />
+          <figcaption>Selecciona la opción 1 con 8 y 2, sale como resultado 10.0</figcaption>
+        </figure>
+      </div>
+      <div class="gs-dk-exp"><strong>Explicación corta:</strong> <code>match</code> revisa el valor de <code>opcion</code> y entra al <code>case</code> que coincida. <code>case _</code> es el "De Otro Modo": se ejecuta si no coincide ninguno. La división valida que el segundo número no sea cero.</div>
+    </div>
+
+    <!-- CASO 4 -->
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 4</span> Mostrar números del 1 al 15 utilizando while</h3>
+        <span class="gs-dk-badge">while</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Crear un programa que muestre los números del 1 al 15 utilizando la estructura repetitiva <code>while</code>.</div>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_04.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm">#MOSTRAMOS NUMEROS DEL 1 AL 15</span>
+<span class="tk-cm">#CREAMOS LA VARIABLE DEL CONTADOR </span>
+Contador=<span class="tk-nb">1</span>
+<span class="tk-cm">#MIENTRAS QUE EL CONTADOR SEA MENOR O IGUAL A 15</span>
+<span class="tk-kw">while</span> Contador &lt;= <span class="tk-nb">15</span>:
+    <span class="tk-cm">#MOSTRAMOS EL VALOR ACTUAL DEL CONTADOR</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;Numero:&quot;</span>, Contador)
+    <span class="tk-cm">#AUMENTAMOS EL CONTADOR EN UNA UNIDAD</span>
+    Contador=Contador+<span class="tk-nb">1</span>
+    <span class="tk-cm">#CUANDO EL CONTADOR LLEGUE A 16 , TERMINA EL CICLO</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;FIN DEL PROGRAMA&quot;</span>)</code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO04_RESULTADO_WHILE_1_15.png" loading="lazy" alt="Resultado Caso 4 lista de números del 1 al 15" />
+          <figcaption>Lista de números del 1 al 15</figcaption>
+        </figure>
+      </div>
+      <div class="gs-dk-exp"><strong>Explicación corta:</strong> el ciclo se repite mientras <code>contador &lt;= 15</code>. En cada vuelta se muestra el número y se suma 1; esa suma es la que hace que el ciclo termine. Cuando el contador llega a 16, la condición falla y sale.</div>
+    </div>
+  </div>
+
+  <!-- 06. PARTE PRÁCTICA: CASOS 5 AL 8 -->
+  <div class="gs-dk-sec" id="s12-casos-5-8">
+    <h2><span class="gs-dk-tag">06</span> Parte práctica en Visual Studio Code (Casos 5–8)</h2>
+
+    <!-- CASO 5 -->
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 5</span> Solicitar una contraseña hasta que sea correcta</h3>
+        <span class="gs-dk-badge">while !=</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Crear un programa que solicite una contraseña repetidamente hasta que el usuario ingrese la contraseña correcta.</div>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_05.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm">#VALIDAR CONTRASE&#209;A</span>
+
+<span class="tk-cm">#DEFINIR UNA CONTRASE&#209;A</span>
+password = <span class="tk-st">&quot;Igro123&quot;</span>
+
+<span class="tk-cm">#SOLICITAMOS LA CONTRASE&#209;A POR PRIMERA VEZ</span>
+credencial = <span class="tk-bi">input</span>(<span class="tk-st">&quot;Ingrese su contrase&#241;a: &quot;</span>)
+
+<span class="tk-cm">#MIENTRAS QUE LA CONTRASE&#209;A SEA DIFERENTE DE LA CORRECTA</span>
+<span class="tk-kw">while</span> password != credencial:
+    <span class="tk-cm">#INFORMAMOS QUE LA CONTRASE&#209;A ES INCORRECTA</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;Contrase&#241;a INCORRECTA&quot;</span>)
+
+    <span class="tk-cm">#VOLVEMOS A SOLICITAR LA CONTRASE&#209;A</span>
+    credencial = <span class="tk-bi">input</span>(<span class="tk-st">&quot;Inserte nuevamente: &quot;</span>)
+
+<span class="tk-cm">#CUANDO LA CONTRASE&#209;A COINCIDE, TERMINA EL BUCLE O CICLO</span>
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;Acceso PERMITIDO&quot;</span>)
+
+<span class="tk-cm">#MOSTRAMOS UN MENSAJE DE BIENVENIDA</span>
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;Bienvenido al Sistema&quot;</span>)</code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO05_RESULTADO_CONTRASENA.png" loading="lazy" alt="Resultado Caso 5 validación de contraseña" />
+          <figcaption>Se ingresa una contraseña incorrecta, luego la correcta y te muestra el acceso PERMITIDO</figcaption>
+        </figure>
+      </div>
+      <div class="gs-dk-exp"><strong>Explicación corta:</strong> mientras lo escrito sea diferente (<code>!=</code>) de la contraseña, el ciclo avisa y vuelve a pedirla. Es un <code>while</code> clásico: no se sabe cuántos intentos habrá. La condición de salida es escribir la contraseña correcta.</div>
+    </div>
+
+    <!-- CASO 6 -->
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 6</span> Calcular la suma de 10 números utilizando for</h3>
+        <span class="gs-dk-badge">for / range</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Desarrollar un programa que solicite 10 números y calcule la suma total utilizando la estructura repetitiva <code>for</code>.</div>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_06.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm">#======================================================</span>
+<span class="tk-cm">#CASO 6: Calcular la suma de 10 n&#250;meros utilizando for</span>
+<span class="tk-cm">#======================================================</span>
+
+<span class="tk-cm">#Crear una variable para acumular</span>
+suma=<span class="tk-nb">0</span>
+<span class="tk-cm">#Repetir el proceso 10 veces</span>
+<span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span> (<span class="tk-nb">1</span>,<span class="tk-nb">11</span>): <span class="tk-cm">#Rango m&#225;s uno</span>
+    <span class="tk-cm">#Solicitar un n&#250;mero al usuario</span>
+    numero=<span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">f&quot;Ingrese el n&#250;mero {i}: &quot;</span>)) <span class="tk-cm">#f de formato</span>
+    <span class="tk-cm">#Sumar el n&#250;mero ingresado con el acumulador</span>
+    suma=suma+numero
+<span class="tk-cm">#Mostrar el resultado final</span>
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;===========================&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;La suma total es: &quot;</span>, suma)
+<span class="tk-bi">print</span>(<span class="tk-st">&quot;===========================&quot;</span>)</code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <p>Se ingresan los números del 1 al 10 y la suma total es <code>55.0</code>.</p>
+      </div>
+      <div class="gs-dk-exp"><strong>Explicación corta:</strong> <code>range(1, 11)</code> genera del 1 al 10 (el final no se incluye). <code>suma</code> es un acumulador: empieza en 0 y en cada vuelta le sumas el número nuevo. <code>f"...{i}..."</code> mete el valor de <code>i</code> dentro del texto.</div>
+    </div>
+
+    <!-- CASO 7 -->
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 7</span> Mostrar la tabla de multiplicar</h3>
+        <span class="gs-dk-badge">for (1..12)</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Solicitar un número y mostrar su tabla de multiplicar desde el 1 hasta el 12.</div>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_07.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm">#TABLA DE MULTIPLICAR</span>
+
+<span class="tk-cm">#SOLICITAR UN NUMERO AL USUARIO</span>
+numero=<span class="tk-bi">int</span>(<span class="tk-bi">input</span>(<span class="tk-st">&quot;Ingrese un numero:&quot;</span>))
+<span class="tk-cm">#REPETIMOS DESDE 1 HASTA EL 12</span>
+<span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-nb">1</span>,<span class="tk-nb">13</span>):
+    <span class="tk-cm">#MULTIPLICAMOS EL NUMERO POR EL CONTADOR</span>
+    resultado=numero*i
+    <span class="tk-cm">#MOSTRAMOS LA OPERACION Y RESULTADO </span>
+    <span class="tk-bi">print</span>(numero,<span class="tk-st">&quot;X&quot;</span>,i,<span class="tk-st">&quot;=&quot;</span>,resultado)
+    <span class="tk-cm">#INDICAMOS QUE TERMINO LA TABLA</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;Tabla de multiplicar finalizada&quot;</span>)</code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO07_RESULTADO_TABLA_5.png" loading="lazy" alt="Resultado Caso 7 tabla de multiplicar del 5" />
+          <figcaption>Se muestra la tabla del 5, desde 5 * 1 = 5 hasta 5 * 12 = 60</figcaption>
+        </figure>
+      </div>
+      <div class="gs-dk-exp"><strong>Explicación corta:</strong> el <code>for</code> repite 12 veces y en cada vuelta multiplica el número por el contador <code>i</code>.</div>
+    </div>
+
+    <!-- CASO 8 -->
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 8</span> Mostrar un menú de operaciones utilizando while</h3>
+        <span class="gs-dk-badge">while + if / elif</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Crear un menú interactivo que permita seleccionar diferentes operaciones y continuar ejecutándose hasta que el usuario decida salir.</div>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_08.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm"># MOSTRAR UN MENU DE OPERACIONES USANDO WHILE</span>
+<span class="tk-cm"># CREAMOS UNA VARIABLE PARA CONTROLAR EL MENU</span>
+opcion = <span class="tk-nb">0</span>
+<span class="tk-cm"># MIENTRAS QUE EL USUARIO NO SELECCIONE SALIR</span>
+<span class="tk-kw">while</span> opcion != <span class="tk-nb">3</span>:
+    <span class="tk-cm"># MOSTRAMOS LAS OPCIONES DISPONIBLES</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;/===== 📋 MENU =====/&quot;</span>)
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;1. 👋 Saludar&quot;</span>)
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;2. 💬 Mostrar un mensaje&quot;</span>)
+    <span class="tk-bi">print</span>(<span class="tk-st">&quot;3. 🚪 Salir&quot;</span>)
+
+    <span class="tk-cm"># SOLICITAR UNA OPCION</span>
+    opcion = <span class="tk-bi">int</span>(<span class="tk-bi">input</span>(<span class="tk-st">&quot; Seleccione una opci&#243;n: &quot;</span>))
+    <span class="tk-cm"># EVALUAMOS LA OPCION SELECCIONADA</span>
+    <span class="tk-kw">if</span> opcion == <span class="tk-nb">1</span>:
+        <span class="tk-cm"># EJECUTAMOS LA OPCION DE SALUDO</span>
+        <span class="tk-bi">print</span>(<span class="tk-st">&quot;&#161;Hola! Bienvenido a tu curso favorito. &quot;</span>)
+        
+    <span class="tk-kw">elif</span> opcion == <span class="tk-nb">2</span>:
+        <span class="tk-cm"># EJECUTAMOS LA OPCION DE MENSAJE</span>
+        <span class="tk-bi">print</span>(<span class="tk-st">&quot;&#161;Estamos aprendiendo Python!&quot;</span>)
+
+    <span class="tk-kw">elif</span> opcion == <span class="tk-nb">3</span>:
+        <span class="tk-cm"># MOSTRAMOS UN MENSAJE DE SALIDA</span>
+        <span class="tk-bi">print</span>(<span class="tk-st">&quot;Gracias totales&quot;</span>)
+
+    <span class="tk-kw">else</span>:
+        <span class="tk-cm"># INFORMAMOS SI LA OPCION NO EXISTE</span>
+        <span class="tk-bi">print</span>(<span class="tk-st">&quot;Opci&#243;n incorrecta.&quot;</span>)
+<span class="tk-cm"># EL PROGRAMA TERMINA CUANDO LA OPCION ES IGUAL A 3</span></code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <p>El menú se repite varias veces con las opciones <code>1</code>, <code>2</code> y finalmente <code>3</code> para salir.</p>
+      </div>
+      <div class="gs-dk-exp"><strong>Explicación corta:</strong> el menú se repite mientras la opción no sea 3. Aquí la condición de salida es que el usuario elija "Salir". Dentro del ciclo, un <code>if / elif / else</code> decide qué hacer con cada opción.</div>
+    </div>
+  </div>
+
+  <!-- 07. CASO 9 (PROYECTO INTEGRADOR TKINTER) -->
+  <div class="gs-dk-sec" id="s12-caso-9">
+    <h2><span class="gs-dk-tag">07</span> Caso 9 (proyecto integrador): Sistema de cálculo de notas con Tkinter</h2>
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">Caso 9</span> Sistema de Notas</h3>
+        <span class="gs-dk-badge">Tkinter + for + try/except</span>
+      </div>
+      <div class="gs-dk-prob"><strong>Problema:</strong> Una aplicación de escritorio para ingresar el nombre de un estudiante y sus tres notas, calcular el promedio, validar que las notas estén entre 0 y 20, indicar si aprobó o desaprobó y limpiar los campos para registrar a otro estudiante.</div>
+      <p class="gs-dk-res-title" style="margin-top:10px">Funcionalidades</p>
+      <ul>
+        <li>Ingresar el nombre del estudiante.</li>
+        <li>Registrar tres notas.</li>
+        <li>Validar que las notas estén entre 0 y 20.</li>
+        <li>Calcular el promedio.</li>
+        <li>Indicar si aprobó o desaprobó.</li>
+        <li>Limpiar los campos para un nuevo registro.</li>
+      </ul>
+      <div class="gs-dk-code-wrap"><div class="gs-dk-code-bar"><span>Python · caso_09.py</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div><pre class="gs-dk-pre"><code><span class="tk-cm"># IMPORTAR TKINTER</span>
+<span class="tk-kw">import</span> tkinter <span class="tk-kw">as</span> Tk
+<span class="tk-cm"># IMPORTAMOS MESSAGEBOX PARA VISUALIZAR MENSAJES</span>
+<span class="tk-kw">from</span> tkinter <span class="tk-kw">import</span> messagebox
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># FUNCION PARA CALCULAR PROMEDIO</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-kw">def</span> calcular_promedio():
+    <span class="tk-cm"># OBTENER EL NOMBRE DEL ESTUDIANTE</span>
+    nombre = entrada_nombre.get().strip()
+
+    <span class="tk-cm"># COMPROBAMOS QUE EL NOMBRE NO ESTE VACIO</span>
+    <span class="tk-kw">if</span> nombre == <span class="tk-st">&quot;&quot;</span>:
+        messagebox.showwarning(
+            <span class="tk-st">&quot;Advertencia&quot;</span>,
+            <span class="tk-st">&quot;Ingrese el nombre del estudiante&quot;</span>
+        )
+        <span class="tk-kw">return</span>
+
+    <span class="tk-cm"># CREAMOS UNA LISTA PARA ALMACENAR LAS NOTAS</span>
+    notas = []
+
+    <span class="tk-cm"># RECORREMOS LOS TRES CAMPOS DE NOTAS</span>
+    <span class="tk-kw">for</span> campo <span class="tk-kw">in</span> campos_notas:
+        <span class="tk-cm"># INTENTAREMOS CONVERTIR EL DATO A DECIMAL</span>
+        <span class="tk-kw">try</span>:
+            nota = <span class="tk-bi">float</span>(campo.get())
+
+        <span class="tk-cm"># SI EL DATO NO ES NUMERO, MOSTRAR ERROR</span>
+        <span class="tk-kw">except</span> ValueError:
+            messagebox.showerror(
+                <span class="tk-st">&quot;ERROR&quot;</span>,
+                <span class="tk-st">&quot;Ingresar solamente numeros en las notas&quot;</span>
+            )
+            <span class="tk-kw">return</span>
+
+        <span class="tk-cm"># VALIDAR QUE LAS NOTAS ESTEN ENTRE 0 Y 20</span>
+        <span class="tk-kw">if</span> nota &lt; <span class="tk-nb">0</span> <span class="tk-kw">or</span> nota &gt; <span class="tk-nb">20</span>:
+            messagebox.showerror(
+                <span class="tk-st">&quot;ERROR&quot;</span>,
+                <span class="tk-st">&quot;Las notas deben estar entre 0 y 20&quot;</span>
+            )
+            <span class="tk-kw">return</span>
+
+        <span class="tk-cm"># INGRESAMOS LAS NOTAS A NUESTRA LISTA</span>
+        notas.append(nota)
+
+    <span class="tk-cm"># INICIALIZAMOS LA VARIABLE</span>
+    suma = <span class="tk-nb">0</span>
+
+    <span class="tk-cm"># RECORREMOS TODAS LAS NOTAS INGRESADAS</span>
+    <span class="tk-kw">for</span> nota <span class="tk-kw">in</span> notas:
+        <span class="tk-cm"># CALCULAMOS LA SUMA DE LAS NOTAS</span>
+        suma = suma + nota
+
+    <span class="tk-cm"># CALCULAMOS EL PROMEDIO</span>
+    promedio = suma / <span class="tk-bi">len</span>(notas)
+
+    <span class="tk-cm"># EVALUAMOS SI EL ESTUDIANTE APROBO</span>
+    <span class="tk-kw">if</span> promedio &gt;= <span class="tk-nb">11</span>:
+        <span class="tk-cm"># GUARDAREMOS EL ESTADO DE APROBADO</span>
+        estado = <span class="tk-st">&quot;APROBADO&quot;</span>
+    <span class="tk-kw">else</span>:
+        <span class="tk-cm"># GUARDAREMOS EL ESTADO DE DESAPROBADO</span>
+        estado = <span class="tk-st">&quot;DESAPROBADO&quot;</span>
+
+    <span class="tk-cm"># MOSTRAMOS EL RESULTADO</span>
+    resultado.config(
+        text=<span class="tk-st">f&quot;Estudiante: {nombre}\n&quot;</span>
+             <span class="tk-st">f&quot;Promedio: {promedio:.2f}\n&quot;</span>
+             <span class="tk-st">f&quot;Estado: {estado}&quot;</span>
+    )
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># FUNCION PARA LIMPIAR CAMPO</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-kw">def</span> limpiar_campo():
+    <span class="tk-cm"># BORRAMOS EL NOMBRE DEL ESTUDIANTE</span>
+    entrada_nombre.delete(<span class="tk-nb">0</span>, Tk.END)
+
+    <span class="tk-cm"># RECORREMOS LOS CAMPOS DE NOTAS</span>
+    <span class="tk-kw">for</span> campo <span class="tk-kw">in</span> campos_notas:
+        <span class="tk-cm"># BORRAMOS EL CONTENIDO DE CADA CAMPO</span>
+        campo.delete(<span class="tk-nb">0</span>, Tk.END)
+
+    <span class="tk-cm"># LIMPIAMOS EL RESULTADO ANTERIOR</span>
+    resultado.config(text=<span class="tk-st">&quot;&quot;</span>)
+
+    <span class="tk-cm"># COLOCAMOS EL CURSOR EN EL NOMBRE</span>
+    entrada_nombre.focus()
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CREACION DE LA VENTANA PRINCIPAL</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CREAMOS VENTANA</span>
+ventana = Tk.Tk()
+<span class="tk-cm"># ESTABLECEMOS TITULO</span>
+ventana.title(<span class="tk-st">&quot;Sistema de Notas&quot;</span>)
+<span class="tk-cm"># DEFINIMOS TAMA&#209;O DE LA VENTANA</span>
+ventana.geometry(<span class="tk-st">&quot;420x480&quot;</span>)
+<span class="tk-cm"># EVITAMOS QUE EL TAMA&#209;O DE LA VENTANA SUFRA VARIACIONES</span>
+ventana.resizable(<span class="tk-kw">False</span>, <span class="tk-kw">False</span>)
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># TITULO DEL SISTEMA</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CREAMOS UN TITULO PARA LA APLICACION</span>
+titulo = Tk.Label(
+    ventana,
+    text=<span class="tk-st">&quot;Sistema de Notas&quot;</span>,
+    font=(<span class="tk-st">&quot;Arial&quot;</span>, <span class="tk-nb">18</span>, <span class="tk-st">&quot;bold&quot;</span>)
+)
+<span class="tk-cm"># UBICAR EL TITULO EN LA VENTANA</span>
+titulo.pack(pady=<span class="tk-nb">15</span>)
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CAMPO PARA EL NOMBRE</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CREAMOS ETIQUETA DEL NOMBRE</span>
+etiqueta_nombre = Tk.Label(
+    ventana,
+    text=<span class="tk-st">&quot;Nombre del estudiante&quot;</span>,
+    font=(<span class="tk-st">&quot;Arial&quot;</span>, <span class="tk-nb">11</span>)
+)
+<span class="tk-cm"># MOSTRAMOS LA ETIQUETA</span>
+etiqueta_nombre.pack()
+<span class="tk-cm"># CREAMOS LA CAJA DE TEXTO DEL NOMBRE</span>
+entrada_nombre = Tk.Entry(
+    ventana,
+    width=<span class="tk-nb">15</span>,
+    font=(<span class="tk-st">&quot;Arial&quot;</span>, <span class="tk-nb">11</span>)
+)
+<span class="tk-cm"># UBICAMOS LA CAJA DE TEXTO</span>
+entrada_nombre.pack(pady=<span class="tk-nb">5</span>)
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CAMPO PARA INGRESAR LAS NOTAS</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CREAMOS UNA LISTA PARA ALMACENAR LAS CAJAS</span>
+campos_notas = []
+
+<span class="tk-cm"># REPETIMOS TRES VECES PARA CREAR TRES CAMPOS</span>
+<span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-nb">1</span>, <span class="tk-nb">4</span>):
+
+    <span class="tk-cm"># CREAMOS UNA ETIQUETA PARA CADA NOTA</span>
+    etiqueta = Tk.Label(
+        ventana,
+        text=<span class="tk-st">f&quot;NOTA {i}&quot;</span>,
+        font=(<span class="tk-st">&quot;Arial&quot;</span>, <span class="tk-nb">11</span>)
+    )
+
+    <span class="tk-cm"># MOSTRAMOS LAS ETIQUETAS</span>
+    etiqueta.pack()
+
+    <span class="tk-cm"># CREAMOS UNA CAJA DE TEXTO</span>
+    campo = Tk.Entry(
+        ventana,
+        width=<span class="tk-nb">20</span>,
+        font=(<span class="tk-st">&quot;Arial&quot;</span>, <span class="tk-nb">11</span>)
+    )
+
+    <span class="tk-cm"># UBICAMOS LA CAJA DE TEXTO</span>
+    campo.pack(pady=<span class="tk-nb">5</span>)
+
+    <span class="tk-cm"># GUARDAMOS LA CAJA EN NUESTRA LISTA</span>
+    campos_notas.append(campo)
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># BOTON PARA CALCULAR</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CREAMOS EL BOTON PARA CALCULAR</span>
+boton_calcular = Tk.Button(
+    ventana,
+    text=<span class="tk-st">&quot;Calcular Promedio&quot;</span>,
+    command=calcular_promedio,
+    font=(<span class="tk-st">&quot;Arial&quot;</span>, <span class="tk-nb">11</span>, <span class="tk-st">&quot;bold&quot;</span>),
+    width=<span class="tk-nb">25</span>
+)
+
+<span class="tk-cm"># UBICAMOS EL BOTON</span>
+boton_calcular.pack(pady=<span class="tk-nb">22</span>)
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># BOTON PARA LIMPIAR</span>
+<span class="tk-cm"># =========================================</span>
+boton_limpiar = Tk.Button(
+    ventana,
+    text=<span class="tk-st">&quot;Limpiar&quot;</span>,
+    command=limpiar_campo,
+    font=(<span class="tk-st">&quot;Arial&quot;</span>, <span class="tk-nb">11</span>),
+    width=<span class="tk-nb">20</span>
+)
+
+<span class="tk-cm"># UBICAMOS EL BOTON</span>
+boton_limpiar.pack(pady=<span class="tk-nb">5</span>)
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># AREA PARA MOSTRAR EL RESULTADO</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># CREAMOS UNA ETIQUETA PARA MOSTRAR LOS RESULTADOS</span>
+resultado = Tk.Label(
+    ventana,
+    text=<span class="tk-st">&quot;&quot;</span>,
+    font=(<span class="tk-st">&quot;Arial&quot;</span>, <span class="tk-nb">12</span>, <span class="tk-st">&quot;bold&quot;</span>),
+    justify=<span class="tk-st">&quot;center&quot;</span>
+)
+
+<span class="tk-cm"># UBICAMOS EL RESULTADO</span>
+resultado.pack(pady=<span class="tk-nb">15</span>)
+
+
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># EJECUTAR LA APLICACION</span>
+<span class="tk-cm"># =========================================</span>
+<span class="tk-cm"># MANTENEMOS VENTANA ABIERTA</span>
+
+ventana.mainloop()</code></pre></div>
+      <div class="gs-dk-res">
+        <div class="gs-dk-res-title">Resultado</div>
+        <div class="gs-dk-grid">
+          <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO09_RESULTADO_TKINTER_APROBADO.png" loading="lazy" alt="Sistema de Notas Tkinter: Fabiana APROBADO promedio 12.00" />
+          <figcaption>Se ingresa un nombre y las notas 12, 10 y 14: da como resultado APROBADO con un promedio de 12.00</figcaption>
+        </figure>
+          <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_RESULTADOS/S12_CASO09_RESULTADO_TKINTER_ERROR.png" loading="lazy" alt="Sistema de Notas Tkinter: Error nota fuera de rango 0 a 20" />
+          <figcaption>Si se ingresa una nota fuera del rango (por ejemplo 25) sale un mensaje de ERROR</figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="gs-dk-exp">
+        <strong>Explicación corta:</strong>
+        <ul>
+          <li>Se crea la ventana con una caja para el nombre y tres cajas de notas. Estas tres se crean con un <code>for</code>, y se guardan en la lista <code>campos_notas</code>, así no se repite el mismo código.</li>
+          <li>Al pulsar Calcular Promedio, la función <code>calcular_promedio()</code> revisa primero que el nombre no esté vacío.</li>
+          <li>Con <code>try / except</code>, si la nota no es un número, muestra un error en vez de romper el programa. Después valida que esté entre 0 y 20.</li>
+          <li>Un <code>for</code> recorre las notas y las suma; la suma dividida entre 3 es el promedio.</li>
+          <li>Un <code>if / else</code> decide el estado: 11 o más es APROBADO; menos de 11, DESAPROBADO.</li>
+          <li>Limpiar borra todos los campos y deja listo el formulario para otro estudiante.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08. CAPTURAS HD DE CÓDIGO FUENTE (GITHUB PAGES) -->
+  <div class="gs-dk-sec" id="s12-capturas-hd">
+    <h2><span class="gs-dk-tag">08</span> Capturas Mejoradas de Código Fuente (12 imágenes HD)</h2>
+    <details class="gs-dk-hd-wrap" open>
+      <summary><span>Ver / ocultar galería de capturas reconstruidas desde el código original (alojadas en GitHub Pages · clic para ampliar)</span><span class="gs-dk-badge">Alta resolución</span></summary>
+      <div class="gs-dk-hd-grid">
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO01_CODIGO_MEJORADO.png" alt="Captura reconstruida de código fuente: S12 CASO01 CODIGO MEJORADO" loading="lazy">
+          <figcaption><code>S12_CASO01_CODIGO_MEJORADO.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO02_CODIGO_MEJORADO.png" alt="Captura reconstruida de código fuente: S12 CASO02 CODIGO MEJORADO" loading="lazy">
+          <figcaption><code>S12_CASO02_CODIGO_MEJORADO.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO03_CODIGO_MEJORADO.png" alt="Captura reconstruida de código fuente: S12 CASO03 CODIGO MEJORADO" loading="lazy">
+          <figcaption><code>S12_CASO03_CODIGO_MEJORADO.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO04_CODIGO_MEJORADO.png" alt="Captura reconstruida de código fuente: S12 CASO04 CODIGO MEJORADO" loading="lazy">
+          <figcaption><code>S12_CASO04_CODIGO_MEJORADO.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO05_CODIGO_MEJORADO.png" alt="Captura reconstruida de código fuente: S12 CASO05 CODIGO MEJORADO" loading="lazy">
+          <figcaption><code>S12_CASO05_CODIGO_MEJORADO.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO06_CODIGO_MEJORADO.png" alt="Captura reconstruida de código fuente: S12 CASO06 CODIGO MEJORADO" loading="lazy">
+          <figcaption><code>S12_CASO06_CODIGO_MEJORADO.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO07_CODIGO_MEJORADO.png" alt="Captura reconstruida de código fuente: S12 CASO07 CODIGO MEJORADO" loading="lazy">
+          <figcaption><code>S12_CASO07_CODIGO_MEJORADO.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO08_CODIGO_MEJORADO.png" alt="Captura reconstruida de código fuente: S12 CASO08 CODIGO MEJORADO" loading="lazy">
+          <figcaption><code>S12_CASO08_CODIGO_MEJORADO.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO09_CODIGO_MEJORADO_PARTE1.png" alt="Captura reconstruida de código fuente: S12 CASO09 CODIGO MEJORADO PARTE1" loading="lazy">
+          <figcaption><code>S12_CASO09_CODIGO_MEJORADO_PARTE1.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO09_CODIGO_MEJORADO_PARTE2.png" alt="Captura reconstruida de código fuente: S12 CASO09 CODIGO MEJORADO PARTE2" loading="lazy">
+          <figcaption><code>S12_CASO09_CODIGO_MEJORADO_PARTE2.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO09_CODIGO_MEJORADO_PARTE3.png" alt="Captura reconstruida de código fuente: S12 CASO09 CODIGO MEJORADO PARTE3" loading="lazy">
+          <figcaption><code>S12_CASO09_CODIGO_MEJORADO_PARTE3.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Código HD</span><span>Clic para ampliar</span></div>
+          <img src="https://xiomarafidelia-droid.github.io/introduccion-ing-software-recursos/SEMANA12/CAPTURAS_CODIGO/S12_CASO09_CODIGO_MEJORADO_PARTE4.png" alt="Captura reconstruida de código fuente: S12 CASO09 CODIGO MEJORADO PARTE4" loading="lazy">
+          <figcaption><code>S12_CASO09_CODIGO_MEJORADO_PARTE4.png</code> — Reconstruida desde el código original con resaltado de sintaxis y numeración de líneas.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </div>
+
+  <!-- 09. CONCLUSIÓN -->
+  <div class="gs-dk-sec" id="s12-cierre" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">09</span> Conclusión</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Conocimientos y logros</h3>
+        <p>En la Sesión 12 se integraron estructuras selectivas (<code>if</code>, <code>elif</code>, <code>else</code>, <code>match case</code>) con estructuras iterativas (<code>while</code> y <code>for</code>) y el principio de condición de salida para evitar bucles infinitos.</p>
+        <p style="margin-bottom:0">Mediante nueve casos progresivos en Visual Studio Code se aplicaron contadores, acumuladores, validación de contraseñas, menús repetitivos y una aplicación de escritorio en Tkinter con manejo de excepciones (<code>try/except</code>).</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Relación con la Ingeniería de Software</h3>
+        <p style="margin-bottom:0">Dominar el control de flujo y la validación de entradas permite diseñar software más confiable, evitar fallos en tiempo de ejecución y eliminar duplicidad de código mediante iteraciones claras y mantenibles.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Sesión 12: Estructuras de Control Iterativas</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="gs-dk-lb" id="s12-lb" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+  <button type="button" class="gs-dk-lb-close" id="s12-lb-close">Cerrar ✕</button>
+  <img id="s12-lb-img" src="" alt="">
+  <div class="gs-dk-lb-cap" id="s12-lb-cap"></div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=btn.closest('.gs-dk-code-wrap').querySelector('pre');
+      if(!pre||!navigator.clipboard)return;
+      navigator.clipboard.writeText(pre.textContent).then(function(){
+        var o=btn.textContent;btn.textContent='Copiado ✓';
+        setTimeout(function(){btn.textContent=o},1600);
+      });
+    });
+  });
+  var lb=document.getElementById('s12-lb'),img=document.getElementById('s12-lb-img'),cap=document.getElementById('s12-lb-cap'),cl=document.getElementById('s12-lb-close');
+  if(!lb)return;
+  document.querySelectorAll('.gs-dk-fig img').forEach(function(el){
+    el.addEventListener('click',function(){
+      img.src=el.src;img.alt=el.alt;
+      var fc=el.closest('figure').querySelector('figcaption');
+      cap.textContent=fc?fc.textContent:el.alt;
+      lb.classList.add('open');
+    });
+  });
+  function close(){lb.classList.remove('open');img.src='';}
+  cl.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+<!-- FIN DEL CODIGO -->

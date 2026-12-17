@@ -9,6 +9,7 @@
     { id: 'semana-7', label: 'Semana 7' },
     { id: 'semana-9', label: 'Semana 9' },
     { id: 'semana-10', label: 'Semana 10' },
+    { id: 'semana-12', label: 'Semana 12' },
     { id: 'semana-13', label: 'Semana 13' },
     { id: 'semana-14', label: 'Semana 14' },
     { id: 'caso-informe', label: 'Caso + Informe' }
