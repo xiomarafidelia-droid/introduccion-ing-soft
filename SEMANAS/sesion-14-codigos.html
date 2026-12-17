@@ -1,0 +1,426 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(20px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:780px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(20px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:20px;color:#ffffff;display:flex;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .gs-dk-card h3{margin:0;font-size:15px;color:#35e0e3}
+  .gs-dk-num{display:inline-block;background:rgba(53,224,227,.14);border:1px solid rgba(53,224,227,.45);color:#35e0e3;font-weight:800;padding:0 7px;border-radius:5px;font-size:11.5px;margin-right:6px}
+  .gs-dk-file{font-family:Consolas,'Courier New',monospace;font-size:11.5px;color:#89a7ab;background:#02080a;border:1px solid #123339;padding:2px 8px;border-radius:6px}
+  .gs-dk-pre{margin:0;background:#02080a;border:1px solid #0d272c;border-radius:10px;padding:14px 16px;overflow-x:auto;max-height:520px;overflow-y:auto;font-family:Consolas,'Courier New',monospace;font-size:12.8px;line-height:1.5;color:#d6eef0;white-space:pre}
+  .gs-dk-foot{padding:18px clamp(20px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  .gs-dk-fig{margin:12px 0 0;background:#02080a;border:1px solid #0f2a2f;border-radius:10px;padding:10px;text-align:center}
+  .gs-dk-fig-head{text-align:left;font-size:11px;font-weight:700;color:#35e0e3;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .gs-dk-fig img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:7px;border:1px solid #102e34;cursor:zoom-in}
+  .gs-dk-fig figcaption{margin-top:8px;font-size:12px;color:#89a7ab;text-align:left;line-height:1.45}</style>
+
+<div class="gs-dk">
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software · Sesión 14</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Funciones</span> y Sistema de Ventas</h1>
+    <p class="gs-dk-sub">Códigos de la sesión 14: funciones en Python, parámetros, argumentos y aplicación con Tkinter.</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#s14-txt">casos.txt</a>
+      <a class="gs-dk-pill" href="#s14-casos">Casos 1–7</a>
+      <a class="gs-dk-pill" href="#s14-c8">caso 8.py</a>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s14-txt">
+    <h2><span class="gs-dk-tag">01</span> Apuntes</h2>
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3>Texto</h3>
+        <span class="gs-dk-file">casos.txt</span>
+      </div>
+      <pre class="gs-dk-pre"><code>1.ESTRUCTURA BASICA 
+2. MOSTRAR SALUDO
+3. FUNCION QUE CALCULA UNA SUMA 
+4.FUNCION QUE DEVUELVE UN VALOR CON RETURN
+5. PARAMETROS Y ARGUMENTOS
+6. PROMEDIO DE 3 NOTAS 
+7 . TIPOS DE ARGUMENTOS (POSICIONALES , NOMBRADOS Y VALOR POR DEFECTO)
+8. PROYECTO INGRADOR:
+lA APLICACION TENDRA:
+Campor para ingresar el precio del producto
+Campor para ingresar la cantidad
+Botn para calcular la venta
+Visualizacion del subtotal
+Visualizacion del descuento del 10%
+Visualizacion del total a pagar</code></pre>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s14-casos">
+    <h2><span class="gs-dk-tag">02</span> Casos (1 al 7)</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">01</span> Caso 1</h3>
+          <span class="gs-dk-file">caso 1.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#estructura basica
+#creamos una funcion
+def nombre_funcion():
+    #instrucciones de la funcion
+    print("Hola Estudiante - Semana 14")
+#llamada a ejeucion de la funcion
+nombre_funcion()</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA14/CAPTURAS_RESULTADOS/01_caso_1.webp" alt="Resultado de caso 1.py: mensaje Hola Estudiante - Semana 14" loading="lazy">
+          <figcaption>Resultado de caso 1.py: mensaje Hola Estudiante - Semana 14</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">02</span> Caso 2</h3>
+          <span class="gs-dk-file">caso 2.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#definimos una funcion llamada saludar
+def saludar():
+    #visualizamos un mensaje en pantalla
+    print("bienvenidos a una nueva Semana ....!!👋🫡")
+#llamamos a la funcion para ejecutar
+saludar()</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA14/CAPTURAS_RESULTADOS/02_caso_2.webp" alt="Resultado de caso 2.py: mensaje de bienvenida a una nueva semana con emojis" loading="lazy">
+          <figcaption>Resultado de caso 2.py: mensaje de bienvenida a una nueva semana con emojis</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">03</span> Caso 3</h3>
+          <span class="gs-dk-file">caso 3.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#funcion que calcula una suma
+def sumar():
+    numero1=16
+    numero2=25
+    numero3=18
+    resultado=numero1+numero2+numero3
+    print("La suma es: ",resultado)
+sumar()</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA14/CAPTURAS_RESULTADOS/03_caso_3.webp" alt="Resultado de caso 3.py: la suma es 59" loading="lazy">
+          <figcaption>Resultado de caso 3.py: la suma es 59</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">04</span> Caso 4</h3>
+          <span class="gs-dk-file">caso 4.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#funcion que devuelve un valor con return
+def sumatoria():
+    n1=16
+    n2=15
+    n3=14.6
+    n4=11.7
+    n5=10.2
+    return n1+n2+n3+n4+n5
+
+resultado=sumatoria()
+print("resultado:",resultado)</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA14/CAPTURAS_RESULTADOS/04_caso_4.webp" alt="Resultado de caso 4.py: resultado 67.5" loading="lazy">
+          <figcaption>Resultado de caso 4.py: resultado 67.5</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">05</span> Caso 5</h3>
+          <span class="gs-dk-file">caso 5.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#parametros y argumentos
+#a y b son parametros
+def sumar(a,b):
+    return a+b
+
+#15 y 19 son argumentos
+resultado=sumar(15,19)
+print(resultado)</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA14/CAPTURAS_RESULTADOS/05_caso_5.webp" alt="Resultado de caso 5.py: suma de los argumentos 15 y 19, resultado 34" loading="lazy">
+          <figcaption>Resultado de caso 5.py: suma de los argumentos 15 y 19, resultado 34</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">06</span> Caso 6</h3>
+          <span class="gs-dk-file">caso 6.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#promedio de tres notas
+def calcular_Pro(nota1,nota2,nota3):
+    suma=nota1+nota2+nota3
+    promedio=suma/3
+    return promedio
+
+resultado=calcular_Pro(15,10,1)
+print("Promedio:",round(resultado,2))</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA14/CAPTURAS_RESULTADOS/06_caso_6.webp" alt="Resultado de caso 6.py: promedio de tres notas 8.67" loading="lazy">
+          <figcaption>Resultado de caso 6.py: promedio de tres notas 8.67</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">07</span> Caso 7</h3>
+          <span class="gs-dk-file">caso 7.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#tipos de argumentos (posicionales, nombrados y valor por defecto)
+#posicionales -&gt; son asignados de acuerdo al orden
+#nombrados -&gt; se indica el nombre del parametro
+#valor por defecto -&gt; el parametro tiene un valor inicial si no se 
+#envia otro
+def presentar(nombre,edad):
+    print("Nombre:",nombre)
+    print("Edad:", edad)
+#argumentos posicionales
+presentar ("Igor Winnie Pooh",25)
+#argumentos nombrados
+presentar(edad=25,nombre="Igor Winnie Pooh")
+
+def saludar(nombre="Estudiante"):
+    print("Hola",nombre)
+#utilizamos el valor por defecto
+saludar()
+#remplazamos el valor por defecto
+saludar("Rabit Tiguer")</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA14/CAPTURAS_RESULTADOS/07_caso_7.webp" alt="Resultado de caso 7.py: argumentos posicionales, nombrados y valor por defecto" loading="lazy">
+          <figcaption>Resultado de caso 7.py: argumentos posicionales, nombrados y valor por defecto</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s14-c8" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">03</span> Caso 8 — Proyecto Integrador</h2>
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3>Caso 8</h3>
+        <span class="gs-dk-file">caso 8.py</span>
+      </div>
+      <pre class="gs-dk-pre"><code>#-------------------------------------------
+# SISTEMA DE VENTAS CON TKINTER
+#-------------------------------------------
+import tkinter as tk
+
+# IMPORTAMOS LOS CUADROS DE MENSAJE
+from tkinter import messagebox
+
+# FUNCION PARA CALCULAR EL SUBTOTAL
+def calcular_subtotal(precio, cantidad):
+    subtotal = precio * cantidad
+    return subtotal
+
+# FUNCION QUE CALCULA EL DESCUENTO
+def calcular_descuento(subtotal):
+    if subtotal &lt;= 200:
+        return subtotal * 0.10
+    else:
+        return 0
+
+# FUNCION QUE CALCULA EL TOTAL
+def calcular_total(subtotal, descuento):
+    return subtotal - descuento
+
+# PROCEDIMIENTO PARA VISUALIZAR O MOSTRAR LOS RESULTADOS
+def mostrar_resultado():
+    try:
+        # OBTENER DATOS INGRESADOS
+        precio = float(txt_precio.get())
+        cantidad = float(txt_cantidad.get())
+
+        # VALIDAR DATOS
+        if precio &lt;= 0 or cantidad &lt;= 0:
+            messagebox.showwarning(
+                "Advertencia",
+                "Ingresar valores mayores que cero"
+            )
+            return
+
+        # EJECUTAR LAS FUNCIONES
+        subtotal = calcular_subtotal(precio, cantidad)
+        descuento = calcular_descuento(subtotal)
+        total = calcular_total(subtotal, descuento)
+
+        # MOSTRAR RESULTADOS EN PANTALLA
+        lbl_subtotal.config(text=f"$/{subtotal:.2f}")
+        lbl_descuento.config(text=f"$/{descuento:.2f}")
+        lbl_total.config(text=f"$/{total:.2f}")
+
+    except ValueError:
+        messagebox.showerror(
+            "Error",
+            "Ingrese valores numericos validos"
+        )
+
+# FUNCION PARA LIMPIAR LOS CAMPOS
+def limpiar():
+    txt_precio.delete(0, tk.END)
+    txt_cantidad.delete(0, tk.END)
+
+    lbl_subtotal.config(text="$/0.00")
+    lbl_descuento.config(text="$/0.00")
+    lbl_total.config(text="$/0.00")
+
+    txt_precio.focus()
+
+#-------------------------------------------
+# CREACION DE LA VENTANA PRINCIPAL
+#-------------------------------------------
+ventana = tk.Tk()
+ventana.title("Sistema de Ventas")
+ventana.geometry("400x600")
+ventana.resizable(False, False)
+
+# TITULO
+titulo = tk.Label(
+    ventana,
+    text="Sistema de Ventas",
+    font=("Arial", 18, "bold")
+)
+titulo.pack(pady=20)
+
+#-------------------------------------------
+# FORMULARIO DE INGRESO
+#-------------------------------------------
+
+tk.Label(
+    ventana,
+    text="Precio del producto (S/):",
+    font=("Arial", 11)
+).pack()
+
+txt_precio = tk.Entry(
+    ventana,
+    font=("Arial", 12),
+    justify="center"
+)
+txt_precio.pack(pady=5)
+
+tk.Label(
+    ventana,
+    text="Cantidad:",
+    font=("Arial", 11)
+).pack()
+
+txt_cantidad = tk.Entry(
+    ventana,
+    font=("Arial", 12),
+    justify="center"
+)
+txt_cantidad.pack(pady=5)
+
+#-------------------------------------------
+# BOTONES
+#-------------------------------------------
+btn_calcular = tk.Button(
+    ventana,
+    text="Calcular Venta",
+    font=("Arial", 11, "bold"),
+    bg="#1976D2",
+    fg="white",
+    width=20,
+    command=mostrar_resultado
+)
+btn_calcular.pack(pady=15)
+
+btn_limpiar = tk.Button(
+    ventana,
+    text="Limpiar",
+    font=("Arial", 10),
+    width=15,
+    command=limpiar
+)
+btn_limpiar.pack(pady=5)
+
+#-------------------------------------------
+# RESULTADOS DE LA VENTA
+#-------------------------------------------
+tk.Label(
+    ventana,
+    text="Resultados",
+    font=("Arial", 14, "bold")
+).pack(pady=15)
+
+tk.Label(ventana, text="Subtotal:").pack()
+
+lbl_subtotal = tk.Label(
+    ventana,
+    text="$/0.00",
+    font=("Arial", 12)
+)
+lbl_subtotal.pack()
+
+tk.Label(ventana, text="Descuento:").pack()
+
+lbl_descuento = tk.Label(
+    ventana,
+    text="$/0.00",
+    font=("Arial", 12)
+)
+lbl_descuento.pack()
+
+tk.Label(
+    ventana,
+    text="Total a pagar:",
+    font=("Arial", 11, "bold")
+).pack(pady=5)
+
+lbl_total = tk.Label(
+    ventana,
+    text="$/0.00",
+    font=("Arial", 15, "bold"),
+    fg="green"
+)
+lbl_total.pack()
+
+#-------------------------------------------
+# INICIAR LA APLICACION
+#-------------------------------------------
+ventana.mainloop()</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Ventana del programa (Tkinter)</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA14/CAPTURAS_RESULTADOS/08_caso_8_sistema_ventas_tkinter.webp" alt="Ventana de caso 8.py: Sistema de Ventas con campos de precio y cantidad, botones Calcular Venta y Limpiar, y resultados de subtotal, descuento y total" loading="lazy">
+          <figcaption>Ventana de caso 8.py: Sistema de Ventas con campos de precio y cantidad, botones Calcular Venta y Limpiar, y resultados de subtotal, descuento y total</figcaption>
+        </figure>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Sesión 14</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+<!-- FIN DEL CODIGO -->

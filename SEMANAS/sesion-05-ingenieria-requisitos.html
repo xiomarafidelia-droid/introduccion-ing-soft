@@ -1,0 +1,176 @@
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(20px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:780px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(20px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:20px;color:#ffffff;display:flex;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}
+  .gs-dk-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card h3{margin:0 0 8px;font-size:15px;color:#35e0e3}
+  .gs-dk-card p,.gs-dk-card li{font-size:13.5px;color:#a5c0c4;margin:0 0 6px}
+  .gs-dk-card ul{margin:0;padding-left:18px}
+  .gs-dk-nota{background:#030b0d;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13.5px;color:#cde4e7}
+  .gs-dk-nota strong{color:#35e0e3}
+  .gs-dk-svg{background:#02080a;border:1px solid #0f2a2f;border-radius:12px;padding:14px;overflow-x:auto;text-align:center;margin:14px 0}
+  .gs-dk-svg-cap{text-align:left;font-size:12px;font-weight:700;color:#35e0e3;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px}
+  .gs-dk-foot{padding:18px clamp(20px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+
+<div class="gs-dk">
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software · Sesión 5</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Ingeniería</span> de Requisitos</h1>
+    <p class="gs-dk-sub">Concepto, técnicas de elicitación (entrevistas y cuestionarios) y tipos de requisitos (funcionales y no funcionales).</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#ir-ruta">Ruta</a>
+      <a class="gs-dk-pill" href="#ir-que">Qué es</a>
+      <a class="gs-dk-pill" href="#ir-entrevistas">Entrevistas</a>
+      <a class="gs-dk-pill" href="#ir-cuestionarios">Cuestionarios</a>
+      <a class="gs-dk-pill" href="#ir-tipos">Tipos de requisitos</a>
+      <a class="gs-dk-pill" href="#ir-cierre">Cierre</a>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ir-ruta">
+    <h2><span class="gs-dk-tag">01</span> Resultado de Aprendizaje y Temario</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Resultado de aprendizaje de la sesión</h3>
+        <p>Al finalizar la sesión, el estudiante aplica técnicas de elicitación de requisitos para definir funcionalidades de un sistema, mediante una lista de requisitos priorizada, con perseverancia en la clarificación de necesidades.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Temario</h3>
+        <ul>
+          <li><strong>1.</strong> Ingeniería de requisitos</li>
+          <li><strong>2.</strong> Técnicas (entrevistas y cuestionarios)</li>
+          <li><strong>3.</strong> Tipos (funcionales y no funcionales)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ir-que">
+    <h2><span class="gs-dk-tag">02</span> ¿Qué es la Ingeniería de Requisitos?</h2>
+    <div class="gs-dk-grid-3">
+      <div class="gs-dk-card"><h3>1. Base del sistema</h3><p>Identifica, documenta y gestiona las necesidades del cliente, transformándolas en requisitos claros y verificables [1], [2].</p></div>
+      <div class="gs-dk-card"><h3>2. Calidad y precisión</h3><p>Garantiza que el software cumpla necesidades reales del usuario, reduciendo ambigüedades, errores y costos [1].</p></div>
+      <div class="gs-dk-card"><h3>3. Adaptación real</h3><p>Usa técnicas de recolección para definir requisitos precisos y adaptar el software a los procesos del usuario [2], [3].</p></div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ir-entrevistas">
+    <h2><span class="gs-dk-tag">03</span> Técnicas de Elicitación: Entrevistas</h2>
+    <div class="gs-dk-nota">
+      Técnica directa y flexible con <em>stakeholders</em> (clientes, usuarios y expertos) para aclarar dudas y descubrir detalles no documentados previamente.
+    </div>
+    <div class="gs-dk-grid-3">
+      <div class="gs-dk-card">
+        <h3>Estructuradas</h3>
+        <p>Siguen un guion con preguntas predeterminadas; útiles para comparar respuestas.</p>
+        <p><strong>Ejemplo:</strong> gestión de proyectos (módulos esenciales, reportes en Excel, roles de usuarios).</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>No estructuradas</h3>
+        <p>Conversación abierta, ideal para descubrir necesidades implícitas o no evidentes.</p>
+        <p><strong>Ejemplo:</strong> seguimiento de incidencias (descubrir alertas automáticas por fechas límite).</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Semiestructuradas</h3>
+        <p>Combinan guion base con flexibilidad sin perder la orientación.</p>
+        <p><strong>Ejemplo:</strong> sistema académico (reportes de notas + recordatorios y accesibilidad móvil).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ir-cuestionarios">
+    <h2><span class="gs-dk-tag">04</span> Técnicas de Elicitación: Cuestionarios</h2>
+    <div class="gs-dk-nota">
+      Recopilan información cuantitativa y cualitativa de muchas personas en distintos lugares [1], permitiendo comparar respuestas, detectar patrones y evaluar satisfacción [2].
+    </div>
+    <div class="gs-dk-grid-3">
+      <div class="gs-dk-card"><h3>Preguntas Cerradas</h3><p>Respuestas predefinidas (sí/no, opción múltiple). Facilitan análisis estadístico (ej. frecuencia de uso: Diario / Semanal / Mensual / Nunca).</p></div>
+      <div class="gs-dk-card"><h3>Preguntas Abiertas</h3><p>Respuestas libres y detalladas con riqueza descriptiva (ej. describir principales problemas al usar el sistema actual).</p></div>
+      <div class="gs-dk-card"><h3>Preguntas Mixtas</h3><p>Combinan cerradas y abiertas para obtener datos cuantitativos y cualitativos (ej. elegir módulo clave y explicar por qué).</p></div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ir-tipos">
+    <h2><span class="gs-dk-tag">05</span> Tipos de Requisitos: Funcionales vs. No Funcionales</h2>
+    <div class="gs-dk-svg">
+      <div class="gs-dk-svg-cap">Comparativa visual</div>
+      <svg viewBox="0 0 760 155" width="760" height="155" style="max-width:100%;height:auto">
+        <rect x="12" y="12" width="356" height="130" rx="10" fill="#030c0f" stroke="#35e0e3" stroke-width="1.6"/>
+        <text x="190" y="38" text-anchor="middle" fill="#35e0e3" font-size="14" font-weight="800">Requisitos Funcionales</text>
+        <text x="190" y="60" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">¿QUÉ debe hacer el sistema?</text>
+        <text x="190" y="84" text-anchor="middle" fill="#a5c0c4" font-size="10.5">Funciones, servicios, entradas y salidas</text>
+        <text x="190" y="104" text-anchor="middle" fill="#a5c0c4" font-size="10.5">Específicos, medibles y verificables con pruebas</text>
+        <text x="190" y="124" text-anchor="middle" fill="#35e0e3" font-size="10">Definen la funcionalidad central</text>
+
+        <rect x="392" y="12" width="356" height="130" rx="10" fill="#030c0f" stroke="#184a52" stroke-width="1.6"/>
+        <text x="570" y="38" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Requisitos No Funcionales</text>
+        <text x="570" y="60" text-anchor="middle" fill="#35e0e3" font-size="11.5" font-weight="700">¿CÓMO debe comportarse el sistema?</text>
+        <text x="570" y="84" text-anchor="middle" fill="#a5c0c4" font-size="10.5">Rendimiento, seguridad, usabilidad y disponibilidad</text>
+        <text x="570" y="104" text-anchor="middle" fill="#a5c0c4" font-size="10.5">Medibles con métricas de calidad y estándares</text>
+        <text x="570" y="124" text-anchor="middle" fill="#35e0e3" font-size="10">Aseguran calidad, fiabilidad y escalabilidad</text>
+      </svg>
+    </div>
+
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Requisitos Funcionales (características y ventajas)</h3>
+        <ul>
+          <li>Específicos, medibles y verificables mediante pruebas.</li>
+          <li>Relacionados con acciones, entradas y salidas del sistema.</li>
+          <li>Facilitan comunicación clara, planificación de pruebas y definen la funcionalidad central.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Requisitos No Funcionales (características y ventajas)</h3>
+        <ul>
+          <li>Medibles mediante métricas o pruebas de calidad; aplicables al sistema o a módulos.</li>
+          <li>Aseguran calidad, fiabilidad y cumplimiento de estándares.</li>
+          <li>Facilitan mantenimiento, escalabilidad y satisfacción del usuario final.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ir-cierre" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">06</span> Puntos Clave y Referencias</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Puntos clave</h3>
+        <ul>
+          <li>Las entrevistas y cuestionarios identifican de forma sistemática necesidades explícitas e implícitas de los <em>stakeholders</em>.</li>
+          <li>Diferenciar requisitos funcionales y no funcionales asegura funcionalidad esperada junto con calidad, usabilidad, seguridad y satisfacción.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Referencias del PDF</h3>
+        <ul>
+          <li>[1] I. Sommerville, <em>Software Engineering</em>, 10.ª ed. (2016)</li>
+          <li>[2] R. S. Pressman &amp; B. R. Maxim, <em>Software Engineering</em>, 9.ª ed. (2020)</li>
+          <li>[3] S. R. Schach (2011) · [4] IEEE Std 610.12-2014 · [5] IEEE Std 12207-2017.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Sesión 5: Ingeniería de Requisitos</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+<!-- FIN DEL CODIGO -->

@@ -1,0 +1,70 @@
+# IMPORTAMOS LA BIBLIOTECA TKINTER
+import tkinter as tk
+
+# CREAR LA VENTANA PRINCIPAL
+ventana = tk.Tk()
+# ESTABLECER EL TITULO DE LA VENTANA
+ventana.title("Sistema de Ventas")
+# DEFINIR EL TAMAÑO DE LA VENTANA
+ventana.geometry("400x450")
+
+# DATOS DE PRODUCTOS
+Cantidad_teclados = 2
+Precio_teclado = 80
+Cantidad_mouse = 3
+Precio_mouse = 45
+Cantidad_monitor = 1
+Precio_monitor = 675
+
+# CALCULAR LOS SUBTOTALES
+Subtotal_teclado = Cantidad_teclados * Precio_teclado
+Subtotal_mouse = Cantidad_mouse * Precio_mouse
+Subtotal_monitor = Cantidad_monitor * Precio_monitor
+
+# CALCULAR EL SUBTOTAL GENERAL
+Subtotal = Subtotal_teclado + Subtotal_mouse + Subtotal_monitor
+# CALCULAR EL IGV DE 18%
+IGV = Subtotal * 0.18
+# CALCULAR EL TOTAL
+Total = Subtotal + IGV
+
+# CREAMOS EL TITULO
+titulo = tk.Label(ventana,
+                  text="Sistema de ventas",
+                  font=("Arial", 16, "bold"))
+# MOSTRAR EL TITULO
+titulo.pack(pady=25)
+
+# CREAMOS UNA ETIQUETA PARA LOS TECLADOS
+etiqueta_teclado = tk.Label(ventana,
+                            text=f"Teclado: S/ {Subtotal_teclado:.2f}")
+etiqueta_teclado.pack()
+
+# CREAMOS LA ETIQUETA PARA LOS MOUSES
+etiqueta_mouse = tk.Label(ventana,
+                          text=f"Mouse: S/ {Subtotal_mouse:.2f}")
+etiqueta_mouse.pack()
+
+# CREAMOS LA ETIQUETA PARA LOS MONITORES
+etiqueta_monitor = tk.Label(ventana,
+                            text=f"Monitor: S/ {Subtotal_monitor:.2f}")
+etiqueta_monitor.pack()
+
+# CREAMOS LA ETIQUETA PARA EL SUBTOTAL
+etiqueta_subtotal = tk.Label(ventana,
+                             text=f"Subtotal: S/ {Subtotal:.2f}")
+etiqueta_subtotal.pack(pady=20)
+
+# CREAMOS LA ETIQUETA PARA EL IGV
+etiqueta_IGV = tk.Label(ventana,
+                        text=f"IGV (18%): S/ {IGV:.2f}")
+etiqueta_IGV.pack()
+
+# CREAMOS UNA ETIQUETA PARA EL TOTAL
+etiqueta_total = tk.Label(ventana,
+                          text=f"Total: S/ {Total:.2f}",
+                          font=("Arial", 14, "bold"))
+etiqueta_total.pack(pady=25)
+
+# EJECUTAR LA VENTANA
+ventana.mainloop()

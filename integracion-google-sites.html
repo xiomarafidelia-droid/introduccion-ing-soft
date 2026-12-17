@@ -1,0 +1,72 @@
+<!-- =========================================================================
+  CÓDIGO FINAL DE INTEGRACIÓN PARA GOOGLE SITES (ÚNICO PUNTO DE INSERCIÓN)
+  Proyecto: Introducción a la Ingeniería de Software — Universidad Autónoma del Perú
+  Instrucción rápida:
+    1. Aloja la carpeta INTRODUCCION_ING_SOFT_TRABAJO en GitHub Pages, Netlify o Cloudflare Pages.
+    2. Reemplaza la URL en SITE_URL (línea 48) por tu URL pública HTTPS (terminada en /).
+    3. En Google Sites: Insertar -> Incorporar -> Incorporar código -> pega TODO este archivo -> Siguiente -> Insertar.
+    4. Estira el bloque incorporado al 100% del ancho y alto de la página en Google Sites.
+========================================================================= -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#010507;overflow:hidden;font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#ddebed}
+  .gs-wrap{position:relative;width:100%;height:100vh;min-height:860px;background:#010507;display:flex;flex-direction:column}
+  .gs-frame{width:100%;flex:1 1 auto;border:none;display:block;background:#010507}
+  .gs-fallback{
+    display:none;flex:1;align-items:center;justify-content:center;padding:24px;text-align:center;
+    background:radial-gradient(circle at 80% 15%,rgba(12,68,74,.45),#010507 60%);
+  }
+  .gs-fallback-card{
+    max-width:560px;background:#030c0f;border:1px solid #133940;border-left:3px solid #35e0e3;
+    border-radius:14px;padding:22px 24px;text-align:left;
+  }
+  .gs-fallback-card h2{margin:0 0 8px;font-size:18px;color:#35e0e3}
+  .gs-fallback-card p{margin:0 0 10px;font-size:13.5px;color:#a5c0c4;line-height:1.55}
+  .gs-fallback-card code{
+    display:block;background:#02080a;border:1px solid #103239;border-radius:8px;
+    padding:10px 12px;color:#86efac;font-family:Consolas,'Courier New',monospace;font-size:12.5px;word-break:break-all;
+  }
+  .gs-open{
+    position:fixed;right:14px;bottom:14px;z-index:20;
+    background:rgba(3,12,15,.92);color:#35e0e3;border:1px solid #164852;border-radius:999px;
+    padding:6px 13px;font-size:11.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 6px 20px rgba(0,0,0,.5);transition:border-color .2s,background .2s;
+  }
+  .gs-open:hover{border-color:#35e0e3;background:#071d23;color:#ffffff}
+</style>
+
+<div class="gs-wrap">
+  <iframe id="ing-soft-frame" class="gs-frame" title="Portafolio Introducción a la Ingeniería de Software" loading="eager" allowfullscreen></iframe>
+
+  <div id="ing-soft-fallback" class="gs-fallback">
+    <div class="gs-fallback-card">
+      <h2>Configuración pendiente de URL pública</h2>
+      <p>Para visualizar el portafolio integrado completo (10 semanas con capturas recuperadas de S13/S14, integrantes actualizados, página única del Caso Hospital Santa Rosa e Informe Académico y Lightbox) dentro de Google Sites, sube primero la carpeta del proyecto a <strong>GitHub Pages</strong>, <strong>Netlify</strong> o <strong>Cloudflare Pages</strong> y reemplaza el valor de <code>SITE_URL</code> en este código:</p>
+      <code>var SITE_URL = "https://tu-usuario.github.io/introduccion-ing-soft/";</code>
+    </div>
+  </div>
+
+  <a id="ing-soft-ext" class="gs-open" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Abrir pantalla completa ↗</a>
+</div>
+
+<script>
+(function () {
+  // === URL PÚBLICA DEFINITIVA EN GITHUB PAGES ===
+  var SITE_URL = "https://xiomarafidelia-droid.github.io/introduccion-ing-soft/";
+
+  var frame = document.getElementById("ing-soft-frame");
+  var fb = document.getElementById("ing-soft-fallback");
+  var ext = document.getElementById("ing-soft-ext");
+
+  if (!SITE_URL || SITE_URL.indexOf("REEMPLAZA_") === 0 || !/^https?:\/\//i.test(SITE_URL)) {
+    frame.style.display = "none";
+    fb.style.display = "flex";
+    return;
+  }
+
+  frame.src = SITE_URL;
+  ext.href = SITE_URL;
+  ext.style.display = "inline-block";
+})();
+</script>

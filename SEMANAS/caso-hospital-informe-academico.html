@@ -1,0 +1,651 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(18px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(26px,3.8vw,42px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 22px;font-size:15px;color:#89a7ab;max-width:860px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-pill-major{border-color:rgba(53,224,227,.5);color:#ffffff;background:rgba(53,224,227,.12)}
+  .gs-dk-pill-major-alt{border-color:rgba(192,132,252,.55);color:#f3e8ff;background:rgba(192,132,252,.14)}
+  .gs-dk-part{padding:30px clamp(18px,5vw,64px) 16px;background:linear-gradient(90deg,rgba(53,224,227,.1) 0%,rgba(3,12,15,.4) 65%,rgba(1,5,7,0) 100%);border-top:2px solid #164952;border-bottom:1px solid #0d2327}
+  .gs-dk-part-alt{background:linear-gradient(90deg,rgba(192,132,252,.14) 0%,rgba(10,8,20,.5) 65%,rgba(1,5,7,0) 100%);border-top:2px solid rgba(192,132,252,.55)}
+  .gs-dk-part h2{margin:6px 0 8px;font-size:clamp(22px,3vw,30px);color:#ffffff;text-transform:uppercase;letter-spacing:.5px}
+  .gs-dk-part p{margin:0 0 12px;font-size:14px;color:#9ebbc0;max-width:820px}
+  .gs-dk-dl{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:8px;border:1px solid #164952;background:#041216;color:#35e0e3;font-size:12.5px;font-weight:700;text-decoration:none}
+  .gs-dk-dl:hover{background:#082229;border-color:#35e0e3;color:#ffffff}
+  .gs-dk-sec{padding:26px clamp(18px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:clamp(18px,2.3vw,21px);color:#ffffff;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .gs-dk-sec h3.gs-dk-subh{margin:18px 0 8px;font-size:15.5px;color:#35e0e3}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-tag-alt{background:rgba(192,132,252,.14);border-color:rgba(192,132,252,.45);color:#d8b4fe}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:12px 0}
+  .gs-dk-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card h3{margin:0 0 8px;font-size:15px;color:#35e0e3}
+  .gs-dk-card p,.gs-dk-card li{font-size:13.5px;color:#a5c0c4;margin:0 0 7px}
+  .gs-dk-card ul,.gs-dk-card ol{margin:0 0 8px;padding-left:20px}
+  .gs-dk-card strong{color:#ddebed}
+  .gs-dk-nota{background:#030b0d;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13.5px;color:#cde4e7}
+  .gs-dk-nota strong{color:#35e0e3}
+  .gs-dk-tbl-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid #0f292e;border-radius:12px;background:#030c0f;-webkit-overflow-scrolling:touch}
+  .gs-dk-tbl{width:100%;border-collapse:collapse;font-size:13px;color:#b8d0d3;text-align:left;min-width:520px}
+  .gs-dk-tbl th{background:#071f24;color:#35e0e3;padding:10px 13px;border-bottom:1px solid #133940;font-weight:700;vertical-align:top}
+  .gs-dk-tbl td{padding:9px 13px;border-bottom:1px solid #0b2226;border-right:1px solid #0b2226;vertical-align:top}
+  .gs-dk-tbl td:last-child,.gs-dk-tbl th:last-child{border-right:none}
+  .gs-dk-tbl tr:last-child td{border-bottom:none}
+  .gs-dk-tbl ol,.gs-dk-tbl ul{margin:4px 0 6px;padding-left:18px}
+  .gs-dk-badge{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid #143a42;background:#051418;color:#cce6e8;font-size:11.5px;font-weight:600;margin:2px 4px 2px 0}
+  .gs-dk-badge-fn{border-color:rgba(53,224,227,.4);color:#35e0e3;background:rgba(53,224,227,.08)}
+  .gs-dk-badge-nf{border-color:rgba(192,132,252,.45);color:#c084fc;background:rgba(192,132,252,.08)}
+  .gs-dk-badge-im{border-color:rgba(251,113,133,.45);color:#fda4af;background:rgba(251,113,133,.08)}
+  .gs-dk-fig{margin:14px 0;background:#02080a;border:1px solid #0f2a2f;border-radius:12px;padding:12px;text-align:center}
+  .gs-dk-fig-head{text-align:left;font-size:11.5px;font-weight:700;color:#35e0e3;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .gs-dk-fig img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid #102e34;cursor:zoom-in}
+  .gs-dk-fig-light img{background:#ffffff;padding:10px}
+  .gs-dk-fig figcaption{margin-top:9px;font-size:12.2px;color:#89a7ab;text-align:left;line-height:1.45}
+  .gs-dk-actor-img{width:88px;height:auto;background:#ffffff;padding:6px;border-radius:8px;border:1px solid #15434c;display:block;cursor:zoom-in}
+  .gs-dk-pre{margin:0;background:#02080a;border:1px solid #0d272c;border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:12.6px;line-height:1.55;color:#d6eef0;white-space:pre}
+  .gs-dk-ref-list{margin:0;padding-left:20px}
+  .gs-dk-ref-list li{font-size:13.2px;color:#a5c0c4;margin-bottom:8px;word-break:break-word}
+  .gs-dk-ref-list a{color:#35e0e3;text-decoration:underline}
+  .gs-dk-foot{padding:18px clamp(18px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+
+<div class="gs-dk">
+  <!-- HERO PRINCIPAL DE LA PÁGINA UNIFICADA -->
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software · Trabajo Integrador y Documentación</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Caso Hospital Santa Rosa</span> e Informe Académico</h1>
+    <p class="gs-dk-sub">Página unificada que integra el modelado UML completo del <strong>Caso Hospital Santa Rosa</strong> (Sistema de Autoregistro de Pacientes con verificación por DNI y reconocimiento facial) y el <strong>Informe Académico</strong> íntegro de la asignatura.</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill gs-dk-pill-major" href="#apartado-hospital">Apartado 1: Caso Hospital Santa Rosa</a>
+      <a class="gs-dk-pill gs-dk-pill-major-alt" href="#apartado-informe">Apartado 2: Informe Académico</a>
+      <a class="gs-dk-pill" href="#hsr-requisitos">Requisitos HSR</a>
+      <a class="gs-dk-pill" href="#hsr-cus">Modelo CUS</a>
+      <a class="gs-dk-pill" href="#hsr-actividades">Diagramas de actividades</a>
+      <a class="gs-dk-pill" href="#inf-resumen">Resumen e Introducción</a>
+      <a class="gs-dk-pill" href="#inf-practica">Aplicación práctica</a>
+      <a class="gs-dk-pill" href="#inf-anexo">Referencias y Glosario</a>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- APARTADO 1: CASO HOSPITAL SANTA ROSA                                      -->
+  <!-- ========================================================================= -->
+  <div class="gs-dk-part" id="apartado-hospital">
+    <span class="gs-dk-tag">APARTADO 1</span>
+    <h2>Caso Hospital Santa Rosa</h2>
+    <p>Sistema de Autoregistro de Pacientes con verificación por DNI y reconocimiento facial — Modelado del negocio y Modelo de Casos de Uso del Sistema (UML).</p>
+    <a class="gs-dk-dl" href="../PAGINA_CASO+INFORME/CASO_HOSPITAL_SANTA_ROSA.docx" download>Descargar documento original (.docx) ↓</a>
+  </div>
+
+  <!-- 1.1 PRESENTACIÓN Y CONTEXTO DEL CASO -->
+  <div class="gs-dk-sec" id="hsr-contexto">
+    <h2><span class="gs-dk-tag">HSR 01</span> Presentación del Caso y Procedimiento Propuesto</h2>
+    <div class="gs-dk-card" style="margin-bottom:14px">
+      <h3>Contexto y problemática</h3>
+      <p>El Hospital Santa Rosa brinda atención de salud a la población de la ciudad y de distritos aledaños, a través de consulta externa, triaje, emergencia y hospitalización. Cuenta con 6 ventanillas de admisión, donde el personal registra manualmente los datos de cada paciente antes de su atención.</p>
+      <p>Durante la pandemia de COVID-19, la afluencia de pacientes aumentó de forma considerable: en promedio llegan más de 800 personas al día y el tiempo de espera para completar el registro supera los 90 minutos. Las ventanillas se saturan, se forman largas colas en las que pacientes sanos y posibles casos de COVID-19 permanecen juntos, aumentando el riesgo de contagio entre pacientes y personal de salud. Además, el registro manual genera errores de digitación y permite la suplantación de identidad (personas que se atienden con el DNI de otra persona).</p>
+      <p style="margin-bottom:0">Por ello, la dirección del hospital requiere un sistema de información que organice y agilice el registro de los pacientes, mediante cabinas de autoregistro en las que el paciente ingrese su DNI en una pantalla táctil y se verifique su identidad por reconocimiento facial, comparando su rostro con la foto registrada en su DNI (RENIEC). Como el rostro cambia con los años, la comparación debe usar un umbral de similitud (no una coincidencia exacta) y, si la verificación falla, un trabajador de admisión debe validar la identidad de forma manual.</p>
+    </div>
+
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Procedimiento de atención propuesto</h3>
+        <ol>
+          <li>El paciente llega al hospital y se dirige a una cabina de autoregistro disponible (las cabinas están separadas y se desinfectan periódicamente).</li>
+          <li>El paciente ingresa su número de DNI en la pantalla táctil de la cabina.</li>
+          <li>El sistema valida el DNI y obtiene desde RENIEC los datos y la foto registrada del ciudadano.</li>
+          <li>El sistema captura el rostro del paciente con la cámara de la cabina y lo compara con la foto del DNI, aplicando un umbral de similitud que tolera los cambios por el paso de los años.</li>
+          <li>Si la similitud supera el umbral, la identidad queda validada. Si no, el paciente puede intentarlo hasta 3 veces; al tercer fallo, el registro queda «Pendiente de validación» y se deriva al personal de admisión.</li>
+          <li>El personal de admisión valida manualmente al paciente comparando su DNI físico con su rostro y confirma o rechaza la validación en el sistema.</li>
+          <li>Con la identidad validada, el paciente indica su motivo de consulta y responde el cuestionario de síntomas; el sistema clasifica su prioridad y su ruta de atención (respiratoria o regular).</li>
+          <li>El sistema registra la atención y emite un ticket con el número de turno y la sala de espera.</li>
+          <li>El personal de salud consulta la cola, llama al siguiente paciente según su prioridad y lo atiende; al finalizar cierra la atención en el sistema.</li>
+        </ol>
+      </div>
+
+      <div class="gs-dk-card">
+        <h3>Estados de atención reconocidos (6 opciones)</h3>
+        <ul>
+          <li><strong>Iniciado:</strong> el que genera el paciente al iniciar su registro en la cabina.</li>
+          <li><strong>Pendiente:</strong> cuando la verificación facial falló y se deriva a validación manual por el personal de admisión.</li>
+          <li><strong>En espera:</strong> cuando la identidad fue validada y el sistema emitió el ticket de turno.</li>
+          <li><strong>En atención:</strong> cuando el personal de salud llama al paciente y comienza la atención.</li>
+          <li><strong>Atendido:</strong> cuando el personal de salud concluye la atención del paciente.</li>
+          <li><strong>No se presentó:</strong> cuando el paciente es llamado y no se presenta.</li>
+        </ul>
+        <div class="gs-dk-nota" style="margin-top:12px">
+          <strong>Información y trazabilidad requerida:</strong> Se debe registrar cada atención generada, las validaciones manuales y sus motivos, el personal que atendió a cada paciente, la afluencia por día, hora y servicio, los casos con sospecha de COVID-19 y el histórico de tiempos de espera e intentos fallidos de verificación facial para determinar mejoras en el proceso y en el uso de las cabinas.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2 REQUISITOS DEL SISTEMA -->
+  <div class="gs-dk-sec" id="hsr-requisitos">
+    <h2><span class="gs-dk-tag">HSR 02</span> Modelo de CUS — Identificación de Requisitos del Sistema</h2>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead>
+          <tr><th style="width:60px">N.°</th><th>Requisitos</th><th style="width:160px">Tipos de requisitos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>El sistema deberá utilizar un motor de base de datos SQL Server.</td><td><span class="gs-dk-badge gs-dk-badge-im">IMPLEMENTACIÓN</span></td></tr>
+          <tr><td>2</td><td>El sistema deberá funcionar las 24 horas del día, todos los días (atención de emergencias).</td><td><span class="gs-dk-badge gs-dk-badge-nf">NO FUNCIONAL</span></td></tr>
+          <tr><td>3</td><td>El sistema deberá tener un tiempo de respuesta menor a 5 segundos en la validación del DNI y en la comparación facial.</td><td><span class="gs-dk-badge gs-dk-badge-nf">NO FUNCIONAL</span></td></tr>
+          <tr><td>4</td><td>El sistema deberá proteger los datos personales y biométricos de los pacientes (Ley N.° 29733), cifrando la información y conservando la imagen facial solo el tiempo necesario.</td><td><span class="gs-dk-badge gs-dk-badge-nf">NO FUNCIONAL</span></td></tr>
+          <tr><td>5</td><td>La cabina deberá contar con una pantalla táctil de uso sencillo, que permita al paciente registrarse sin ayuda y con mínimo contacto con el personal.</td><td><span class="gs-dk-badge gs-dk-badge-nf">NO FUNCIONAL</span></td></tr>
+          <tr><td>6</td><td>El sistema deberá permitir al paciente ingresar su DNI en la pantalla de la cabina de autoregistro.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>7</td><td>El sistema deberá capturar el rostro del paciente y compararlo con la foto de su DNI, usando un umbral de similitud que tolere los cambios físicos producidos por el paso de los años.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>8</td><td>El sistema deberá permitir al paciente hasta 3 intentos de verificación facial y, si fallan, derivarlo a validación manual.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>10</td><td>El sistema deberá consultar al Sistema RENIEC para validar el DNI del paciente.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>11</td><td>El sistema deberá permitir al Sistema RENIEC entregar los datos y la foto registrada del ciudadano.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>12</td><td>El sistema deberá permitir al Personal de admisión consultar los registros en estado «Pendiente».</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>13</td><td>El sistema deberá permitir al Personal de admisión confirmar la validación manual de la identidad del paciente.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>14</td><td>El sistema deberá permitir al Personal de admisión rechazar la validación manual indicando su motivo.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>15</td><td>El sistema deberá permitir al paciente registrar el motivo de su consulta y sus síntomas (incluidos los de COVID-19).</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>16</td><td>El sistema deberá permitir al paciente responder el cuestionario de síntomas.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>17</td><td>El sistema deberá registrar la atención del paciente en estado «En espera» y emitirle un ticket con el número de turno y la sala asignada.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>18</td><td>El sistema deberá permitir al Personal de salud consultar la cola de pacientes en espera.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>19</td><td>El sistema deberá permitir al Personal de salud llamar al siguiente paciente.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+          <tr><td>20</td><td>El sistema deberá permitir al Personal de salud cerrar la atención del paciente.</td><td><span class="gs-dk-badge gs-dk-badge-fn">FUNCIONAL</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 1.3 MATRIZ DE CUS PRINCIPALES -->
+  <div class="gs-dk-sec" id="hsr-cus">
+    <h2><span class="gs-dk-tag">HSR 03</span> CUS Principales (Matriz de Requisitos vs. CUS)</h2>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead>
+          <tr><th style="width:55px">N.°</th><th>Requisito</th><th style="width:210px">CUS (Caso)</th><th>Descripción (objetivo)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>El sistema deberá permitir al paciente ingresar su DNI en la pantalla de la cabina de autoregistro.</td>
+            <td rowspan="3"><strong>CUS01 – Autenticar paciente</strong></td>
+            <td rowspan="3">Este CUS permitirá al paciente ingresar su DNI en la cabina y verificar su rostro con la foto de su DNI (RENIEC), solo se permite 3 intentos y usando un umbral de similitud para tolerar los cambios físicos producidos por los años.</td>
+          </tr>
+          <tr><td>2</td><td>El sistema deberá capturar el rostro del paciente y compararlo con la foto de su DNI, usando un umbral de similitud que tolere los cambios físicos producidos por el paso de los años.</td></tr>
+          <tr><td>3</td><td>El sistema deberá permitir al paciente hasta 3 intentos de verificación facial y, si fallan, derivarlo a validación manual.</td></tr>
+          <tr>
+            <td>14</td>
+            <td>El sistema deberá consultar al Sistema RENIEC para validar el DNI del paciente.</td>
+            <td rowspan="2"><strong>CUS02 – Validar DNI y entregar datos del ciudadano</strong></td>
+            <td rowspan="2">Este CUS permitirá al Sistema RENIEC validar el DNI del paciente y entregar los datos y la foto registrada del ciudadano.</td>
+          </tr>
+          <tr><td>15</td><td>El sistema deberá permitir al Sistema RENIEC entregar los datos y la foto registrada del ciudadano.</td></tr>
+          <tr>
+            <td>7</td>
+            <td>El sistema deberá permitir al Personal de admisión consultar los registros en estado «Pendiente».</td>
+            <td rowspan="3"><strong>CUS03 – Validar identidad manualmente</strong></td>
+            <td rowspan="3">Este CUS permitirá al Personal de admisión validar manualmente la identidad del paciente cuya verificación facial falló.</td>
+          </tr>
+          <tr><td>8</td><td>El sistema deberá permitir al Personal de admisión confirmar la validación manual de la identidad del paciente.</td></tr>
+          <tr><td>9</td><td>El sistema deberá permitir al Personal de admisión rechazar la validación manual indicando su motivo.</td></tr>
+          <tr>
+            <td>4</td>
+            <td>El sistema deberá permitir al paciente registrar el motivo de su consulta y sus síntomas (incluidos los de COVID-19).</td>
+            <td rowspan="3"><strong>CUS04 – Registrar atención y emitir turno</strong></td>
+            <td rowspan="3">Este CUS permitirá al paciente registrar su motivo de consulta y responder el cuestionario de síntomas, y emitir un ticket con el número de turno y sala asignada.</td>
+          </tr>
+          <tr><td>5</td><td>El sistema deberá permitir al paciente responder el cuestionario de síntomas.</td></tr>
+          <tr><td>6</td><td>El sistema deberá registrar la atención del paciente en estado «En espera» y emitirle un ticket con el número de turno y la sala asignada.</td></tr>
+          <tr>
+            <td>10</td>
+            <td>El sistema deberá permitir al Personal de salud consultar la cola de pacientes en espera.</td>
+            <td rowspan="3"><strong>CUS05 – Gestionar cola y atender paciente</strong></td>
+            <td rowspan="3">Este CUS permitirá al Personal de salud consultar la cola, llamar al siguiente paciente y cerrar su atención.</td>
+          </tr>
+          <tr><td>11</td><td>El sistema deberá permitir al Personal de salud llamar al siguiente paciente.</td></tr>
+          <tr><td>12</td><td>El sistema deberá permitir al Personal de salud cerrar la atención del paciente.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 1.4 ACTORES Y DIAGRAMA DE CUS -->
+  <div class="gs-dk-sec" id="hsr-actores">
+    <h2><span class="gs-dk-tag">HSR 04</span> Actores y Diagrama de Casos de Uso</h2>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead>
+          <tr><th style="width:140px">Actor</th><th>Descripción</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><figure class="gs-dk-fig gs-dk-fig-light" style="margin:0;padding:6px"><img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image1.png" alt="Actor: Paciente" loading="lazy" style="max-height:110px"></figure></td>
+            <td><strong>Paciente:</strong> Este actor del sistema se encarga de ingresar su DNI y verificar su rostro, registrar su motivo de consulta y síntomas, y obtener su ticket de turno.</td>
+          </tr>
+          <tr>
+            <td><figure class="gs-dk-fig gs-dk-fig-light" style="margin:0;padding:6px"><img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image2.png" alt="Actor: Personal de admisión" loading="lazy" style="max-height:110px"></figure></td>
+            <td><strong>Personal de admisión:</strong> Este actor del sistema se encarga de consultar los registros «Pendiente» y confirmar o rechazar la validación manual de la identidad del paciente.</td>
+          </tr>
+          <tr>
+            <td><figure class="gs-dk-fig gs-dk-fig-light" style="margin:0;padding:6px"><img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image3.png" alt="Actor: Personal de salud" loading="lazy" style="max-height:110px"></figure></td>
+            <td><strong>Personal de salud:</strong> Este actor del sistema se encarga de consultar la cola de pacientes, llamar al siguiente y cerrar su atención.</td>
+          </tr>
+          <tr>
+            <td><figure class="gs-dk-fig gs-dk-fig-light" style="margin:0;padding:6px"><img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image4.png" alt="Actor: Sistema RENIEC" loading="lazy" style="max-height:110px"></figure></td>
+            <td><strong>Sistema RENIEC:</strong> Este actor del sistema se encarga de validar el DNI y entregar los datos y la foto registrada del ciudadano.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="gs-dk-fig gs-dk-fig-light">
+      <div class="gs-dk-fig-head"><span>Diagrama de Casos de Uso · Hospital Santa Rosa</span><span>Clic para ampliar</span></div>
+      <img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image5.png" alt="Diagrama de Casos de Uso: Sistema de Autoregistro de Pacientes con los 4 actores y CUS01 a CUS05" loading="lazy">
+      <figcaption>Diagrama UML de Casos de Uso del Sistema de Autoregistro de Pacientes, relacionando Sistema RENIEC, Personal de admisión, Paciente y Personal de salud con CUS01–CUS05.</figcaption>
+    </figure>
+  </div>
+
+  <!-- 1.5 ESPECIFICACIÓN DE CADA CUS -->
+  <div class="gs-dk-sec" id="hsr-especificacion">
+    <h2><span class="gs-dk-tag">HSR 05</span> Especificación de cada CUS (CUS01 a CUS05)</h2>
+
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead><tr><th colspan="2">CUS01 – Autenticar paciente (DNI y rostro)</th></tr></thead>
+        <tbody>
+          <tr><td style="width:165px"><strong>Objetivo</strong></td><td>Este CUS permitirá al paciente ingresar su DNI en la cabina y verificar su rostro con la foto de su DNI (RENIEC), solo se permite 3 intentos y usando un umbral de similitud para tolerar los cambios físicos producidos por los años.</td></tr>
+          <tr><td><strong>Precondición</strong></td><td>El paciente debe estar en una cabina de autorregistro con su DNI.</td></tr>
+          <tr><td><strong>Flujo básico</strong></td><td><ol><li>El paciente se acerca a la cabina.</li><li>El paciente ingresa su DNI en la pantalla táctil.</li><li>El sistema valida el formato del DNI.</li><li>El sistema consulta la información en RENIEC.</li><li>El sistema obtiene los datos y la foto registrada del DNI.</li><li>El sistema solicita la captura facial.</li><li>El paciente captura su rostro en la cabina.</li><li>El sistema compara el rostro del paciente con la foto del DNI, aplicando el umbral de similitud.</li><li>El sistema confirma la identidad del paciente.</li><li>El CUS finaliza.</li></ol></td></tr>
+          <tr><td><strong>Flujo alternativo</strong></td><td><ul><li><strong>En el punto 3</strong>, si el formato del DNI no es válido: El sistema muestra un mensaje de error. El CUS finaliza.</li><li><strong>En el punto 4</strong>, si RENIEC no responde: El sistema registra la atención en estado «Pendiente» y la deriva a validación manual. El CUS finaliza.</li><li><strong>En el punto 8</strong>, si la similitud facial no supera el umbral: El sistema permite repetir la verificación facial (retorna al punto 6), hasta un máximo de 3 intentos. Si al tercer intento no se supera el umbral, el sistema registra la atención en estado «Pendiente» y la deriva al Personal de admisión. El CUS finaliza.</li></ul></td></tr>
+          <tr><td><strong>Postcondición</strong></td><td>La identidad del paciente queda validada, o el registro queda en estado «Pendiente de validación» para revisión manual.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead><tr><th colspan="2">CUS02 – Validar DNI y entregar datos del ciudadano</th></tr></thead>
+        <tbody>
+          <tr><td style="width:165px"><strong>Objetivo</strong></td><td>Este CUS permitirá al Sistema RENIEC validar el DNI del paciente y entregar los datos y la foto registrada del ciudadano.</td></tr>
+          <tr><td><strong>Precondición</strong></td><td>El Sistema RENIEC debe recibir la consulta de un número de DNI.</td></tr>
+          <tr><td><strong>Flujo básico</strong></td><td><ol><li>El Sistema RENIEC recibe la consulta del DNI.</li><li>El Sistema RENIEC valida el DNI consultado.</li><li>El Sistema RENIEC obtiene los datos del ciudadano.</li><li>El Sistema RENIEC entrega los datos y la fotografía registrada del ciudadano.</li><li>El CUS finaliza.</li></ol></td></tr>
+          <tr><td><strong>Flujo alternativo</strong></td><td><strong>En el punto 2</strong>, si el DNI no es válido: El Sistema RENIEC no entrega los datos ni fotos del ciudadano. El CUS finaliza.</td></tr>
+          <tr><td><strong>Postcondición</strong></td><td>Se entregaron correctamente los datos y la foto registrada del ciudadano.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead><tr><th colspan="2">CUS03 – Validar identidad manualmente</th></tr></thead>
+        <tbody>
+          <tr><td style="width:165px"><strong>Objetivo</strong></td><td>Este CUS permitirá al Personal de admisión validar manualmente la identidad del paciente cuya verificación facial falló.</td></tr>
+          <tr><td><strong>Precondición</strong></td><td>El Personal de admisión debe contar con un registro en estado «Pendiente».</td></tr>
+          <tr><td><strong>Flujo básico</strong></td><td><ol><li>El Personal de admisión consulta el registro en estado «Pendiente».</li><li>El personal de admisión solicita el documento de identidad.</li><li>El personal de admisión verifica la identidad del paciente comparando el documento con su rostro.</li><li>El personal de admisión confirma la validación manual.</li><li>El sistema registra la validación manual.</li><li>El CUS finaliza.</li></ol></td></tr>
+          <tr><td><strong>Flujo alternativo</strong></td><td><ul><li><strong>En el punto 2</strong>, si el paciente no cuenta con DNI: El personal de admisión registra otro documento válido. El CUS retorna al punto 3.</li><li><strong>En el punto 3</strong>, si la identidad no coincide o el DNI pertenece a otra persona: El personal rechaza la validación y registra una observación. El sistema registra la incidencia. El CUS finaliza.</li></ul></td></tr>
+          <tr><td><strong>Postcondición</strong></td><td>La identidad del paciente queda validada manualmente.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead><tr><th colspan="2">CUS04 – Registrar atención y emitir turno</th></tr></thead>
+        <tbody>
+          <tr><td style="width:165px"><strong>Objetivo</strong></td><td>Este CUS permitirá al paciente registrar su motivo de consulta y responder el cuestionario de síntomas, y emitir un ticket con el número de turno y sala asignada.</td></tr>
+          <tr><td><strong>Precondición</strong></td><td>La identidad del paciente debe estar validada.</td></tr>
+          <tr><td><strong>Flujo básico</strong></td><td><ol><li>El paciente indica su motivo de consulta.</li><li>El paciente responde el cuestionario de síntomas.</li><li>El sistema valida la información registrada.</li><li>El sistema clasifica la prioridad de atención y asigna la ruta de atención.</li><li>El sistema registra la atención en estado «En espera».</li><li>El sistema genera el ticket de turno.</li><li>El paciente obtiene su ticket con el número de turno y la sala de espera.</li><li>El CUS finaliza.</li></ol></td></tr>
+          <tr><td><strong>Flujo alternativo</strong></td><td><ul><li><strong>En el punto 3</strong>, existen datos obligatorios incompletos: El sistema solicita completar la información. El CUS finaliza.</li><li><strong>En el punto 4</strong>, se detecta sospecha de COVID-19: El sistema asigna la ruta respiratoria. El sistema alerta al personal de salud. El sistema genera el ticket correspondiente. El CUS finaliza.</li></ul></td></tr>
+          <tr><td><strong>Postcondición</strong></td><td>La atención queda registrada en estado «En espera» y el paciente cuenta con su ticket de turno.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead><tr><th colspan="2">CUS05 – Gestionar cola y atender paciente</th></tr></thead>
+        <tbody>
+          <tr><td style="width:165px"><strong>Objetivo</strong></td><td>Este CUS permitirá al Personal de salud consultar la cola, llamar al siguiente paciente y cerrar su atención.</td></tr>
+          <tr><td><strong>Precondición</strong></td><td>Existen atenciones en estado «En espera» y el personal de salud ha iniciado sesión.</td></tr>
+          <tr><td><strong>Flujo básico</strong></td><td><ol><li>El personal de salud consulta la lista de pacientes en espera.</li><li>El sistema muestra la lista ordenada por prioridad (las emergencias al inicio) y hora de llegada.</li><li>El personal de salud llama al siguiente paciente según su prioridad.</li><li>El sistema cambia el estado a «En atención» y muestra el turno en la pantalla de la sala.</li><li>El personal de salud registra el resultado de la atención.</li><li>El sistema cambia el estado a «Atendido» y guarda el historial.</li><li>El CUS finaliza.</li></ol></td></tr>
+          <tr><td><strong>Flujo alternativo</strong></td><td><strong>En el punto 3</strong>, el paciente no se presenta: El sistema registra la atención en estado «No se presentó». El CUS finaliza.</td></tr>
+          <tr><td><strong>Postcondición</strong></td><td>La atención queda cerrada en estado «Atendido» con su registro en el historial.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 1.6 DIAGRAMAS DE ACTIVIDADES -->
+  <div class="gs-dk-sec" id="hsr-actividades">
+    <h2><span class="gs-dk-tag">HSR 06</span> Diagramas de Actividades por cada CUS</h2>
+    <div class="gs-dk-grid">
+      <figure class="gs-dk-fig gs-dk-fig-light">
+        <div class="gs-dk-fig-head"><span>CUS01 · Autenticar paciente</span><span>Clic para ampliar</span></div>
+        <img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image6.png" alt="Diagrama de actividades: CUS01 – Autenticar paciente" loading="lazy">
+        <figcaption>Diagrama de actividades del CUS01: validación de DNI, consulta a RENIEC, captura facial y control de hasta 3 intentos o derivación a validación manual.</figcaption>
+      </figure>
+
+      <figure class="gs-dk-fig gs-dk-fig-light">
+        <div class="gs-dk-fig-head"><span>CUS02 · Validar DNI (RENIEC)</span><span>Clic para ampliar</span></div>
+        <img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image7.png" alt="Diagrama de actividades: CUS02 – Validar DNI y entregar datos del ciudadano" loading="lazy">
+        <figcaption>Diagrama de actividades del CUS02: recepción de consulta de DNI, validación y entrega de datos y fotografía registrada del ciudadano.</figcaption>
+      </figure>
+
+      <figure class="gs-dk-fig gs-dk-fig-light">
+        <div class="gs-dk-fig-head"><span>CUS03 · Validar identidad manualmente</span><span>Clic para ampliar</span></div>
+        <img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image8.png" alt="Diagrama de actividades: CUS03 – Validar identidad manualmente" loading="lazy">
+        <figcaption>Diagrama de actividades del CUS03: consulta de registros pendientes, verificación documental y confirmación o rechazo con registro de incidencia.</figcaption>
+      </figure>
+
+      <figure class="gs-dk-fig gs-dk-fig-light">
+        <div class="gs-dk-fig-head"><span>CUS04 · Registrar atención y emitir turno</span><span>Clic para ampliar</span></div>
+        <img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image9.png" alt="Diagrama de actividades: CUS04 – Registrar atención y emitir turno" loading="lazy">
+        <figcaption>Diagrama de actividades del CUS04: registro de motivo de consulta, cuestionario de síntomas, clasificación de ruta respiratoria o regular y emisión del ticket.</figcaption>
+      </figure>
+
+      <figure class="gs-dk-fig gs-dk-fig-light">
+        <div class="gs-dk-fig-head"><span>CUS05 · Gestionar cola y atender paciente</span><span>Clic para ampliar</span></div>
+        <img src="../PAGINA_CASO+INFORME/imagenes_caso_hospital/image10.png" alt="Diagrama de actividades: CUS05 – Gestionar cola y atender paciente" loading="lazy">
+        <figcaption>Diagrama de actividades del CUS05: consulta de cola priorizada, llamado al paciente, manejo de inasistencia y cierre de atención.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- APARTADO 2: INFORME ACADÉMICO                                             -->
+  <!-- ========================================================================= -->
+  <div class="gs-dk-part gs-dk-part-alt" id="apartado-informe">
+    <span class="gs-dk-tag gs-dk-tag-alt">APARTADO 2</span>
+    <h2>Informe Académico</h2>
+    <p>Introducción a la Ingeniería de Software — Fundamentos, algoritmos, programación, metodologías y ciclo de vida del software.</p>
+    <a class="gs-dk-dl" href="../PAGINA_CASO+INFORME/INFORME%20ACADEMICO..docx" download>Descargar documento original (.docx) ↓</a>
+  </div>
+
+  <!-- 2.1 PORTADA DOCUMENTAL, RESUMEN E INTRODUCCIÓN -->
+  <div class="gs-dk-sec" id="inf-resumen">
+    <h2><span class="gs-dk-tag gs-dk-tag-alt">INF 01</span> Presentación del Informe, Resumen Ejecutivo e Introducción</h2>
+
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Datos institucionales del informe</h3>
+        <ul>
+          <li><strong>Institución:</strong> Universidad Autónoma del Perú — Facultad de Ingeniería y Arquitectura</li>
+          <li><strong>Asignatura:</strong> Introducción a la Ingeniería de Software</li>
+          <li><strong>Autores:</strong> Xiomara Verde Huaynaccero, Martín Allccarima Berrú, Juan Sebastian de Jesus Torralba Suarez, Yeremi Aroquipa Janto</li>
+          <li><strong>Docente:</strong> Wilfredo Ricardo Gonzales Chomba</li>
+          <li><strong>Sección / Ciclo:</strong> Sección 18 · Ciclo I</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Resumen Ejecutivo</h3>
+        <p>El presente informe desarrolla una visión general de la asignatura Introducción a la Ingeniería de Software y explica los conceptos que permiten comprender cómo se construyen soluciones informáticas de manera ordenada. Se revisan los fundamentos de esta disciplina, la importancia de los algoritmos y la programación, las principales etapas del ciclo de vida del software y algunas metodologías utilizadas para organizar los proyectos. También se aborda la necesidad de definir requisitos, realizar pruebas y mantener documentación durante el desarrollo.</p>
+        <p>La ingeniería de software no consiste únicamente en escribir código. Antes de programar es necesario reconocer una necesidad, analizar a quién afecta, establecer qué debe hacer el sistema y diseñar una solución que pueda comprobarse. A partir de esta idea, se presenta como ejemplo un sistema sencillo para registrar tres calificaciones y calcular un promedio, tomando como referencia la propuesta desarrollada en el documento base. Este caso permite relacionar la teoría con el uso de variables, operaciones aritméticas, estructuras de control y validación de datos.</p>
+        <p>Finalmente, se destaca que la calidad de un producto depende tanto de su funcionamiento como de su facilidad de uso, confiabilidad y posibilidad de mantenimiento. El informe concluye que conocer los fundamentos de la ingeniería de software ayuda a desarrollar una forma de trabajo más lógica, colaborativa y responsable frente a los problemas que pueden resolverse mediante tecnología.</p>
+        <div>
+          <span class="gs-dk-badge">ingeniería de software</span>
+          <span class="gs-dk-badge">algoritmos</span>
+          <span class="gs-dk-badge">programación</span>
+          <span class="gs-dk-badge">ciclo de vida</span>
+          <span class="gs-dk-badge">metodologías</span>
+          <span class="gs-dk-badge">calidad</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gs-dk-card" style="margin-top:14px">
+      <h3>Introducción y Objetivos</h3>
+      <p>Actualmente, el software está presente en actividades cotidianas como estudiar, comunicarse, realizar pagos, organizar información y acceder a diferentes servicios. Muchas de estas tareas dependen de aplicaciones que deben funcionar correctamente y responder a las necesidades de las personas. Sin embargo, para obtener un producto confiable no basta con escribir instrucciones en un lenguaje de programación; también se necesita comprender el problema y planificar cada etapa del trabajo.</p>
+      <p>La asignatura Introducción a la Ingeniería de Software permite conocer los principios básicos que orientan la creación de soluciones informáticas. A través de sus contenidos se estudia cómo identificar necesidades, establecer requisitos, representar procedimientos mediante algoritmos, diseñar una solución, programarla y comprobar sus resultados. Además, se revisan metodologías que ayudan a distribuir responsabilidades, organizar tiempos y evaluar los avances de un proyecto.</p>
+      <p>El propósito de este informe es explicar de manera general los principales temas de la asignatura, relacionándolos entre sí y mostrando por qué son importantes durante el desarrollo de software. Para ello, se consideran los conceptos de ingeniería de software, algoritmos, programación, ciclo de vida, metodologías de desarrollo y calidad. Como ejemplo de aplicación se retoma el registro y cálculo de promedios académicos, una situación sencilla que permite observar cómo una necesidad puede transformarse en una propuesta algorítmica.</p>
+      <div class="gs-dk-grid" style="margin-top:12px">
+        <div class="gs-dk-nota" style="margin:0">
+          <strong>Objetivo general:</strong> Explicar los fundamentos de la ingeniería de software y su relación con los algoritmos, la programación, las metodologías y el ciclo de vida del software.
+        </div>
+        <div class="gs-dk-card" style="margin:0">
+          <h3>Objetivos específicos</h3>
+          <ul style="margin-bottom:0">
+            <li>Reconocer el concepto, la finalidad y la importancia de la ingeniería de software.</li>
+            <li>Comprender qué es un algoritmo y cómo se representa antes de programarlo.</li>
+            <li>Identificar las etapas principales del ciclo de vida de un producto de software.</li>
+            <li>Describir las características generales de los modelos tradicionales e iterativos de desarrollo.</li>
+            <li>Valorar la importancia de los requisitos, las pruebas, la documentación y la calidad.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 SECCIONES 1 Y 2 DEL INFORME -->
+  <div class="gs-dk-sec" id="inf-fundamentos">
+    <h2><span class="gs-dk-tag gs-dk-tag-alt">INF 02</span> 1. Fundamentos de la Ingeniería de Software</h2>
+    <div class="gs-dk-grid-3">
+      <div class="gs-dk-card">
+        <h3>1.1 Concepto e importancia</h3>
+        <p>La ingeniería de software es una disciplina que aplica métodos, procesos y herramientas para desarrollar, operar y mantener productos de software. Su finalidad es que las soluciones respondan a necesidades concretas y que su construcción no dependa de decisiones improvisadas. Por esa razón, incluye actividades como el análisis, el diseño, la programación, las pruebas, la documentación y el mantenimiento.</p>
+        <p>Su importancia se observa cuando un proyecto necesita coordinar a varias personas, manejar información o cumplir determinadas condiciones de funcionamiento. Si no existe una planificación, es posible que el resultado no resuelva el problema original, que aparezcan errores o que modificar el sistema resulte complicado. En cambio, trabajar con un proceso definido permite revisar los avances y detectar dificultades antes de que se conviertan en problemas mayores.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>1.2 Diferencia entre programa y producto de software</h3>
+        <p>Un programa puede entenderse como un conjunto de instrucciones que una computadora ejecuta para realizar una tarea. Un producto de software suele ser más amplio: además del código, puede incluir interfaces, archivos de configuración, documentación, procedimientos de instalación, pruebas y mecanismos de soporte. Esta diferencia ayuda a comprender que la ingeniería de software se ocupa del producto completo y no solamente de la programación.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>1.3 Principios y características de calidad</h3>
+        <p>Una solución de software debe cumplir el propósito para el que fue creada, pero también debe ofrecer condiciones adecuadas para sus usuarios y para quienes tendrán que mantenerla. Entre las características que suelen considerarse se encuentran la adecuación funcional, la usabilidad, la confiabilidad, la eficiencia y la mantenibilidad. La norma ISO/IEC 25010:2023 presenta un modelo de calidad de producto que sirve como referencia para organizar y evaluar estas características.</p>
+        <p>En términos prácticos, una aplicación útil debe entregar resultados correctos, ser comprensible, responder en un tiempo razonable y permitir ajustes cuando cambien las necesidades. La calidad, por lo tanto, no se revisa únicamente al terminar el proyecto: debe tenerse en cuenta desde la definición de los requisitos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="inf-algoritmos">
+    <h2><span class="gs-dk-tag gs-dk-tag-alt">INF 03</span> 2. Algoritmos y Programación</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>2.1 Concepto y características de un algoritmo</h3>
+        <p>Un algoritmo es una secuencia finita y ordenada de pasos que permite resolver un problema o realizar una tarea. Para que sea útil, sus instrucciones deben ser claras, tener un orden lógico, recibir los datos necesarios y producir un resultado. También debe contemplar las condiciones que pueden presentarse durante su ejecución.</p>
+        <p>Antes de escribir un programa, elaborar el algoritmo ayuda a pensar en la solución sin depender todavía de un lenguaje específico. De esta manera, se puede revisar si faltan pasos, si existen decisiones que deben tomarse o si una operación necesita repetirse.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>2.2 Representación de algoritmos</h3>
+        <p>Los algoritmos pueden representarse mediante descripciones en lenguaje natural, pseudocódigo o diagramas de flujo. El pseudocódigo utiliza expresiones sencillas parecidas a las instrucciones de programación, pero no exige respetar la sintaxis de un lenguaje particular. Los diagramas de flujo, por su parte, muestran gráficamente el orden de las acciones y las decisiones mediante símbolos conectados.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>2.3 Variables, datos y estructuras de control</h3>
+        <p>Las variables permiten almacenar información que puede cambiar durante la ejecución de un algoritmo. Por ejemplo, en un sistema de calificaciones se pueden utilizar las variables nota, suma y promedio. Los datos pueden ser numéricos, de texto o de otros tipos, según la información que necesite procesarse.</p>
+        <p>Las estructuras de control organizan el comportamiento del algoritmo. La estructura secuencial ejecuta instrucciones una después de otra; la selectiva permite elegir entre alternativas según una condición; y la iterativa repite un conjunto de instrucciones mientras se cumpla una condición o hasta completar una cantidad determinada de pasos. Estas estructuras son esenciales para construir procedimientos ordenados.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>2.4 Relación entre algoritmo y programación</h3>
+        <p>El algoritmo describe la lógica de la solución, mientras que la programación consiste en traducir esa lógica a un lenguaje que pueda ejecutar una computadora. Durante esta traducción se deben respetar las reglas del lenguaje y elegir estructuras adecuadas. Lenguajes como Python se utilizan con frecuencia en cursos introductorios porque permiten expresar operaciones y condiciones con una sintaxis relativamente sencilla.</p>
+        <p>La programación también exige revisar los errores. Algunos se producen por escribir incorrectamente una instrucción, otros aparecen cuando el programa se ejecuta y otros se deben a que la lógica no resuelve correctamente el problema. Por eso, programar implica escribir, ejecutar, comprobar y corregir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 SECCIONES 3, 4 Y 5 DEL INFORME -->
+  <div class="gs-dk-sec" id="inf-ciclo">
+    <h2><span class="gs-dk-tag gs-dk-tag-alt">INF 04</span> 3. Ciclo de Vida del Software</h2>
+    <div class="gs-dk-nota">
+      El ciclo de vida del software reúne las actividades que permiten transformar una necesidad en un producto y mantenerlo durante el tiempo que sea utilizado. Aunque la organización puede variar según el proyecto, normalmente se consideran el análisis de requisitos, el diseño, la implementación, las pruebas, la entrega y el mantenimiento. Estas etapas están relacionadas y pueden repetirse cuando se detectan cambios o nuevos requerimientos.
+    </div>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>3.1 Análisis de requisitos</h3>
+        <p>En esta etapa se identifica el problema que se desea resolver y se determina qué esperan los usuarios del sistema. Los requisitos funcionales describen las acciones o servicios que el software debe ofrecer. Por ejemplo, registrar una nota y calcular un promedio. Los requisitos no funcionales expresan condiciones de calidad, como facilidad de uso, confiabilidad, seguridad o tiempo de respuesta.</p>
+        <p>Definir los requisitos ayuda a establecer límites. También evita que el equipo agregue funciones que no fueron solicitadas y permite contar con criterios para comprobar si el producto cumple su propósito.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>3.2 Diseño</h3>
+        <p>El diseño organiza la solución antes de construirla. En esta fase se puede definir cómo se distribuirán las partes del sistema, qué información se necesita, cómo se relacionarán los componentes y qué verá el usuario. Los diagramas, modelos y descripciones ayudan a comunicar las decisiones del equipo y sirven como guía para la implementación.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>3.3 Implementación</h3>
+        <p>La implementación consiste en convertir el diseño y los algoritmos en código mediante un lenguaje de programación. En esta etapa se crean las funciones necesarias y se integran los componentes. Es conveniente mantener nombres claros, organizar el código y seguir criterios comunes para facilitar la lectura y las futuras modificaciones.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>3.4 Pruebas, entrega y mantenimiento</h3>
+        <p>Las pruebas permiten comprobar el comportamiento del sistema y encontrar diferencias entre los resultados obtenidos y los esperados. Se pueden revisar partes pequeñas del programa, la interacción entre componentes y el funcionamiento general desde la perspectiva del usuario. Después de verificar el producto, se puede preparar su entrega o puesta en funcionamiento.</p>
+        <p>El mantenimiento comprende las modificaciones que se realizan después de la entrega. Puede ser necesario corregir errores, adaptar el software a un entorno diferente o incorporar nuevas funciones. Por ello, la documentación y la organización del código son importantes incluso cuando el programa ya está funcionando.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="inf-metodologias">
+    <h2><span class="gs-dk-tag gs-dk-tag-alt">INF 05</span> 4. Metodologías de Desarrollo y 5. Requisitos, Pruebas y Documentación</h2>
+    <div class="gs-dk-nota">
+      Una metodología o modelo de desarrollo establece una manera de organizar las actividades de un proyecto. No existe un único enfoque adecuado para todos los casos: la elección depende del tamaño del sistema, la claridad de los requisitos, el tiempo disponible y la posibilidad de que las necesidades cambien.
+    </div>
+    <div class="gs-dk-grid-3">
+      <div class="gs-dk-card">
+        <h3>4.1 Modelo en cascada</h3>
+        <p>El modelo en cascada organiza el trabajo en etapas consecutivas. En términos generales, primero se analizan los requisitos, luego se diseña, se implementa, se prueba y finalmente se entrega el producto. Su estructura facilita comprender qué debe completarse en cada fase, pero puede resultar poco flexible cuando los requisitos cambian después de haber avanzado.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>4.2 Modelo incremental y prototipado</h3>
+        <p>El modelo incremental desarrolla el producto por partes. En lugar de construir todas las funciones al mismo tiempo, se implementa primero un conjunto básico y luego se agregan nuevas capacidades. Esto permite revisar avances y recibir observaciones antes de completar el sistema.</p>
+        <p>El prototipado consiste en elaborar una versión preliminar para explorar una idea, aclarar requisitos o recibir comentarios de los usuarios. Un prototipo no necesariamente es el producto final; su utilidad principal es ayudar a comprender mejor qué solución conviene construir.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>4.3 Enfoques ágiles y Scrum</h3>
+        <p>Los enfoques ágiles dan importancia a la colaboración, la entrega frecuente de resultados y la capacidad de responder a los cambios. El Manifiesto Ágil destaca las interacciones entre las personas, el software funcional, la colaboración con el cliente y la adaptación. Estos valores no significan que la planificación o la documentación desaparezcan, sino que se busca mantenerlas al servicio del desarrollo.</p>
+        <p>Scrum es un marco de trabajo ágil que organiza el avance en periodos breves llamados sprints. Durante el proceso, el equipo revisa lo realizado, identifica dificultades y adapta el trabajo siguiente. Para aplicar Scrum de manera adecuada se deben comprender sus responsabilidades, eventos y artefactos; por ello, no basta con llamar sprint a cualquier periodo de trabajo.</p>
+        <p>En proyectos académicos pequeños puede ser útil adoptar algunas prácticas de estos enfoques, como dividir las tareas, asignar responsables, revisar avances y conversar sobre los problemas. Esto no equivale necesariamente a implementar una metodología formal, pero ayuda a mejorar la coordinación del equipo.</p>
+      </div>
+    </div>
+
+    <div class="gs-dk-card" style="margin-top:14px">
+      <h3>5. Importancia de los requisitos, las pruebas y la documentación</h3>
+      <p>Los requisitos, las pruebas y la documentación se complementan. Los requisitos explican qué debe hacer el sistema y bajo qué condiciones; las pruebas permiten comprobar si se cumple lo solicitado; y la documentación registra cómo se ha organizado y construido la solución. Si alguno de estos elementos se descuida, resulta más difícil evaluar el proyecto o continuar trabajando en él.</p>
+      <p>Las pruebas deben considerar tanto situaciones habituales como valores límite y entradas incorrectas. Por ejemplo, si un sistema acepta calificaciones de 0 a 20, no debería permitir que se registre un valor fuera de ese intervalo. También debe manejar adecuadamente una entrada que no sea numérica. Diseñar estos casos antes de ejecutar el programa permite comprobar de forma ordenada su comportamiento.</p>
+      <p style="margin-bottom:0">La documentación puede incluir la descripción del problema, los requisitos, los diagramas, el pseudocódigo, las instrucciones de uso y los resultados de las pruebas. En un trabajo académico, además, permite mostrar qué se realizó realmente y distinguir los resultados comprobados de aquellos que solo se esperan obtener.</p>
+    </div>
+  </div>
+
+  <!-- 2.4 SECCIÓN 6: APLICACIÓN PRÁCTICA -->
+  <div class="gs-dk-sec" id="inf-practica">
+    <h2><span class="gs-dk-tag gs-dk-tag-alt">INF 06</span> 6. Aplicación Práctica: Sistema de Registro de Promedios</h2>
+    <p style="font-size:14px;color:#a5c0c4;margin:0 0 12px">Para relacionar los conceptos explicados, se considera el caso de un estudiante que necesita registrar tres calificaciones y obtener su promedio. Si realiza el cálculo manualmente, puede equivocarse al sumar, dividir o copiar una nota. Una solución algorítmica sencilla permite ordenar el ingreso de datos y verificar que cada calificación esté dentro de la escala establecida.</p>
+
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>6.1 Alcance y requisitos</h3>
+        <p>Como supuesto de trabajo, se utiliza una escala de 0 a 20 y se considera que las tres evaluaciones tienen el mismo peso. El sistema debe solicitar tres notas, comprobar que sean numéricas y válidas, calcular el promedio aritmético y mostrarlo con dos decimales. No se considera el almacenamiento permanente, el acceso con contraseña ni la conexión con una plataforma institucional.</p>
+        <h3 style="margin-top:14px">6.2 Diseño del procedimiento</h3>
+        <p>El algoritmo puede utilizar un contador para controlar el ingreso de las tres notas y una variable acumuladora para sumar los valores aceptados. Si una entrada no es numérica o está fuera del rango permitido, se muestra un aviso y se vuelve a solicitar el dato. Cuando se han ingresado tres notas válidas, se divide la suma entre tres:</p>
+        <div class="gs-dk-nota"><strong>Fórmula:</strong> <code>Promedio = (nota 1 + nota 2 + nota 3) / 3</code></div>
+      </div>
+
+      <div class="gs-dk-card">
+        <h3>Pseudocódigo propuesto</h3>
+        <pre class="gs-dk-pre"><code>INICIO
+    CONSTANTE CANTIDAD &lt;- 3
+    contador &lt;- 1
+    suma &lt;- 0
+    MIENTRAS contador &lt;= CANTIDAD HACER
+        LEER nota
+        SI nota es numérica Y 0 &lt;= nota &lt;= 20 ENTONCES
+            suma &lt;- suma + nota
+            contador &lt;- contador + 1
+        SINO
+            ESCRIBIR "Dato inválido. Ingrese una nota entre 0 y 20"
+        FIN SI
+    FIN MIENTRAS
+    promedio &lt;- suma / CANTIDAD
+    ESCRIBIR REDONDEAR(promedio, 2)
+FIN</code></pre>
+      </div>
+    </div>
+
+    <h3 class="gs-dk-subh">6.3 Casos de prueba propuestos</h3>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead>
+          <tr><th style="width:70px">Caso</th><th>Datos ingresados</th><th>Resultado esperado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>10, 10, 10</code></td><td>Promedio: 10.00</td></tr>
+          <tr><td>2</td><td><code>0, 0, 0</code></td><td>Promedio: 0.00</td></tr>
+          <tr><td>3</td><td><code>20, 20, 20</code></td><td>Promedio: 20.00</td></tr>
+          <tr><td>4</td><td><code>15, 18, 17</code></td><td>Promedio: 16.67</td></tr>
+          <tr><td>5</td><td><code>21 y luego 12</code></td><td>21 se rechaza; 12 se acepta</td></tr>
+          <tr><td>6</td><td><code>-1 y luego 14</code></td><td>-1 se rechaza; 14 se acepta</td></tr>
+          <tr><td>7</td><td><code>Texto y luego 16</code></td><td>El texto se rechaza y se solicita otra nota</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gs-dk-nota">
+      <strong>Nota de validación:</strong> Los resultados de la tabla son resultados esperados a partir de la lógica propuesta. Para afirmar que el algoritmo funciona, es necesario implementarlo y ejecutar cada caso en el lenguaje o herramienta elegida. Esta distinción es importante porque diseñar una solución no equivale a demostrar que ya fue ejecutada.
+    </div>
+  </div>
+
+  <!-- 2.5 CONCLUSIONES, RECOMENDACIONES, REFERENCIAS Y GLOSARIO -->
+  <div class="gs-dk-sec" id="inf-anexo" style="border-bottom:none">
+    <h2><span class="gs-dk-tag gs-dk-tag-alt">INF 07</span> Conclusiones, Recomendaciones, Referencias y Anexo</h2>
+
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Conclusiones</h3>
+        <p>La ingeniería de software permite abordar los problemas informáticos mediante un proceso organizado que comienza con la comprensión de una necesidad y continúa con el análisis, el diseño, la implementación, las pruebas y el mantenimiento. Por ello, su campo de trabajo es más amplio que la programación, ya que también considera la coordinación del equipo, la documentación y la calidad del producto.</p>
+        <p>Los algoritmos cumplen una función fundamental porque permiten ordenar los pasos necesarios para resolver un problema antes de trasladarlos a un lenguaje de programación. El uso de variables y estructuras secuenciales, selectivas e iterativas facilita expresar procedimientos claros y controlar diferentes situaciones durante la ejecución.</p>
+        <p>El ciclo de vida y las metodologías de desarrollo ayudan a distribuir el trabajo y revisar los resultados en cada etapa. El modelo en cascada, el enfoque incremental, el prototipado y las prácticas ágiles ofrecen alternativas que pueden seleccionarse de acuerdo con las características del proyecto. En todos los casos, es importante mantener comunicación entre los integrantes y verificar que la solución responda a los requisitos.</p>
+        <p style="margin-bottom:0">El ejemplo del registro de promedios muestra que incluso un problema sencillo requiere definir entradas, establecer reglas de validación, diseñar el procedimiento y preparar pruebas. También permite reconocer que los resultados esperados deben comprobarse mediante una ejecución real antes de presentarlos como evidencia.</p>
+      </div>
+
+      <div class="gs-dk-card">
+        <h3>Recomendaciones</h3>
+        <ul>
+          <li>Analizar el problema y conversar con los usuarios antes de comenzar a programar.</li>
+          <li>Redactar requisitos claros y verificables para delimitar el alcance del proyecto.</li>
+          <li>Representar la lógica mediante pseudocódigo o diagramas de flujo antes de escribir el código.</li>
+          <li>Probar el programa con datos habituales, valores límite y entradas no válidas.</li>
+          <li>Organizar las tareas del equipo, registrar los acuerdos y mantener documentación actualizada.</li>
+          <li>Verificar las fuentes bibliográficas y adecuar las referencias a las indicaciones del docente.</li>
+        </ul>
+
+        <h3 style="margin-top:16px">Referencias</h3>
+        <ol class="gs-dk-ref-list">
+          <li>Beck, K., Beedle, M., van Bennekum, A., Cockburn, A., Cunningham, W., Fowler, M., Grenning, J., Highsmith, J., Hunt, A., Jeffries, R., Kern, J., Marick, B., Martin, R. C., Mellor, S., Schwaber, K., Sutherland, J., &amp; Thomas, D. (2001). <em>Manifesto for Agile Software Development</em>. <a href="https://agilemanifesto.org/" target="_blank" rel="noopener noreferrer">https://agilemanifesto.org/</a></li>
+          <li>IEEE Computer Society. (2024). <em>Guide to the Software Engineering Body of Knowledge (SWEBOK Guide)</em>, version 4.0. <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering" target="_blank" rel="noopener noreferrer">https://www.computer.org/education/bodies-of-knowledge/software-engineering</a></li>
+          <li>International Organization for Standardization. (2023). <em>ISO/IEC 25010:2023 Systems and software engineering—Systems and software quality requirements and evaluation (SQuaRE)—Product quality model</em>. <a href="https://www.iso.org/standard/78176.html" target="_blank" rel="noopener noreferrer">https://www.iso.org/standard/78176.html</a></li>
+          <li>O’Regan, G. (2022). <em>Concise guide to software engineering: From fundamentals to application methods</em>. Springer. <a href="https://doi.org/10.1007/978-3-031-07816-3" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-3-031-07816-3</a></li>
+          <li>Pressman, R. S., &amp; Maxim, B. R. (2020). <em>Software engineering: A practitioner’s approach</em> (9th ed.). McGraw Hill.</li>
+          <li>Schwaber, K., &amp; Sutherland, J. (2020). <em>The Scrum Guide: The definitive guide to Scrum</em>. <a href="https://scrumguides.org/" target="_blank" rel="noopener noreferrer">https://scrumguides.org/</a></li>
+          <li>Sommerville, I. (2021). <em>Software engineering</em> (10th ed.). Pearson.</li>
+          <li>Universidad Autónoma del Perú. (2026). <em>Materiales de clase de Introducción a la Ingeniería de Software</em>. [Diapositivas de clase].</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="gs-dk-subh">Anexo: Glosario Básico</h3>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead>
+          <tr><th style="width:210px">Término</th><th>Definición</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Algoritmo</strong></td><td>Conjunto finito y ordenado de instrucciones para resolver un problema.</td></tr>
+          <tr><td><strong>Código fuente</strong></td><td>Conjunto de instrucciones escritas en un lenguaje de programación.</td></tr>
+          <tr><td><strong>Depuración</strong></td><td>Proceso de localizar, analizar y corregir errores en un programa.</td></tr>
+          <tr><td><strong>Mantenimiento</strong></td><td>Cambios realizados al software después de su entrega para corregirlo, adaptarlo o mejorarlo.</td></tr>
+          <tr><td><strong>Pseudocódigo</strong></td><td>Forma de describir la lógica de un algoritmo sin depender de la sintaxis de un lenguaje específico.</td></tr>
+          <tr><td><strong>Requisito funcional</strong></td><td>Función o servicio que el sistema debe proporcionar.</td></tr>
+          <tr><td><strong>Requisito no funcional</strong></td><td>Condición o atributo de calidad que debe cumplir el sistema.</td></tr>
+          <tr><td><strong>Validación</strong></td><td>Comprobación de que los datos o el producto cumplen las condiciones establecidas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Caso Hospital Santa Rosa e Informe Académico</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+<!-- FIN DEL CODIGO -->

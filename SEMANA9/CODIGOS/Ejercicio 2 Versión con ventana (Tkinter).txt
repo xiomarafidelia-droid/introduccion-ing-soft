@@ -1,0 +1,70 @@
+# IMPORTAMOS LA BIBLIOTECA TKINTER
+import tkinter as tk
+
+# CREAR LA VENTANA PRINCIPAL
+ventana = tk.Tk()
+
+# ESTABLECER EL TITULO DE LA VENTANA
+ventana.title("Consumo de internet")
+
+# DEFINIR EL TAMAÑO DE LA VENTANA
+ventana.geometry("400x450")
+
+# DECLARAR LAS VARIABLES
+Cantidad_videos = 3
+Tamaño_video = 500
+Cantidad_documentos = 5
+Tamaño_documento = 200
+Cantidad_programas = 2
+Tamaño_programa = 1.5
+
+# CALCULAR LOS CONSUMOS
+Consumo_videos = Cantidad_videos * Tamaño_video
+Consumo_documentos = Cantidad_documentos * Tamaño_documento
+Consumo_programas = Cantidad_programas * Tamaño_programa
+
+# CALCULAR EL CONSUMO TOTAL EN GB
+Consumo_total = (Consumo_videos + Consumo_documentos) / 1000 + Consumo_programas
+
+
+# CREAMOS EL TITULO DE LA INTERFAZ
+titulo = tk.Label(
+    ventana,
+    text="Consumo de internet",
+    font=("Arial", 16, "bold")
+)
+
+# MOSTRAR EL TITULO
+titulo.pack(pady=25)
+
+# CREAMOS UNA ETIQUETA PARA LOS VIDEOS
+etiqueta_video = tk.Label(
+    ventana,
+    text=f"Consumo de videos: {Consumo_videos:.2f} MB"
+)
+etiqueta_video.pack()
+
+# CREAMOS UNA ETIQUETA PARA LOS DOCUMENTOS
+etiqueta_documento = tk.Label(
+    ventana,
+    text=f"Consumo de documentos: {Consumo_documentos:.2f} MB"
+)
+etiqueta_documento.pack()
+
+# CREAMOS UNA ETIQUETA PARA LOS PROGRAMAS
+etiqueta_programa = tk.Label(
+    ventana,
+    text=f"Consumo de programas: {Consumo_programas:.2f} GB"
+)
+etiqueta_programa.pack()
+
+# CREAMOS UNA ETIQUETA PARA EL CONSUMO TOTAL
+etiqueta_consumo = tk.Label(
+    ventana,
+    text=f"Consumo total: {Consumo_total:.2f} GB"
+)
+etiqueta_consumo.pack(pady=20)
+
+# EJECUTAR LA VENTANA
+ventana.mainloop()
+

@@ -1,0 +1,236 @@
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(20px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:780px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(20px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:20px;color:#ffffff;display:flex;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}
+  .gs-dk-grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card h3{margin:0 0 8px;font-size:15px;color:#35e0e3}
+  .gs-dk-card p,.gs-dk-card li{font-size:13.5px;color:#a5c0c4;margin:0 0 6px}
+  .gs-dk-card ul{margin:0;padding-left:18px}
+  .gs-dk-nota{background:#030b0d;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13.5px;color:#cde4e7}
+  .gs-dk-nota strong{color:#35e0e3}
+  .gs-dk-svg{background:#02080a;border:1px solid #0f2a2f;border-radius:12px;padding:14px;overflow-x:auto;text-align:center;margin:14px 0}
+  .gs-dk-svg-cap{text-align:left;font-size:12px;font-weight:700;color:#35e0e3;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px}
+  .gs-dk-num{display:inline-block;background:rgba(53,224,227,.14);border:1px solid rgba(53,224,227,.45);color:#35e0e3;font-weight:800;padding:0 7px;border-radius:5px;font-size:12px;margin-right:6px}
+  .gs-dk-foot{padding:18px clamp(20px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+
+<div class="gs-dk">
+  <!-- HERO -->
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software · Sesión 7</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Calidad</span> del Software</h1>
+    <p class="gs-dk-sub">Qué es la calidad del software, modelos de calidad (ISO/IEC 25010) y tres atributos clave: usabilidad, confiabilidad y eficiencia.</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#s7-ruta">Ruta</a>
+      <a class="gs-dk-pill" href="#s7-que">Qué es calidad</a>
+      <a class="gs-dk-pill" href="#s7-modelos">Modelos de calidad</a>
+      <a class="gs-dk-pill" href="#s7-iso">ISO/IEC 25010</a>
+      <a class="gs-dk-pill" href="#s7-atributos">Tres atributos</a>
+      <a class="gs-dk-pill" href="#s7-cierre">Cierre</a>
+    </div>
+  </div>
+
+  <!-- 01 RUTA Y TEMARIO -->
+  <div class="gs-dk-sec" id="s7-ruta">
+    <h2><span class="gs-dk-tag">01</span> Resultado de Aprendizaje y Temario</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Resultado de aprendizaje de la sesión</h3>
+        <p>Al finalizar la sesión, el estudiante reconoce los atributos de calidad del software y su importancia, relacionándolos con un producto conocido a través de un análisis breve, con perseverancia en la evaluación crítica.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Temario</h3>
+        <ul>
+          <li><strong>1.</strong> Calidad del Software</li>
+          <li><strong>2.</strong> Modelos de calidad</li>
+          <li><strong>3.</strong> Atributos como la usabilidad, confiabilidad y eficiencia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 QUÉ ES CALIDAD E IMPORTANCIA -->
+  <div class="gs-dk-sec" id="s7-que">
+    <h2><span class="gs-dk-tag">02</span> ¿Qué es Calidad del Software e Importancia?</h2>
+    <div class="gs-dk-nota">
+      Se relaciona con el nivel en que un sistema, artículo o componente cumple con las <strong>necesidades funcionales, no funcionales</strong> y las aspiraciones del usuario final. Según Pressman: <em>«La calidad del software es la conformidad con los requisitos funcionales y de rendimiento, así como con estándares explícitos»</em> [1].
+    </div>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Elementos fundamentales y 5 aspectos</h3>
+        <ul>
+          <li><strong>Cumplimiento de requisitos</strong> y <strong>adhesión a estándares</strong> de ingeniería.</li>
+          <li><span class="gs-dk-num">1</span><strong>Confiabilidad:</strong> funcionar sin fallas durante un tiempo dado.</li>
+          <li><span class="gs-dk-num">2</span><strong>Eficiencia:</strong> uso óptimo de memoria, CPU o tiempo de respuesta.</li>
+          <li><span class="gs-dk-num">3</span><strong>Usabilidad:</strong> facilidad de interacción del usuario.</li>
+          <li><span class="gs-dk-num">4</span><strong>Mantenibilidad:</strong> facilidad para corregir errores o agregar funciones.</li>
+          <li><span class="gs-dk-num">5</span><strong>Portabilidad:</strong> capacidad de operar en distintos entornos.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Importancia y beneficios</h3>
+        <ul>
+          <li>Reducción de fallas y costos de mantenimiento.</li>
+          <li>Incremento de la satisfacción del usuario.</li>
+          <li>Mejora de la estabilidad del sistema.</li>
+          <li>Aumento de la seguridad del software.</li>
+          <li>Mayor escalabilidad y mantenibilidad.</li>
+        </ul>
+        <p style="font-style:italic;color:#cde4e7;margin-top:8px">Sommerville enfatiza que «la calidad es esencial para garantizar sistemas confiables, seguros y fáciles de usar» [2].</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 MODELOS DE CALIDAD -->
+  <div class="gs-dk-sec" id="s7-modelos">
+    <h2><span class="gs-dk-tag">03</span> ¿Qué es un Modelo de Calidad?</h2>
+    <div class="gs-dk-nota">
+      Un modelo de calidad es un marco conceptual que define características, dimensiones y criterios para evaluar la calidad de un producto software. Según Pressman, guían <em>«la definición de criterios que permiten asegurar productos confiables y alineados a los requisitos»</em> [1].
+    </div>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>¿Qué permite?</h3>
+        <ul>
+          <li>Establecer qué significa «calidad» en el contexto del sistema.</li>
+          <li>Medir, analizar y comparar el nivel de calidad alcanzado.</li>
+          <li>Servir como base para estándares, métricas y procesos de aseguramiento.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Modelos más utilizados</h3>
+        <ul>
+          <li><strong>ISO/IEC 25010:</strong> modelo actual con 8 características principales.</li>
+          <li><strong>McCall, Boehm y FURPS:</strong> modelos clásicos de evaluación.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 MODELO ISO/IEC 25010 -->
+  <div class="gs-dk-sec" id="s7-iso">
+    <h2><span class="gs-dk-tag">04</span> Modelo ISO/IEC 25010</h2>
+    <p style="font-size:14px;color:#a5c0c4;margin:0 0 12px">Estándar internacional más utilizado para evaluar la calidad del producto software mediante 8 características principales y subcaracterísticas medibles de forma objetiva:</p>
+    <div class="gs-dk-grid-4">
+      <div class="gs-dk-card"><h3>1. Adecuación funcional</h3><p>El software cumple correctamente las funciones requeridas.</p></div>
+      <div class="gs-dk-card"><h3>2. Eficiencia del desempeño</h3><p>Tiempo de respuesta, uso de recursos y capacidad.</p></div>
+      <div class="gs-dk-card"><h3>3. Compatibilidad</h3><p>Capacidad para coexistir e interoperar con otros sistemas.</p></div>
+      <div class="gs-dk-card"><h3>4. Usabilidad</h3><p>Facilidad de aprendizaje, operación y acceso del usuario.</p></div>
+      <div class="gs-dk-card"><h3>5. Confiabilidad</h3><p>Madurez, disponibilidad, tolerancia a fallos y recuperación.</p></div>
+      <div class="gs-dk-card"><h3>6. Seguridad</h3><p>Protección contra accesos no autorizados y gestión de riesgos.</p></div>
+      <div class="gs-dk-card"><h3>7. Mantenibilidad</h3><p>Facilidad de modificar, analizar y probar el sistema.</p></div>
+      <div class="gs-dk-card"><h3>8. Portabilidad</h3><p>Adaptabilidad e instalación en distintos entornos.</p></div>
+    </div>
+
+    <div class="gs-dk-svg">
+      <div class="gs-dk-svg-cap">Esquema visual: Flujo de Usabilidad (5 dimensiones)</div>
+      <svg viewBox="0 0 780 140" width="780" height="140" style="max-width:100%;height:auto">
+        <g fill="#030c0f" stroke="#35e0e3" stroke-width="1.4">
+          <rect x="8" y="14" width="140" height="110" rx="10"/>
+          <rect x="164" y="14" width="140" height="110" rx="10"/>
+          <rect x="320" y="14" width="140" height="110" rx="10"/>
+          <rect x="476" y="14" width="140" height="110" rx="10"/>
+          <rect x="632" y="14" width="140" height="110" rx="10"/>
+        </g>
+        <g stroke="#35e0e3" stroke-width="1.6" fill="none">
+          <line x1="148" y1="69" x2="164" y2="69"/><line x1="304" y1="69" x2="320" y2="69"/>
+          <line x1="460" y1="69" x2="476" y2="69"/><line x1="616" y1="69" x2="632" y2="69"/>
+        </g>
+        <g text-anchor="middle" font-size="11.5" font-weight="700" fill="#35e0e3">
+          <text x="78" y="38">Aprendibilidad y</text><text x="78" y="52">accesibilidad</text>
+          <text x="234" y="45">Eficiencia de uso</text>
+          <text x="390" y="45">Memorabilidad</text>
+          <text x="546" y="38">Prevención y</text><text x="546" y="52">manejo de errores</text>
+          <text x="702" y="45">Satisfacción</text>
+        </g>
+        <g text-anchor="middle" font-size="10" fill="#a5c0c4">
+          <text x="78" y="78">Aprender rápido y</text><text x="78" y="92">acceso inclusivo</text>
+          <text x="234" y="78">Rapidez al completar</text><text x="234" y="92">tareas</text>
+          <text x="390" y="78">Recordar uso tras</text><text x="390" y="92">un periodo sin uso</text>
+          <text x="546" y="78">Minimiza fallos y</text><text x="546" y="92">facilita recuperar</text>
+          <text x="702" y="78">Usuario cómodo,</text><text x="702" y="92">seguro y satisfecho</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 05 TRES ATRIBUTOS CLAVE -->
+  <div class="gs-dk-sec" id="s7-atributos">
+    <h2><span class="gs-dk-tag">05</span> Tres Atributos Clave: Usabilidad, Confiabilidad y Eficiencia</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Usabilidad</h3>
+        <p>Mide qué tan fácil y eficiente resulta aprender, comprender e interactuar con el sistema, reduciendo errores y capacitación.</p>
+        <ul>
+          <li>Aprendibilidad y accesibilidad</li>
+          <li>Eficiencia de uso y Memorabilidad</li>
+          <li>Prevención y manejo de errores</li>
+          <li>Satisfacción del usuario</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Confiabilidad</h3>
+        <p>Habilidad para operar adecuadamente y sin errores en un tiempo definido. Sommerville: <em>«probabilidad de funcionar sin fallos en un entorno específico»</em> [2].</p>
+        <ul>
+          <li><strong>Madurez:</strong> pocos fallos en operación.</li>
+          <li><strong>Disponibilidad:</strong> accesible cuando se necesita.</li>
+          <li><strong>Tolerancia a fallos:</strong> seguir operando ante errores.</li>
+          <li><strong>Recuperabilidad:</strong> restaurar tras una falla.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Eficiencia</h3>
+        <p>Uso óptimo de CPU, memoria, ancho de banda y tiempo de respuesta bajo distintas cargas. Clave en sistemas de alto tráfico o tiempo real (ISO/IEC 25010 [3]).</p>
+        <ul>
+          <li><strong>Tiempo de respuesta:</strong> rapidez al procesar.</li>
+          <li><strong>Uso de recursos:</strong> hardware o energía consumida.</li>
+          <li><strong>Capacidad:</strong> carga máxima sin degradarse.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 PUNTOS CLAVE Y REFERENCIAS -->
+  <div class="gs-dk-sec" id="s7-cierre" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">06</span> Puntos Clave y Referencias</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Puntos clave</h3>
+        <ul>
+          <li>Los modelos de calidad como ISO/IEC 25010 permiten evaluar un producto software mediante características estructuradas (usabilidad, confiabilidad y eficiencia), definiendo qué tan bien cumple requisitos y estándares.</li>
+          <li>Estos atributos analizan el desempeño real: la usabilidad refleja facilidad de interacción, la confiabilidad muestra estabilidad y tolerancia a fallos, y la eficiencia evidencia el uso óptimo de recursos.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Referencias del PDF</h3>
+        <ul>
+          <li>[1] R. S. Pressman &amp; B. R. Maxim, <em>Software Engineering: A Practitioner's Approach</em>, 9.ª ed., McGraw-Hill, 2020.</li>
+          <li>[2] I. Sommerville, <em>Software Engineering</em>, 10.ª ed., Pearson, 2016.</li>
+          <li>[3] ISO/IEC, <em>ISO/IEC 25010:2011 (SQuaRE) — System and Software Quality Models</em>, 2011.</li>
+          <li>[4] A. Cooper, R. Reimann, D. Cronin &amp; C. Noessel, <em>About Face</em>, 4.ª ed., Wiley, 2019.</li>
+          <li>[5] J. Sauro &amp; J. R. Lewis, <em>Quantifying the User Experience</em>, 2.ª ed., Morgan Kaufmann, 2020.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Sesión 7: Calidad del Software</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+<!-- FIN DEL CODIGO -->

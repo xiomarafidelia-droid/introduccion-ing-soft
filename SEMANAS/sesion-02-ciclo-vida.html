@@ -1,0 +1,221 @@
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(20px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:780px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(20px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:20px;color:#ffffff;display:flex;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}
+  .gs-dk-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card h3{margin:0 0 8px;font-size:15px;color:#35e0e3}
+  .gs-dk-card p,.gs-dk-card li{font-size:13.5px;color:#a5c0c4;margin:0 0 6px}
+  .gs-dk-card ul{margin:0;padding-left:18px}
+  .gs-dk-nota{background:#030b0d;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13.5px;color:#cde4e7}
+  .gs-dk-nota strong{color:#35e0e3}
+  .gs-dk-svg{background:#02080a;border:1px solid #0f2a2f;border-radius:12px;padding:14px;overflow-x:auto;text-align:center;margin:14px 0}
+  .gs-dk-svg-cap{text-align:left;font-size:12px;font-weight:700;color:#35e0e3;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px}
+  .gs-dk-tbl-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid #0f292e;border-radius:12px;background:#030c0f}
+  .gs-dk-tbl{width:100%;border-collapse:collapse;font-size:13px;color:#b8d0d3;text-align:left}
+  .gs-dk-tbl th{background:#071f24;color:#35e0e3;padding:11px 13px;border-bottom:1px solid #133940;font-weight:700;vertical-align:top}
+  .gs-dk-tbl td{padding:10px 13px;border-bottom:1px solid #0b2226;border-right:1px solid #0b2226;vertical-align:top}
+  .gs-dk-tbl td:last-child,.gs-dk-tbl th:last-child{border-right:none}
+  .gs-dk-tbl tr:last-child td{border-bottom:none}
+  .gs-dk-foot{padding:18px clamp(20px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+
+<div class="gs-dk">
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Ciclo de Vida</span> del Desarrollo de Software</h1>
+    <p class="gs-dk-sub">Etapas del ciclo de vida del software, detalle de sus 6 fases y cuadro comparativo de modelos clásicos y modernos.</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#cv-ruta">Ruta</a>
+      <a class="gs-dk-pill" href="#cv-fases">Las 6 fases</a>
+      <a class="gs-dk-pill" href="#cv-clasicos">Modelos clásicos</a>
+      <a class="gs-dk-pill" href="#cv-modernos">Modelos modernos</a>
+      <a class="gs-dk-pill" href="#cv-cierre">Cierre</a>
+    </div>
+  </div>
+
+  <!-- 01 RUTA Y CONCEPTO -->
+  <div class="gs-dk-sec" id="cv-ruta">
+    <h2><span class="gs-dk-tag">01</span> Resultado, Temario y Concepto</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Resultado de aprendizaje de la sesión</h3>
+        <p>Al finalizar la sesión, el estudiante compara los modelos de ciclo de vida del software mediante un cuadro comparativo, analizando sus fases y aplicabilidad con perseverancia en el análisis comparativo.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Temario</h3>
+        <ul>
+          <li><strong>1.</strong> Ciclo de vida del desarrollo de software</li>
+          <li><strong>2.</strong> Modelos clásicos</li>
+          <li><strong>3.</strong> Modelos modernos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gs-dk-nota">
+      <strong>¿Qué es el Ciclo de Vida del Software?</strong> Conjunto de etapas y procedimientos organizados que guían el desarrollo, uso y mantenimiento de un sistema desde su creación hasta su retiro [1]–[4], transformando las necesidades del usuario en productos funcionales y mantenibles.
+    </div>
+  </div>
+
+  <!-- 02 LAS 6 FASES -->
+  <div class="gs-dk-sec" id="cv-fases">
+    <h2><span class="gs-dk-tag">02</span> Fases del Ciclo de Vida del Software (IEEE Std 12207)</h2>
+
+    <div class="gs-dk-svg">
+      <div class="gs-dk-svg-cap">Flujo de las 6 fases del ciclo de vida</div>
+      <svg viewBox="0 0 780 140" width="780" height="140" style="max-width:100%;height:auto">
+        <g fill="#030c0f" stroke="#35e0e3" stroke-width="1.4">
+          <rect x="6" y="18" width="116" height="102" rx="9"/>
+          <rect x="136" y="18" width="116" height="102" rx="9"/>
+          <rect x="266" y="18" width="116" height="102" rx="9"/>
+          <rect x="396" y="18" width="116" height="102" rx="9"/>
+          <rect x="526" y="18" width="116" height="102" rx="9"/>
+          <rect x="656" y="18" width="116" height="102" rx="9"/>
+        </g>
+        <g stroke="#35e0e3" stroke-width="1.6">
+          <line x1="122" y1="69" x2="136" y2="69"/><line x1="252" y1="69" x2="266" y2="69"/>
+          <line x1="382" y1="69" x2="396" y2="69"/><line x1="512" y1="69" x2="526" y2="69"/>
+          <line x1="642" y1="69" x2="656" y2="69"/>
+        </g>
+        <g text-anchor="middle" font-size="11" font-weight="800" fill="#35e0e3">
+          <text x="64" y="42">1. Requisitos</text><text x="194" y="42">2. Diseño</text><text x="324" y="42">3. Desarrollo</text>
+          <text x="454" y="42">4. Despliegue</text><text x="584" y="42">5. Pruebas</text><text x="714" y="42">6. Mantenimiento</text>
+        </g>
+        <g text-anchor="middle" font-size="9.5" fill="#a5c0c4">
+          <text x="64" y="68">Qué necesita el</text><text x="64" y="82">usuario (funcional</text><text x="64" y="96">y no funcional)</text>
+          <text x="194" y="68">Arquitectura y</text><text x="194" y="82">cómo lo hará</text><text x="194" y="96">el sistema</text>
+          <text x="324" y="68">Código limpio</text><text x="324" y="82">y pruebas</text><text x="324" y="96">continuas</text>
+          <text x="454" y="68">Instalación</text><text x="454" y="82">controlada en</text><text x="454" y="96">producción</text>
+          <text x="584" y="68">Detectar fallos</text><text x="584" y="82">y validar</text><text x="584" y="96">calidad</text>
+          <text x="714" y="68">Mejoras, bugs</text><text x="714" y="82">y adaptación</text><text x="714" y="96">(fase más larga)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="gs-dk-grid-3">
+      <div class="gs-dk-card">
+        <h3>1. Análisis de requisitos</h3>
+        <p>Comprende qué necesita el usuario y previene sobrecostos. Incluye requisitos <strong>funcionales</strong> (qué debe hacer) y <strong>no funcionales</strong> (cómo debe comportarse).</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>2. Diseño del sistema</h3>
+        <p>Responde a «cómo lo va a hacer»: define arquitectura robusta y escalable, estándares técnicos, reduce riesgos y asegura rendimiento y seguridad.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>3. Desarrollo / Codificación</h3>
+        <p>Transforma el diseño en código ejecutable limpio, mantenible y escalable, respetando la arquitectura y ejecutando pruebas continuas.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>4. Implementación / Despliegue</h3>
+        <p>Prepara, configura e instala en entorno real de forma controlada, minimizando interrupciones y automatizando despliegue y <em>rollback</em>.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>5. Pruebas (Testing)</h3>
+        <p>Verifica requisitos funcionales y no funcionales bajo distintas condiciones antes de producción para evitar fallos graves.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>6. Mantenimiento</h3>
+        <p>Fase más larga y costosa (años o décadas): corrige errores en producción, mejora rendimiento, adapta entornos y agrega funcionalidades.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 MODELOS CLÁSICOS -->
+  <div class="gs-dk-sec" id="cv-clasicos">
+    <h2><span class="gs-dk-tag">03</span> Modelos Clásicos del Ciclo de Vida</h2>
+    <div class="gs-dk-svg">
+      <div class="gs-dk-svg-cap">Esquema: Modelos Clásicos</div>
+      <svg viewBox="0 0 780 110" width="780" height="110" style="max-width:100%;height:auto">
+        <g fill="#030c0f" stroke="#184a52" stroke-width="1.4">
+          <rect x="8" y="14" width="118" height="80" rx="8"/><rect x="137" y="14" width="118" height="80" rx="8"/>
+          <rect x="266" y="14" width="118" height="80" rx="8"/><rect x="395" y="14" width="118" height="80" rx="8"/>
+          <rect x="524" y="14" width="118" height="80" rx="8"/><rect x="653" y="14" width="118" height="80" rx="8"/>
+        </g>
+        <g text-anchor="middle" font-size="11.5" font-weight="700" fill="#35e0e3">
+          <text x="67" y="42">Cascada</text><text x="196" y="42">Modelo en V</text><text x="325" y="42">Prototipos</text>
+          <text x="454" y="42">Incremental</text><text x="583" y="42">Espiral</text><text x="712" y="42">RAD</text>
+        </g>
+        <g text-anchor="middle" font-size="9.5" fill="#a5c0c4">
+          <text x="67" y="66">Etapas lineales</text><text x="196" y="66">Desarrollo + pruebas</text><text x="325" y="66">Valida requisitos</text>
+          <text x="454" y="66">Entregas por etapas</text><text x="583" y="66">Análisis de riesgos</text><text x="712" y="66">Prototipado rápido</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead><tr><th>Modelo</th><th>¿Cómo funciona?</th><th>Ventajas</th><th>Desventajas</th><th>Ideal para</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cascada</strong></td><td>Etapas lineales: Requisitos → diseño → desarrollo → pruebas → despliegue</td><td>Fácil de entender, buena documentación</td><td>Poco flexible, difícil manejar cambios</td><td>Proyectos pequeños, requisitos estables (gobierno, TI tradicional)</td></tr>
+          <tr><td><strong>Modelo en V</strong></td><td>Alinea cada fase de desarrollo con una fase de pruebas equivalente</td><td>Alta trazabilidad, enfoque fuerte en calidad</td><td>Rigidez, cambios costosos</td><td>Sistemas embebidos, software crítico (aeronáutica, salud)</td></tr>
+          <tr><td><strong>Prototipos</strong></td><td>Se crea un prototipo temporal para clarificar requisitos</td><td>Reduce incertidumbre, valida ideas</td><td>Puede generar falsas expectativas</td><td>Apps con requisitos poco claros</td></tr>
+          <tr><td><strong>Incremental</strong></td><td>Desarrolla versiones funcionales cada vez más completas</td><td>Reducción de riesgos, entregas tempranas</td><td>Necesita buena planificación</td><td>Sistemas que evolucionan por etapas claras</td></tr>
+          <tr><td><strong>Espiral (Boehm)</strong></td><td>Ciclos de planificación → riesgos → desarrollo → evaluación</td><td>Ideal para proyectos riesgosos, muy flexible</td><td>Costoso, complejo</td><td>Proyectos grandes con mucha incertidumbre</td></tr>
+          <tr><td><strong>RAD</strong></td><td>Prototipado rápido + interacción con el usuario</td><td>Desarrollo veloz, alto involucramiento</td><td>No adecuado para proyectos grandes</td><td>Apps que necesitan prototipos rápidos (startups)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 04 MODELOS MODERNOS -->
+  <div class="gs-dk-sec" id="cv-modernos">
+    <h2><span class="gs-dk-tag">04</span> Modelos Modernos del Ciclo de Vida</h2>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead><tr><th>Modelo</th><th>¿Cómo funciona?</th><th>Ventajas</th><th>Desventajas</th><th>Ideal para</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ágil (Agile)</strong></td><td>Desarrollo iterativo, entregas rápidas, feedback constante</td><td>Flexibilidad, valor continuo al cliente</td><td>Desorden si falta disciplina</td><td>Startups, proyectos con cambios frecuentes</td></tr>
+          <tr><td><strong>Scrum</strong></td><td>Sprints de 1–4 semanas; roles PO, SM y equipo</td><td>Claridad de roles, mejora continua</td><td>Requiere equipo maduro</td><td>Equipos pequeños y medianos</td></tr>
+          <tr><td><strong>Kanban</strong></td><td>Flujo continuo con tablero visual</td><td>Fácil adopción, mejora del flujo</td><td>Poca estructura, saturación</td><td>Soporte TI, mantenimiento, tareas continuas</td></tr>
+          <tr><td><strong>XP (Extreme Prog.)</strong></td><td>Pruebas intensivas, programación en parejas, CI/CD</td><td>Alta calidad del código</td><td>Alta demanda de disciplina</td><td>Software crítico con cambio rápido</td></tr>
+          <tr><td><strong>DevOps</strong></td><td>Integra desarrollo + operaciones, automatización, CI/CD</td><td>Despliegues rápidos, calidad continua</td><td>Requiere cultura madura</td><td>Grandes empresas, microservicios</td></tr>
+          <tr><td><strong>Lean</strong></td><td>Minimiza desperdicio, entrega rápido y mejora continua</td><td>Eficiencia y velocidad</td><td>Puede requerir reingeniería</td><td>Entornos dinámicos y de innovación</td></tr>
+          <tr><td><strong>Basado en componentes</strong></td><td>Reutiliza componentes/módulos existentes</td><td>Ahorro de tiempo, estandarización</td><td>Depende de disponibilidad</td><td>Grandes sistemas y microservicios</td></tr>
+          <tr><td><strong>Modelo híbrido</strong></td><td>Combina planeación tradicional y desarrollo ágil</td><td>Flexibilidad + orden</td><td>Difícil balancear culturas</td><td>Empresas que migran desde cascada</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 05 CIERRE -->
+  <div class="gs-dk-sec" id="cv-cierre" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">05</span> Puntos Clave y Referencias</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Puntos clave</h3>
+        <ul>
+          <li>El ciclo de vida organiza el desarrollo en 6 fases (análisis, diseño, codificación, pruebas, implementación y mantenimiento) para asegurar calidad y reducir riesgos.</li>
+          <li>Los modelos clásicos y modernos gestionan estas fases según el tipo de proyecto, incertidumbre y necesidad de flexibilidad o control.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Referencias del PDF</h3>
+        <ul>
+          <li>[1] I. Sommerville, <em>Software Engineering</em>, 10.ª ed., Pearson, 2016.</li>
+          <li>[2] IEEE Computer Society, <em>IEEE Std 12207-2017</em>, 2017.</li>
+          <li>[3] R. S. Pressman &amp; B. R. Maxim, <em>Software Engineering</em>, 9.ª ed., McGraw-Hill, 2020.</li>
+          <li>[4] S. R. Schach, <em>Object-Oriented and Classical Software Engineering</em>, 8.ª ed., 2011.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Ciclo de Vida del Desarrollo de Software</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+<!-- FIN DEL CODIGO -->

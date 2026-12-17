@@ -1,0 +1,204 @@
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(20px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:780px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(20px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:20px;color:#ffffff;display:flex;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}
+  .gs-dk-grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card h3{margin:0 0 8px;font-size:15px;color:#35e0e3}
+  .gs-dk-card p,.gs-dk-card li{font-size:13.5px;color:#a5c0c4;margin:0 0 6px}
+  .gs-dk-card ul{margin:0;padding-left:18px}
+  .gs-dk-nota{background:#030b0d;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13.5px;color:#cde4e7}
+  .gs-dk-nota strong{color:#35e0e3}
+  .gs-dk-svg{background:#02080a;border:1px solid #0f2a2f;border-radius:12px;padding:14px;overflow-x:auto;text-align:center;margin:14px 0}
+  .gs-dk-svg-cap{text-align:left;font-size:12px;font-weight:700;color:#35e0e3;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px}
+  .gs-dk-tbl-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid #0f292e;border-radius:12px;background:#030c0f}
+  .gs-dk-tbl{width:100%;border-collapse:collapse;font-size:13px;color:#b8d0d3;text-align:left}
+  .gs-dk-tbl th{background:#071f24;color:#35e0e3;padding:11px 13px;border-bottom:1px solid #133940;font-weight:700}
+  .gs-dk-tbl td{padding:10px 13px;border-bottom:1px solid #0b2226;border-right:1px solid #0b2226}
+  .gs-dk-tbl td:last-child,.gs-dk-tbl th:last-child{border-right:none}
+  .gs-dk-tbl tr:last-child td{border-bottom:none}
+  .gs-dk-badge{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #143a42;background:#051418;color:#cce6e8;font-size:12px;font-weight:600;margin:3px}
+  .gs-dk-foot{padding:18px clamp(20px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+
+<div class="gs-dk">
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Conceptos,</span> Evolución e Importancia</h1>
+    <p class="gs-dk-sub">Definición, surgimiento, conceptos clave, evolución histórica, diferencias con la programación tradicional, áreas y ejemplos.</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#s1-ruta">Ruta</a>
+      <a class="gs-dk-pill" href="#s1-def">Definición y Conceptos</a>
+      <a class="gs-dk-pill" href="#s1-evo">Evolución</a>
+      <a class="gs-dk-pill" href="#s1-dif">Diferencias e Importancia</a>
+      <a class="gs-dk-pill" href="#s1-areas">Áreas y Ejemplos</a>
+      <a class="gs-dk-pill" href="#s1-cierre">Cierre</a>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s1-ruta">
+    <h2><span class="gs-dk-tag">01</span> Competencia, Resultados y Temario</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Resultado de aprendizaje de la sesión</h3>
+        <p>Al finalizar la sesión, el estudiante identifica los conceptos fundamentales y el alcance de la ingeniería de software a través de un mapa conceptual digital, con perseverancia en la investigación y síntesis de información.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Temario</h3>
+        <ul>
+          <li><strong>1.</strong> Introducción a la Ingeniería de Software</li>
+          <li><strong>2.</strong> Definición y Conceptos clave</li>
+          <li><strong>3.</strong> Evolución</li>
+          <li><strong>4.</strong> Diferencias entre Ingeniería de Software y Programación</li>
+          <li><strong>5.</strong> Importancia, Áreas y Ejemplos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s1-def">
+    <h2><span class="gs-dk-tag">02</span> ¿Qué es la Ingeniería de Software y Conceptos Clave?</h2>
+    <div class="gs-dk-nota">
+      Disciplina que aplica métodos y procesos organizados para crear y mantener software confiable y de calidad [1], con un enfoque sistemático, cuantificable y repetible [2], transformando las necesidades de los usuarios en soluciones estructuradas y mantenibles [3][4].
+    </div>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>¿Cómo surge?</h3>
+        <p>Surge cuando el desarrollo dejó de ser improvisado y los sistemas se volvieron:</p>
+        <ul>
+          <li><strong>Críticos:</strong> salud, banca, transporte.</li>
+          <li><strong>Complejos:</strong> múltiples módulos e interacciones.</li>
+          <li><strong>Colaborativos:</strong> equipos grandes multidisciplinarios.</li>
+          <li><strong>Evolutivos:</strong> cambios constantes del negocio.</li>
+        </ul>
+        <p style="color:#35e0e3;font-weight:700;margin-top:8px">Procesos + Herramientas + Estándares + Roles</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Conceptos clave</h3>
+        <ul>
+          <li><strong>Software:</strong> conjunto de programas, datos y documentación asociados.</li>
+          <li><strong>Proceso de software:</strong> actividades estructuradas destinadas al desarrollo de sistemas.</li>
+          <li><strong>Producto de software:</strong> resultado final obtenido al culminar el desarrollo.</li>
+          <li><strong>Calidad:</strong> grado en que cumple requisitos y expectativas del usuario.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s1-evo">
+    <h2><span class="gs-dk-tag">03</span> Evolución de la Ingeniería de Software</h2>
+    <div class="gs-dk-svg">
+      <div class="gs-dk-svg-cap">Línea de tiempo evolutiva</div>
+      <svg viewBox="0 0 780 165" width="780" height="165" style="max-width:100%;height:auto">
+        <g fill="#030c0f" stroke="#35e0e3" stroke-width="1.4">
+          <rect x="8" y="14" width="140" height="136" rx="10"/>
+          <rect x="164" y="14" width="140" height="136" rx="10"/>
+          <rect x="320" y="14" width="140" height="136" rx="10"/>
+          <rect x="476" y="14" width="140" height="136" rx="10"/>
+          <rect x="632" y="14" width="140" height="136" rx="10"/>
+        </g>
+        <g stroke="#35e0e3" stroke-width="1.6"><line x1="148" y1="80" x2="164" y2="80"/><line x1="304" y1="80" x2="320" y2="80"/><line x1="460" y1="80" x2="476" y2="80"/><line x1="616" y1="80" x2="632" y2="80"/></g>
+        <g text-anchor="middle" font-size="11.5" font-weight="800" fill="#35e0e3">
+          <text x="78" y="36">Años 60</text><text x="234" y="36">Años 70</text><text x="390" y="36">Años 80–90</text><text x="546" y="36">Años 2000</text><text x="702" y="36">Actualidad</text>
+        </g>
+        <g text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">
+          <text x="78" y="54">Crisis del software</text><text x="234" y="54">Métodos estructurados</text><text x="390" y="54">POO y calidad</text><text x="546" y="54">Desarrollo ágil</text><text x="702" y="54">DevOps y nube</text>
+        </g>
+        <g text-anchor="middle" font-size="9.5" fill="#a5c0c4">
+          <text x="78" y="82">Fallas frecuentes,</text><text x="78" y="96">altos costos y</text><text x="78" y="110">difícil mantenimiento</text>
+          <text x="234" y="82">Modelo cascada y</text><text x="234" y="96">formalización del</text><text x="234" y="110">ciclo de vida</text>
+          <text x="390" y="82">UML, patrones de</text><text x="390" y="96">diseño, pruebas y</text><text x="390" y="110">documentación</text>
+          <text x="546" y="82">Scrum, XP,</text><text x="546" y="96">entregas rápidas y</text><text x="546" y="110">adaptabilidad</text>
+          <text x="702" y="82">CI/CD, contenedores,</text><text x="702" y="96">microservicios e</text><text x="702" y="110">Inteligencia Artificial</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s1-dif">
+    <h2><span class="gs-dk-tag">04</span> Diferencias con la Programación e Importancia</h2>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead><tr><th>Aspecto</th><th>Ingeniería de Software</th><th>Programación tradicional</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Objetivo</strong></td><td>Resolver problemas complejos mediante procesos formales</td><td>Escribir código para resolver tareas aisladas</td></tr>
+          <tr><td><strong>Enfoque</strong></td><td>Visión completa del ciclo de vida</td><td>Enfocado solo en codificación</td></tr>
+          <tr><td><strong>Trabajo</strong></td><td>Equipos multidisciplinarios</td><td>Individual</td></tr>
+          <tr><td><strong>Producto</strong></td><td>Software escalable, mantenible, documentado</td><td>Programas funcionales, pero sin estructura formal</td></tr>
+          <tr><td><strong>Herramientas</strong></td><td>Git, Trello/Jira, CI/CD</td><td>Editores y compiladores simples</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gs-dk-nota">
+      La programación constituye solo una parte de la solución; el análisis y el diseño son esenciales para prevenir errores desde etapas tempranas [5].
+    </div>
+    <div class="gs-dk-card">
+      <h3>Importancia</h3>
+      <ul>
+        <li><strong>Reducir costos y tiempo:</strong> métodos formales para planificar, estimar y optimizar recursos.</li>
+        <li><strong>Mejorar la calidad:</strong> mediante estándares, pruebas y buenas prácticas.</li>
+        <li><strong>Facilitar el trabajo en equipo:</strong> roles, procesos y canales claros.</li>
+        <li><strong>Resolver problemas reales:</strong> soluciones en salud, banca, educación y transporte.</li>
+        <li><strong>Impulsar innovación tecnológica:</strong> aplicaciones, IA, software empresarial y automatización.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s1-areas">
+    <h2><span class="gs-dk-tag">05</span> Áreas de la Ingeniería de Software y Ejemplos</h2>
+    <div class="gs-dk-grid-4">
+      <div class="gs-dk-card"><h3>Requisitos y Diseño</h3><p>Levantamiento, validación, arquitectura (MVC, microservicios), BD y UML.</p></div>
+      <div class="gs-dk-card"><h3>Construcción y QA</h3><p>Codificación, refactorización, pruebas unitarias, integración, Selenium/JUnit.</p></div>
+      <div class="gs-dk-card"><h3>Mantenimiento y Git</h3><p>Corrección de bugs, control de versiones, ramas, gestión ágil (Scrum/Kanban).</p></div>
+      <div class="gs-dk-card"><h3>Calidad, Seguridad y UX</h3><p>ISO 25000, métricas, encriptación, OWASP, prototipos y diseño centrado en el usuario.</p></div>
+    </div>
+    <div class="gs-dk-card">
+      <h3>Ejemplos destacados en la industria</h3>
+      <p><strong>Uber:</strong> microservicios, geolocalización en tiempo real, pruebas A/B, CI/CD y arquitectura basada en eventos. · <strong>Netflix:</strong> microservicios, CDN propio, Chaos Engineering e IA para recomendación.</p>
+      <p style="margin-top:8px">Otros ejemplos: <span class="gs-dk-badge">Spotify</span><span class="gs-dk-badge">Airbnb</span><span class="gs-dk-badge">Trello</span><span class="gs-dk-badge">Waze</span><span class="gs-dk-badge">Notion</span><span class="gs-dk-badge">Duolingo</span></p>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s1-cierre" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">06</span> Puntos Clave y Referencias</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Puntos clave</h3>
+        <ul>
+          <li>La ingeniería de software se diferencia de la programación tradicional porque aplica procesos formales, metodologías y herramientas para crear soluciones escalables, mantenibles y de calidad.</li>
+          <li>Su evolución desde la crisis del software hasta las metodologías ágiles y DevOps demuestra la importancia de enfoques sistemáticos para reducir costos y garantizar confiabilidad.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Referencias</h3>
+        <ul>
+          <li>[1] I. Sommerville, <em>Software Engineering</em>, 10.ª ed., Pearson, 2016.</li>
+          <li>[2] IEEE Computer Society, <em>IEEE Std 12207-2017</em>, 2017.</li>
+          <li>[3] S. R. Schach, <em>Object-Oriented and Classical Software Engineering</em>, 8.ª ed., 2011.</li>
+          <li>[4] J. Joyanes Aguilar, <em>Ingeniería del Software y Sistemas de Información</em>, 2.ª ed., 2020.</li>
+          <li>[5] IEEE Std 610.12-2014 · [6] Mohapatra &amp; Rath (2020).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Conceptos, Evolución e Importancia</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+<!-- FIN DEL CODIGO -->

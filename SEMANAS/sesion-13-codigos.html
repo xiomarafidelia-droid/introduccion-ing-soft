@@ -1,0 +1,879 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(20px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:780px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(20px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:20px;color:#ffffff;display:flex;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .gs-dk-card h3{margin:0;font-size:15px;color:#35e0e3}
+  .gs-dk-num{display:inline-block;background:rgba(53,224,227,.14);border:1px solid rgba(53,224,227,.45);color:#35e0e3;font-weight:800;padding:0 7px;border-radius:5px;font-size:11.5px;margin-right:6px}
+  .gs-dk-file{font-family:Consolas,'Courier New',monospace;font-size:11.5px;color:#89a7ab;background:#02080a;border:1px solid #123339;padding:2px 8px;border-radius:6px}
+  .gs-dk-pre{margin:0;background:#02080a;border:1px solid #0d272c;border-radius:10px;padding:14px 16px;overflow-x:auto;max-height:520px;overflow-y:auto;font-family:Consolas,'Courier New',monospace;font-size:12.8px;line-height:1.5;color:#d6eef0;white-space:pre}
+  .gs-dk-foot{padding:18px clamp(20px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  .gs-dk-fig{margin:12px 0 0;background:#02080a;border:1px solid #0f2a2f;border-radius:10px;padding:10px;text-align:center}
+  .gs-dk-fig-head{text-align:left;font-size:11px;font-weight:700;color:#35e0e3;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .gs-dk-fig img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:7px;border:1px solid #102e34;cursor:zoom-in}
+  .gs-dk-fig figcaption{margin-top:8px;font-size:12px;color:#89a7ab;text-align:left;line-height:1.45}</style>
+
+<div class="gs-dk">
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software · Sesión 13</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Arreglos,</span> Registros y Tkinter</h1>
+    <p class="gs-dk-sub">Códigos de la sesión 13: vectores, diccionarios y aplicación práctica con Tkinter.</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#s13-txt">arreglos,txt</a>
+      <a class="gs-dk-pill" href="#s13-sol">Soluciones 1–8</a>
+      <a class="gs-dk-pill" href="#s13-r1">reto_1.py</a>
+      <a class="gs-dk-pill" href="#s13-r2">reto_2.py</a>
+      <a class="gs-dk-pill" href="#s13-tar">tarea.py</a>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s13-txt">
+    <h2><span class="gs-dk-tag">01</span> Apuntes</h2>
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3>Texto</h3>
+        <span class="gs-dk-file">arreglos,txt</span>
+      </div>
+      <pre class="gs-dk-pre"><code>que es un vector
+un vector es una estructura que permite almacenar varios valores en una sola variable
+en python para comenzar a utilizar se utilizan las listas (list) como vectores 
+un docente necesita almacenar las notas de 5 cinco estudiantes y
+calcular el promedio, la fun len() permite conocer cuantos elementos 
+contiene un vector,
+
+que es un registro
+un registro agrupa diferentes datos que pertenecen a una misma persona, producto
+u objeto, por ejemplo, un registro de estudiante puede contener codigo, nombre, edad,
+carrera y nota. En este caso se debe utilizar diccionarios(como forma de representar 
+los registros)
+
+proyecto practico con tkinter
+sismrta de registro de estudiantes 
+una IE necesita un programa sencillo que permita registrar
+estudiantes, visualizar sus datos, calcualar el promedio de sus 
+calificacioney eliminar registros
+
+funcionalidades del proyecto
+0registrar: ingresar codigo, nombre, edad y nota de un estudiante
+0visualizar: mostrar los estudiantes</code></pre>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s13-sol">
+    <h2><span class="gs-dk-tag">02</span> Soluciones (1 al 8)</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">01</span> Solución 1</h3>
+          <span class="gs-dk-file">solucion_1.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#crear un vector de notas
+#creamos un vector con cinco notas
+notas=[15,10,8,5,1]
+#mostramos todas las notas
+print(notas)
+#mostrar solamente la nota de la posicion 3
+print(notas[3])</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/01_solucion_1.webp" alt="Resultado de solucion_1.py: se muestra el vector de notas y la nota de la posición 3" loading="lazy">
+          <figcaption>Resultado de solucion_1.py: se muestra el vector de notas y la nota de la posición 3</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">02</span> Solución 2</h3>
+          <span class="gs-dk-file">solucion_2.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#crear un vector de estudiantes
+estudiantes=["Luis", "Tiffany", "Brayan", "Winnie Pooh", "Igor"]
+#recorremos todos los elementos del vector
+for estudiante in estudiantes:
+    #mostramos cada estudiante
+    print("Yo soy:", estudiante)</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/02_solucion_2.webp" alt="Resultado de solucion_2.py: recorrido del vector de estudiantes con Yo soy seguido de cada nombre" loading="lazy">
+          <figcaption>Resultado de solucion_2.py: recorrido del vector de estudiantes con Yo soy seguido de cada nombre</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">03</span> Solución 3</h3>
+          <span class="gs-dk-file">solucion_3.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#creamos un vector de 8 estudiantes
+estudiantes=["Ana", "Juana", "Luisa", "Igora", "Pedro", "Lucas"]
+#agregar un nuevo estudiante
+estudiantes.append("tiffanny")
+#mostramos vector
+print(estudiantes)</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/03_solucion_3.webp" alt="Resultado de solucion_3.py: vector de estudiantes con tiffanny agregada al final" loading="lazy">
+          <figcaption>Resultado de solucion_3.py: vector de estudiantes con tiffanny agregada al final</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">04</span> Solución 4</h3>
+          <span class="gs-dk-file">solucion_4_remover.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#creamos un vector de 8 estudiantes
+estudiantes=["Ana", "Juana", "Luisa", "Igora", "Pedro", "Lucas"]
+#agregar un nuevo estudiante
+estudiantes.remove("Luisa")
+#mostramos vector
+print(estudiantes)</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/04_solucion_4_remover.webp" alt="Resultado de solucion_4_remover.py: vector de estudiantes sin Luisa" loading="lazy">
+          <figcaption>Resultado de solucion_4_remover.py: vector de estudiantes sin Luisa</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">05</span> Solución 5</h3>
+          <span class="gs-dk-file">solucion_5.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code># =========================================
+#modificammos elementos de un vector 
+# =========================================
+# CREAMOS UN VECTOR DE NOTAS
+notas = [15,12,16,11,6,5,1,8,9,13,17]
+# MODIFICAMOS LAS NOTAS DE LA POSICION 6 
+notas[6]= 20
+# MOSTRAMOS LAS NOTAS ACTUALIZADAS
+print(notas)</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/05_solucion_5.webp" alt="Resultado de solucion_5.py: vector de notas con la posición 6 modificada a 20" loading="lazy">
+          <figcaption>Resultado de solucion_5.py: vector de notas con la posición 6 modificada a 20</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">06</span> Solución 6</h3>
+          <span class="gs-dk-file">solucion_6.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#creamos un registro de estudiantes
+estudiantes={
+    "codigo":"E001",
+    "nombre":"la brayan",
+    "edad":18,
+    "carrera":"Ingenieria de Software",
+    "nota":17
+}
+#mostramos algunos datos
+print("Nombre:",estudiantes["nombre"])
+print("La carrera:",estudiantes["carrera"])
+print("La nota:",estudiantes["nota"])</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/06_solucion_6.webp" alt="Resultado de solucion_6.py: nombre, carrera y nota tomados del registro del estudiante" loading="lazy">
+          <figcaption>Resultado de solucion_6.py: nombre, carrera y nota tomados del registro del estudiante</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">07</span> Solución 7</h3>
+          <span class="gs-dk-file">solucion_7_solucionar_registro.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#creamos el registro
+estudiante={
+    "nombre":"Tifanny",
+    "edad":17,
+    "nota":11
+}
+#modificamos la nota
+estudiante["nota"]=15
+#mostramos el registro actualizado
+print(estudiante)</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/07_solucion_7_solucionar_registro.webp" alt="Resultado de solucion_7_solucionar_registro.py: registro con la nota actualizada a 15" loading="lazy">
+          <figcaption>Resultado de solucion_7_solucionar_registro.py: registro con la nota actualizada a 15</figcaption>
+        </figure>
+      </div>
+
+      <div class="gs-dk-card">
+        <div class="gs-dk-card-top">
+          <h3><span class="gs-dk-num">08</span> Solución 8</h3>
+          <span class="gs-dk-file">solucion_8_agregar_campo.py</span>
+        </div>
+        <pre class="gs-dk-pre"><code>#creamos el registro 
+datos = {
+    "nombre": "Luis Suarez",
+    "Edad": 33
+}
+# AGREGAMOS UNA NUEVA PROPIEDAD
+datos["Carrera"] = "Ingenieria de SW"
+# MOSTRAMOS EL REGISTRO
+print(datos)</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/08_solucion_8_agregar_campo.webp" alt="Resultado de solucion_8_agregar_campo.py: registro con el nuevo campo Carrera" loading="lazy">
+          <figcaption>Resultado de solucion_8_agregar_campo.py: registro con el nuevo campo Carrera</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s13-r1">
+    <h2><span class="gs-dk-tag">03</span> Reto 1</h2>
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3>Reto 1</h3>
+        <span class="gs-dk-file">reto_1.py</span>
+      </div>
+      <pre class="gs-dk-pre"><code>#creamos un vector de notas
+notas=[15,12,11,10,8,14,16]
+#creamos un variable para acumular las notas
+suma=0
+#recorremos todas las notas
+for nota in notas:
+    #suma cada nota
+    suma=suma+nota
+#calculamos el promedio 
+promedio=suma/len(notas)
+#mostramos los resultados
+print("las notas son: ",notas)
+print("el promedio es: ",round(promedio,2))</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Resultado en consola</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/09_reto_1.webp" alt="Resultado de reto_1.py: lista de notas y promedio 12.29" loading="lazy">
+          <figcaption>Resultado de reto_1.py: lista de notas y promedio 12.29</figcaption>
+        </figure>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s13-r2">
+    <h2><span class="gs-dk-tag">04</span> Reto 2</h2>
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3>Reto 2</h3>
+        <span class="gs-dk-file">reto_2.py</span>
+      </div>
+      <pre class="gs-dk-pre"><code># COMPROBAR QUE TKINTER FUNCIONE
+import tkinter as tk
+# Importamos la ventana de dialogo
+from tkinter import messagebox
+
+# =========================================
+# 1. VECTOR PARA ALMACENAR LOS ESTUDIANTES
+# =========================================
+# Creamos una lista vacia
+estudiantes = []
+
+# =========================================
+# 2. FUNCION PARA REGISTRAR ESTUDIANTES
+# =========================================
+def registrar():
+    # Obtenemos el codigo ingresado
+    codigo = entrada_codigo.get().strip()
+    # Obtenemos el nombre ingresado
+    nombre = entrada_nombre.get().strip()
+    # Obtenemos la edad ingresada
+    edad = entrada_edad.get().strip()
+    # Obtenemos la nota ingresada
+    nota = entrada_nota.get().strip()
+
+    # Verificar que no existan campos vacios
+    if codigo == "" or nombre == "" or edad == "" or nota == "":
+        messagebox.showwarning("Aviso", "Complete todos los campos")
+        return
+
+    # Validamos que la nota y la edad sean numeros
+    try:
+        edad_numero = int(edad)
+        nota_numero = float(nota)
+    except ValueError:
+        messagebox.showerror("Error", "Edad y nota deben ser numeros")
+        return
+
+    # Verificamos que la edad sea positiva
+    if edad_numero &lt;= 0:
+        messagebox.showerror("Error", "La edad debe ser mayor que cero")
+        return
+
+    # Verificamos que la nota este entre 0 y 20
+    if nota_numero &lt; 0 or nota_numero &gt; 20:
+        messagebox.showerror("Error", "La nota debe estar entre 0 y 20")
+        return
+
+    # Verificamos que el codigo no este repetido
+    for estudiante in estudiantes:
+        if estudiante["codigo"] == codigo:
+            messagebox.showwarning("Aviso", "El codigo ya existe")
+            return
+
+    # Creamos un registro usando un diccionario
+    estudiante = {
+        "codigo": codigo,
+        "nombre": nombre,
+        "edad": edad_numero,
+        "nota": nota_numero
+    }
+
+    # Agregamos el registro al vector
+    estudiantes.append(estudiante)
+
+    # Actualizamos la lista visual
+    mostrar_estudiantes()
+
+    # Limpiamos los campos
+    limpiar_campos()
+
+    # Mostramos mensaje de confirmacion
+    messagebox.showinfo("Exito", "Estudiante registrado correctamente")
+
+
+# =========================================
+# 3. FUNCION PARA MOSTRAR ESTUDIANTES
+# =========================================
+def mostrar_estudiantes():
+    # Limpiamos la lista visual
+    lista_estudiantes.delete(0, tk.END)
+
+    # Recorremos el vector de estudiantes
+    for estudiante in estudiantes:
+        # Mostramos los datos de cada registro
+        texto = (
+            estudiante["codigo"] + " | " +
+            estudiante["nombre"] + " | " +
+            str(estudiante["edad"]) + " | " +
+            str(estudiante["nota"])
+        )
+        lista_estudiantes.insert(tk.END, texto)
+
+
+# =========================================
+# 4. FUNCION PARA CALCULAR EL PROMEDIO
+# =========================================
+def calcular_promedio():
+    # Verificar si existen estudiantes
+    if len(estudiantes) == 0:
+        messagebox.showwarning("Aviso", "No hay estudiantes")
+        return
+
+    # Creamos una variable
+    suma = 0
+
+    # Recorremos los estudiantes
+    for estudiante in estudiantes:
+        # Sumamos las notas
+        suma = suma + estudiante["nota"]
+
+    # Calculamos el promedio
+    promedio = suma / len(estudiantes)
+
+    # Mostramos el resultado
+    messagebox.showinfo(
+        "Promedio general",
+        f"El promedio es: {promedio:.2f}"
+    )
+
+
+# =========================================
+# 5. FUNCION PARA ELIMINAR ESTUDIANTES
+# =========================================
+def eliminar_estudiante():
+    # Obtener el elemento seleccionado
+    seleccion = lista_estudiantes.curselection()
+
+    # Verificamos que exista una seleccion
+    if not seleccion:
+        messagebox.showwarning(
+            "Aviso",
+            "Seleccione un estudiante"
+        )
+        return
+
+    # Obtenemos la posicion seleccionada
+    posicion = seleccion[0]
+
+    # Eliminamos el estudiante del vector
+    estudiantes.pop(posicion)
+
+    # Actualizamos la lista visual
+    mostrar_estudiantes()
+
+    # Mostramos mensaje
+    messagebox.showinfo(
+        "Exito",
+        "Estudiante eliminado"
+    )
+
+
+# =========================================
+# 6. FUNCION PARA LIMPIAR CAMPOS
+# =========================================
+def limpiar_campos():
+    entrada_codigo.delete(0, tk.END)
+    entrada_nombre.delete(0, tk.END)
+    entrada_edad.delete(0, tk.END)
+    entrada_nota.delete(0, tk.END)
+
+
+# =========================================
+# 7. CREACION DE LA VENTANA PRINCIPAL
+# =========================================
+# Creamos la ventana
+ventana = tk.Tk()
+
+# Colocamos un titulo
+ventana.title("Reto - Desafio")
+
+# Definimos el tamaño
+ventana.geometry("400x600")
+
+
+# =========================================
+# 8. TITULO DEL SISTEMA
+# =========================================
+# Creamos el titulo
+titulo = tk.Label(
+    ventana,
+    text="Registro de estudiantes",
+    font=("Arial", 18, "bold")
+)
+
+# Ubicamos el titulo
+titulo.pack(pady=15)
+
+
+# =========================================
+# 9. CAMPOS DE REGISTRO
+# =========================================
+# Etiqueta del codigo
+tk.Label(ventana, text="Codigo").pack()
+
+# Entrada del codigo
+entrada_codigo = tk.Entry(ventana)
+entrada_codigo.pack()
+
+# Etiqueta del nombre
+tk.Label(ventana, text="Nombre").pack()
+
+# Entrada del nombre
+entrada_nombre = tk.Entry(ventana)
+entrada_nombre.pack()
+
+# Etiqueta de la edad
+tk.Label(ventana, text="Edad").pack()
+
+# Entrada de la edad
+entrada_edad = tk.Entry(ventana)
+entrada_edad.pack()
+
+# Etiqueta de la nota
+tk.Label(ventana, text="Nota").pack()
+
+# Entrada de la nota
+entrada_nota = tk.Entry(ventana)
+entrada_nota.pack()
+
+
+# =========================================
+# 10. BOTONES DEL SISTEMA
+# =========================================
+# Boton para registrar
+tk.Button(
+    ventana,
+    text="Registrar estudiante",
+    command=registrar
+).pack(pady=5)
+
+# Boton para calcular promedio
+tk.Button(
+    ventana,
+    text="Calcular promedio",
+    command=calcular_promedio
+).pack(pady=5)
+
+# Boton para eliminar estudiante
+tk.Button(
+    ventana,
+    text="Eliminar estudiante",
+    command=eliminar_estudiante
+).pack(pady=5)
+
+
+# =========================================
+# 11. LISTA PARA MOSTRAR LOS ESTUDIANTES
+# =========================================
+# Creamos una lista visual
+lista_estudiantes = tk.Listbox(
+    ventana,
+    width=45,
+    height=12
+)
+
+# Mostramos la lista
+lista_estudiantes.pack(pady=15)
+
+
+# =========================================
+# 12. EJECUTAR EL PROGRAMA
+# =========================================
+# Ejecutar la ventana
+ventana.mainloop()</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Ventana del programa (Tkinter)</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/10_reto_2_tkinter.webp" alt="Ventana de reto_2.py: Registro de estudiantes con campos código, nombre, edad y nota, y botones Registrar, Calcular promedio y Eliminar" loading="lazy">
+          <figcaption>Ventana de reto_2.py: Registro de estudiantes con campos código, nombre, edad y nota, y botones Registrar, Calcular promedio y Eliminar</figcaption>
+        </figure>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="s13-tar" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">05</span> Tarea</h2>
+    <div class="gs-dk-card">
+      <div class="gs-dk-card-top">
+        <h3>Tarea</h3>
+        <span class="gs-dk-file">tarea.py</span>
+      </div>
+      <pre class="gs-dk-pre"><code># COMPROBAR QUE TKINTER FUNCIONE
+import tkinter as tk
+# Importamos la ventana de dialogo
+from tkinter import messagebox
+
+# =========================================
+# 1. VECTOR PARA ALMACENAR LOS ESTUDIANTES
+# =========================================
+estudiantes = []
+
+# Guarda la posicion del estudiante que se esta modificando (None = ninguno)
+posicion_modificar = None
+
+# =========================================
+# 2. FUNCION PARA REGISTRAR ESTUDIANTES
+# =========================================
+def registrar():
+    codigo = entrada_codigo.get().strip()
+    nombre = entrada_nombre.get().strip()
+    edad = entrada_edad.get().strip()
+    nota = entrada_nota.get().strip()
+
+    # Verificar que no existan campos vacios
+    if codigo == "" or nombre == "" or edad == "" or nota == "":
+        messagebox.showwarning("Aviso", "Complete todos los campos")
+        return
+
+    # Validamos que la nota y la edad sean numeros
+    try:
+        edad_numero = int(edad)
+        nota_numero = float(nota)
+    except ValueError:
+        messagebox.showerror("Error", "Edad y nota deben ser numeros")
+        return
+
+    if edad_numero &lt;= 0:
+        messagebox.showerror("Error", "La edad debe ser mayor que cero")
+        return
+
+    if nota_numero &lt; 0 or nota_numero &gt; 20:
+        messagebox.showerror("Error", "La nota debe estar entre 0 y 20")
+        return
+
+    # Verificamos que el codigo no este repetido
+    for estudiante in estudiantes:
+        if estudiante["codigo"] == codigo:
+            messagebox.showwarning("Aviso", "El codigo ya existe")
+            return
+
+    estudiante = {
+        "codigo": codigo,
+        "nombre": nombre,
+        "edad": edad_numero,
+        "nota": nota_numero
+    }
+
+    estudiantes.append(estudiante)
+    mostrar_estudiantes()
+    limpiar_campos()
+    messagebox.showinfo("Exito", "Estudiante registrado correctamente")
+
+
+# =========================================
+# 3. FUNCION PARA MOSTRAR ESTUDIANTES
+# =========================================
+def mostrar_estudiantes():
+    lista_estudiantes.delete(0, tk.END)
+
+    for estudiante in estudiantes:
+        texto = (
+            estudiante["codigo"] + " | " +
+            estudiante["nombre"] + " | " +
+            str(estudiante["edad"]) + " | " +
+            str(estudiante["nota"])
+        )
+        lista_estudiantes.insert(tk.END, texto)
+
+
+# =========================================
+# 4. FUNCION PARA CALCULAR EL PROMEDIO
+# =========================================
+def calcular_promedio():
+    if len(estudiantes) == 0:
+        messagebox.showwarning("Aviso", "No hay estudiantes")
+        return
+
+    suma = 0
+    for estudiante in estudiantes:
+        suma = suma + estudiante["nota"]
+
+    promedio = suma / len(estudiantes)
+
+    messagebox.showinfo(
+        "Promedio general",
+        f"El promedio es: {promedio:.2f}"
+    )
+
+
+# =========================================
+# 5. FUNCION PARA ELIMINAR ESTUDIANTES
+# =========================================
+def eliminar_estudiante():
+    global posicion_modificar
+
+    seleccion = lista_estudiantes.curselection()
+
+    if not seleccion:
+        messagebox.showwarning("Aviso", "Seleccione un estudiante")
+        return
+
+    posicion = seleccion[0]
+    estudiantes.pop(posicion)
+
+    # Si estaba modificando, cancelamos la modificacion
+    posicion_modificar = None
+    limpiar_campos()
+
+    mostrar_estudiantes()
+    messagebox.showinfo("Exito", "Estudiante eliminado")
+
+
+# =========================================
+# 6. FUNCION PARA LIMPIAR CAMPOS
+# =========================================
+def limpiar_campos():
+    entrada_codigo.delete(0, tk.END)
+    entrada_nombre.delete(0, tk.END)
+    entrada_edad.delete(0, tk.END)
+    entrada_nota.delete(0, tk.END)
+
+
+# =========================================
+# 6.1 FUNCION PARA MODIFICAR (CARGAR DATOS)
+# =========================================
+def modificar_estudiante():
+    global posicion_modificar
+
+    # Obtenemos el estudiante seleccionado en la lista de abajo
+    seleccion = lista_estudiantes.curselection()
+
+    if not seleccion:
+        messagebox.showwarning(
+            "Aviso",
+            "Seleccione un estudiante de la lista para modificar"
+        )
+        return
+
+    posicion = seleccion[0]
+    estudiante = estudiantes[posicion]
+
+    # Guardamos la posicion que se esta editando
+    posicion_modificar = posicion
+
+    # Limpiamos los campos y escribimos los datos del estudiante
+    limpiar_campos()
+    entrada_codigo.insert(0, estudiante["codigo"])
+    entrada_nombre.insert(0, estudiante["nombre"])
+    entrada_edad.insert(0, str(estudiante["edad"]))
+    entrada_nota.insert(0, str(estudiante["nota"]))
+
+
+# =========================================
+# 6.2 FUNCION PARA GUARDAR LOS CAMBIOS
+# =========================================
+def guardar_cambios():
+    global posicion_modificar
+
+    # Verificamos que se haya presionado antes "Modificar"
+    if posicion_modificar is None:
+        messagebox.showwarning(
+            "Aviso",
+            "Primero seleccione un estudiante y presione Modificar"
+        )
+        return
+
+    codigo = entrada_codigo.get().strip()
+    nombre = entrada_nombre.get().strip()
+    edad = entrada_edad.get().strip()
+    nota = entrada_nota.get().strip()
+
+    if codigo == "" or nombre == "" or edad == "" or nota == "":
+        messagebox.showwarning("Aviso", "Complete todos los campos")
+        return
+
+    try:
+        edad_numero = int(edad)
+        nota_numero = float(nota)
+    except ValueError:
+        messagebox.showerror("Error", "Edad y nota deben ser numeros")
+        return
+
+    if edad_numero &lt;= 0:
+        messagebox.showerror("Error", "La edad debe ser mayor que cero")
+        return
+
+    if nota_numero &lt; 0 or nota_numero &gt; 20:
+        messagebox.showerror("Error", "La nota debe estar entre 0 y 20")
+        return
+
+    # Verificamos que el codigo no este repetido en OTRO estudiante
+    for i in range(len(estudiantes)):
+        if i != posicion_modificar and estudiantes[i]["codigo"] == codigo:
+            messagebox.showwarning("Aviso", "El codigo ya existe")
+            return
+
+    # Actualizamos el registro
+    estudiantes[posicion_modificar] = {
+        "codigo": codigo,
+        "nombre": nombre,
+        "edad": edad_numero,
+        "nota": nota_numero
+    }
+
+    posicion_modificar = None
+    mostrar_estudiantes()
+    limpiar_campos()
+    messagebox.showinfo("Exito", "Estudiante modificado correctamente")
+
+
+# =========================================
+# 7. CREACION DE LA VENTANA PRINCIPAL
+# =========================================
+ventana = tk.Tk()
+ventana.title("Reto - Desafio")
+ventana.geometry("400x700")
+
+
+# =========================================
+# 8. TITULO DEL SISTEMA
+# =========================================
+titulo = tk.Label(
+    ventana,
+    text="Registro de estudiantes",
+    font=("Arial", 18, "bold")
+)
+titulo.pack(pady=15)
+
+
+# =========================================
+# 9. CAMPOS DE REGISTRO
+# =========================================
+tk.Label(ventana, text="Codigo").pack()
+entrada_codigo = tk.Entry(ventana)
+entrada_codigo.pack()
+
+tk.Label(ventana, text="Nombre").pack()
+entrada_nombre = tk.Entry(ventana)
+entrada_nombre.pack()
+
+tk.Label(ventana, text="Edad").pack()
+entrada_edad = tk.Entry(ventana)
+entrada_edad.pack()
+
+tk.Label(ventana, text="Nota").pack()
+entrada_nota = tk.Entry(ventana)
+entrada_nota.pack()
+
+
+# =========================================
+# 10. BOTONES DEL SISTEMA
+# =========================================
+tk.Button(
+    ventana,
+    text="Registrar estudiante",
+    command=registrar
+).pack(pady=5)
+
+tk.Button(
+    ventana,
+    text="Modificar",
+    command=modificar_estudiante
+).pack(pady=5)
+
+tk.Button(
+    ventana,
+    text="Guardar cambios",
+    command=guardar_cambios
+).pack(pady=5)
+
+tk.Button(
+    ventana,
+    text="Calcular promedio",
+    command=calcular_promedio
+).pack(pady=5)
+
+tk.Button(
+    ventana,
+    text="Eliminar estudiante",
+    command=eliminar_estudiante
+).pack(pady=5)
+
+
+# =========================================
+# 11. LISTA PARA MOSTRAR LOS ESTUDIANTES
+# =========================================
+lista_estudiantes = tk.Listbox(
+    ventana,
+    width=45,
+    height=12
+)
+lista_estudiantes.pack(pady=15)
+
+
+# =========================================
+# 12. EJECUTAR EL PROGRAMA
+# =========================================
+ventana.mainloop()</code></pre>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Ventana del programa (Tkinter)</span><span>Clic para ampliar</span></div>
+          <img src="../SEMANA13/CAPTURAS_RESULTADOS/11_tarea_tkinter.webp" alt="Ventana de tarea.py: Registro de estudiantes con los botones Registrar, Modificar, Guardar cambios, Calcular promedio y Eliminar" loading="lazy">
+          <figcaption>Ventana de tarea.py: Registro de estudiantes con los botones Registrar, Modificar, Guardar cambios, Calcular promedio y Eliminar</figcaption>
+        </figure>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Sesión 13</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+<!-- FIN DEL CODIGO -->

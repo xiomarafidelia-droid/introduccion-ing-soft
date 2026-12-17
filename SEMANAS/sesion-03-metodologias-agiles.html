@@ -1,0 +1,214 @@
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(20px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:780px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(20px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:20px;color:#ffffff;display:flex;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}
+  .gs-dk-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card h3{margin:0 0 8px;font-size:15px;color:#35e0e3}
+  .gs-dk-card p,.gs-dk-card li{font-size:13.5px;color:#a5c0c4;margin:0 0 6px}
+  .gs-dk-card ul{margin:0;padding-left:18px}
+  .gs-dk-nota{background:#030b0d;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13.5px;color:#cde4e7}
+  .gs-dk-nota strong{color:#35e0e3}
+  .gs-dk-num{display:inline-block;background:rgba(53,224,227,.14);border:1px solid rgba(53,224,227,.45);color:#35e0e3;font-weight:800;padding:0 7px;border-radius:5px;font-size:12px;margin-right:6px}
+  .gs-dk-svg{background:#02080a;border:1px solid #0f2a2f;border-radius:12px;padding:14px;overflow-x:auto;text-align:center;margin:14px 0}
+  .gs-dk-svg-cap{text-align:left;font-size:12px;font-weight:700;color:#35e0e3;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px}
+  .gs-dk-foot{padding:18px clamp(20px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+
+<div class="gs-dk">
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software · Sesión 3</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Metodologías</span> Ágiles y Scrum</h1>
+    <p class="gs-dk-sub">Manifiesto Ágil, sus 4 valores, marco Scrum (roles, artefactos, proceso, ventajas/desventajas) y caso de éxito Spotify.</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#ag-ruta">Ruta</a>
+      <a class="gs-dk-pill" href="#ag-manifiesto">Manifiesto Ágil</a>
+      <a class="gs-dk-pill" href="#ag-scrum">Scrum y Roles</a>
+      <a class="gs-dk-pill" href="#ag-artefactos">Artefactos y Proceso</a>
+      <a class="gs-dk-pill" href="#ag-caso">Caso Spotify</a>
+      <a class="gs-dk-pill" href="#ag-cierre">Cierre</a>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ag-ruta">
+    <h2><span class="gs-dk-tag">01</span> Resultado de Aprendizaje y Temario</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Resultado de aprendizaje de la sesión</h3>
+        <p>Al finalizar la sesión, el estudiante explica los principios de la agilidad y el Manifiesto Ágil a través de la simulación de un sprint básico, demostrando perseverancia en la adaptación a cambios y trabajo en equipo.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Temario</h3>
+        <ul>
+          <li><strong>1.</strong> Metodologías ágiles</li>
+          <li><strong>2.</strong> Manifiesto ágil</li>
+          <li><strong>3.</strong> Scrum</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ag-manifiesto">
+    <h2><span class="gs-dk-tag">02</span> ¿Qué es el Manifiesto Ágil?</h2>
+    <div class="gs-dk-nota">
+      Publicado en 2001 por 17 expertos en desarrollo de software para identificar formas más efectivas de crear software. Se centra en valores y principios orientados a <strong>mejorar la calidad del producto</strong> y <strong>fortalecer la colaboración</strong> dentro de los equipos [2].
+    </div>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3><span class="gs-dk-num">1</span> Individuos e interacciones sobre procesos y herramientas</h3>
+        <p>Prioriza a las personas y la comunicación efectiva por encima de la adhesión estricta a procesos o herramientas.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3><span class="gs-dk-num">2</span> Software funcional sobre documentación extensiva</h3>
+        <p>Aunque documentar es importante, el énfasis principal está en que el software funcione correctamente y genere valor.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3><span class="gs-dk-num">3</span> Colaboración con el cliente sobre negociación de contratos</h3>
+        <p>Valora la interacción continua con el cliente para atender sus necesidades más allá de lo fijado inicialmente.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3><span class="gs-dk-num">4</span> Responder ante el cambio sobre seguir un plan</h3>
+        <p>Los proyectos ágiles son flexibles y se adaptan a los cambios conforme surgen, evitando planes rígidos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ag-scrum">
+    <h2><span class="gs-dk-tag">03</span> Marco Scrum y Roles</h2>
+    <div class="gs-dk-nota">
+      <strong>Scrum</strong> es un marco ágil para desarrollar y mantener productos complejos cuando los requisitos cambian con frecuencia. Se basa en <em>sprints</em>, equipos autoorganizados, inspección continua y adaptación constante, enfatizando <strong>responsabilidad compartida</strong>, <strong>priorización iterativa</strong> y <strong>entregas incrementales</strong> [4][5].
+    </div>
+    <div class="gs-dk-grid-3">
+      <div class="gs-dk-card">
+        <h3>Product Owner (PO)</h3>
+        <ul>
+          <li>Representa al cliente y asegura que el producto cumpla sus necesidades.</li>
+          <li>Define, prioriza y actualiza el <em>Product Backlog</em>.</li>
+          <li>Establece prioridades de cada <em>sprint</em> y aclara dudas al equipo.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Scrum Master (SM)</h3>
+        <ul>
+          <li>Facilita el trabajo del equipo y elimina obstáculos.</li>
+          <li>Asegura la aplicación de Scrum y asesora su implementación.</li>
+          <li>Facilita reuniones, promueve mejora continua y colabora con el PO.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Equipo de Desarrollo</h3>
+        <ul>
+          <li>Implementa las tareas y entrega un producto potencialmente entregable tras cada <em>sprint</em>.</li>
+          <li>Se caracteriza por autogestión, colaboración, compromiso y responsabilidad compartida.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ag-artefactos">
+    <h2><span class="gs-dk-tag">04</span> Artefactos, Proceso Scrum y Balance</h2>
+    <div class="gs-dk-grid-3">
+      <div class="gs-dk-card"><h3>Product Backlog</h3><p>Lista priorizada de requisitos y tareas del producto, gestionada por el Product Owner.</p></div>
+      <div class="gs-dk-card"><h3>Sprint Backlog</h3><p>Conjunto de tareas que el equipo autoorganizado implementa durante cada sprint.</p></div>
+      <div class="gs-dk-card"><h3>Increment</h3><p>Mejora del producto al finalizar cada sprint, potencialmente entregable al usuario final.</p></div>
+      <div class="gs-dk-card"><h3>Burndown Chart</h3><p>Gráfico que muestra el trabajo pendiente del equipo durante el sprint.</p></div>
+      <div class="gs-dk-card"><h3>Release Burn-up Chart</h3><p>Gráfico que indica el progreso hacia la entrega final a lo largo de las iteraciones.</p></div>
+      <div class="gs-dk-card"><h3>Velocity</h3><p>Indicador que mide la cantidad de trabajo completado en un sprint para planificar a futuro.</p></div>
+    </div>
+
+    <div class="gs-dk-svg">
+      <div class="gs-dk-svg-cap">Proceso Scrum (en español)</div>
+      <svg viewBox="0 0 780 190" width="780" height="190" style="max-width:100%;height:auto">
+        <g fill="#030c0f" stroke="#35e0e3" stroke-width="1.5">
+          <rect x="10" y="65" width="110" height="60" rx="8"/>
+          <rect x="142" y="65" width="115" height="60" rx="8"/>
+          <rect x="279" y="65" width="110" height="60" rx="8"/>
+          <circle cx="475" cy="95" r="56"/>
+          <circle cx="545" cy="36" r="24"/>
+          <rect x="560" y="65" width="102" height="60" rx="8"/>
+          <rect x="678" y="65" width="92" height="60" rx="8"/>
+        </g>
+        <g stroke="#35e0e3" stroke-width="1.6">
+          <line x1="120" y1="95" x2="142" y2="95"/><line x1="257" y1="95" x2="279" y2="95"/>
+          <line x1="389" y1="95" x2="418" y2="95"/><line x1="532" y1="95" x2="560" y2="95"/>
+          <line x1="662" y1="95" x2="678" y2="95"/>
+        </g>
+        <g text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">
+          <text x="65" y="92">Product</text><text x="65" y="106">Backlog</text>
+          <text x="199" y="92">Planificación</text><text x="199" y="106">del Sprint</text>
+          <text x="334" y="92">Sprint</text><text x="334" y="106">Backlog</text>
+          <text x="475" y="91" fill="#35e0e3">SPRINT</text><text x="475" y="106" font-size="9.5">1–4 semanas</text>
+          <text x="545" y="34" font-size="8.5" fill="#35e0e3">Daily</text><text x="545" y="45" font-size="8.5">24 h</text>
+          <text x="611" y="92">Trabajo</text><text x="611" y="106">Terminado</text>
+          <text x="724" y="88">Revisión +</text><text x="724" y="103">Retrosp.</text>
+        </g>
+        <text x="475" y="172" text-anchor="middle" font-size="10" fill="#89a7ab">Roles: Product Owner · Scrum Master · Equipo de Desarrollo</text>
+      </svg>
+    </div>
+
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Ventajas de Scrum</h3>
+        <ul>
+          <li>Flexibilidad y menor riesgo.</li>
+          <li>Entrega continua de valor y mayor eficiencia.</li>
+          <li>Colaboración constante y alta satisfacción del cliente.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Desventajas de Scrum</h3>
+        <ul>
+          <li>Complejidad en su adopción y alta dependencia del equipo.</li>
+          <li>Poca documentación, muchas reuniones y roles críticos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ag-caso">
+    <h2><span class="gs-dk-tag">05</span> Caso de Éxito: Spotify</h2>
+    <div class="gs-dk-nota">
+      Spotify adoptó Scrum para resolver lentitud, retrabajo y falta de coordinación mediante equipos pequeños, <em>sprints</em> cortos y un <em>backlog</em> claro. Con <strong>Discover Weekly</strong>, un <em>squad</em> multidisciplinario iteró rápido, probó prototipos y mejoró sus algoritmos: logró lanzamiento en pocos meses, mayor retención y <strong>1.7 mil millones de reproducciones en 10 semanas</strong>.
+    </div>
+  </div>
+
+  <div class="gs-dk-sec" id="ag-cierre" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">06</span> Puntos Clave y Referencias</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Puntos clave</h3>
+        <ul>
+          <li>Las metodologías ágiles, sustentadas en el Manifiesto Ágil, priorizan personas, colaboración con el cliente, software funcional y adaptación al cambio.</li>
+          <li>Scrum organiza el desarrollo en sprints iterativos con roles, artefactos y eventos definidos para entregar valor incremental con rapidez.</li>
+        </ul>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Referencias del PDF</h3>
+        <ul>
+          <li>[1] Pressman &amp; Maxim (2020) · [2] K. Beck et al., Manifiesto Ágil (2001) · [3] Schwaber &amp; Sutherland, Scrum Guide (2020)</li>
+          <li>[4] M. Cohn (2016) · [5] D. J. Anderson (2024) · [6] M. Burrows (2014) · [7][8] K. Beck (2004, 2005).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Sesión 3: Metodologías Ágiles</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+<!-- FIN DEL CODIGO -->

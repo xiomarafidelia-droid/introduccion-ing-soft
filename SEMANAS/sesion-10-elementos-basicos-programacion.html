@@ -1,0 +1,745 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:#010507}
+  .gs-dk{font-family:'Segoe UI',Roboto,Arial,sans-serif;width:100%;max-width:100%;min-height:100vh;margin:0;background:#010507;background-image:radial-gradient(circle at 85% 10%,rgba(12,68,74,.45) 0%,rgba(1,5,7,0) 55%);color:#ddebed;border:none;border-radius:0;overflow-x:hidden;line-height:1.6;box-sizing:border-box}
+  .gs-dk *{box-sizing:border-box}
+  .gs-dk-hero{padding:44px clamp(18px,5vw,64px) 28px;border-bottom:1px solid #0d2327}
+  .gs-dk-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#35e0e3;margin:0 0 8px}
+  .gs-dk-line{width:175px;height:2px;background:linear-gradient(90deg,#35e0e3 0%,rgba(53,224,227,0) 100%);margin-bottom:22px}
+  .gs-dk-hero h1{margin:0 0 12px;font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffffff}
+  .gs-dk-hero h1 span{display:block;color:#35e0e3}
+  .gs-dk-sub{margin:0 0 24px;font-size:15px;color:#89a7ab;max-width:800px}
+  .gs-dk-nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid #0c2024}
+  .gs-dk-pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid #122f35;background:#030b0d;color:#9cc4c8;font-size:12.5px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+  .gs-dk-pill:hover{border-color:#35e0e3;color:#35e0e3;background:#06171b}
+  .gs-dk-sec{padding:28px clamp(18px,5vw,64px);border-bottom:1px solid #0b1e22}
+  .gs-dk-sec h2{margin:0 0 14px;font-size:clamp(18px,2.4vw,21px);color:#ffffff;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .gs-dk-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(53,224,227,.1);border:1px solid rgba(53,224,227,.32);color:#35e0e3;font-size:11.5px;font-weight:800}
+  .gs-dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:12px 0}
+  .gs-dk-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+  .gs-dk-card{background:#030c0f;border:1px solid #0f292e;border-radius:12px;padding:16px 18px}
+  .gs-dk-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .gs-dk-card h3{margin:0 0 8px;font-size:15.5px;color:#35e0e3}
+  .gs-dk-card-top h3{margin:0}
+  .gs-dk-card p,.gs-dk-card li{font-size:13.5px;color:#a5c0c4;margin:0 0 6px}
+  .gs-dk-card ul,.gs-dk-card ol{margin:0 0 8px;padding-left:18px}
+  .gs-dk-card strong{color:#ddebed}
+  .gs-dk-nota{background:#030b0d;border:1px solid #113036;border-left:3px solid #35e0e3;border-radius:8px;padding:12px 15px;margin:12px 0;font-size:13.5px;color:#cde4e7}
+  .gs-dk-nota strong{color:#35e0e3}
+  .gs-dk-nota-warn{border-left-color:#a78bfa;background:#070a14;border-color:#231f42}
+  .gs-dk-nota-warn strong{color:#c4b5fd}
+  .gs-dk-num{display:inline-block;background:rgba(53,224,227,.14);border:1px solid rgba(53,224,227,.45);color:#35e0e3;font-weight:800;padding:0 7px;border-radius:5px;font-size:11.5px;margin-right:6px}
+  .gs-dk-file{font-family:Consolas,'Courier New',monospace;font-size:11.5px;color:#89a7ab;background:#02080a;border:1px solid #123339;padding:2px 8px;border-radius:6px;word-break:break-all}
+  .gs-dk-badge{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #143a42;background:#051418;color:#cce6e8;font-size:11.5px;font-weight:600;margin:2px 4px 2px 0}
+  .gs-dk-tbl-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid #0f292e;border-radius:12px;background:#030c0f;-webkit-overflow-scrolling:touch}
+  .gs-dk-tbl{width:100%;border-collapse:collapse;font-size:13px;color:#b8d0d3;text-align:left;min-width:440px}
+  .gs-dk-tbl th{background:#071f24;color:#35e0e3;padding:10px 13px;border-bottom:1px solid #133940;font-weight:700;vertical-align:top}
+  .gs-dk-tbl td{padding:9px 13px;border-bottom:1px solid #0b2226;border-right:1px solid #0b2226;vertical-align:top}
+  .gs-dk-tbl td:last-child,.gs-dk-tbl th:last-child{border-right:none}
+  .gs-dk-tbl tr:last-child td{border-bottom:none}
+  .gs-dk-tbl code,.gs-dk-card p code,.gs-dk-card li code,.gs-dk-nota code{font-family:Consolas,'Courier New',monospace;font-size:12.2px;background:#06171b;color:#35e0e3;padding:1px 5px;border-radius:4px;border:1px solid #103239}
+  .gs-dk-code-wrap{position:relative;margin:10px 0}
+  .gs-dk-code-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#051317;border:1px solid #0d272c;border-bottom:none;border-radius:10px 10px 0 0;padding:6px 12px;font-size:11.5px;color:#7fa3a8}
+  .gs-dk-copy{background:#071d22;color:#35e0e3;border:1px solid #14414a;border-radius:6px;padding:3px 10px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s,border-color .2s}
+  .gs-dk-copy:hover{background:#0c2e35;border-color:#35e0e3}
+  .gs-dk-pre{margin:0;background:#02080a;border:1px solid #0d272c;border-radius:0 0 10px 10px;padding:14px 16px;overflow-x:auto;max-height:520px;overflow-y:auto;font-family:Consolas,'Courier New',monospace;font-size:12.6px;line-height:1.55;color:#d6eef0;white-space:pre;tab-size:4}
+  .gs-dk-pre.solo{border-radius:10px}
+  /* Resaltado de sintaxis Python */
+  .tk-cm{color:#6a8e94;font-style:italic}
+  .tk-kw{color:#c084fc;font-weight:600}
+  .tk-bi{color:#35e0e3}
+  .tk-st{color:#86efac}
+  .tk-nb{color:#7dd3fc}
+  .tk-fn{color:#60a5fa;font-weight:600}
+  /* Ejercicios y capturas */
+  .gs-dk-ex{background:#030c0f;border:1px solid #0f292e;border-radius:14px;padding:20px;margin:16px 0}
+  .gs-dk-ex-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+  .gs-dk-ex-body{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start;margin-top:12px}
+  .gs-dk-fig{margin:0;background:#02080a;border:1px solid #0f2a2f;border-radius:12px;padding:12px;text-align:center}
+  .gs-dk-fig-head{text-align:left;font-size:11.5px;font-weight:700;color:#35e0e3;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .gs-dk-fig img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid #102e34;cursor:zoom-in}
+  .gs-dk-fig figcaption{margin-top:9px;font-size:12px;color:#89a7ab;text-align:left;line-height:1.45}
+  .gs-dk-subsec{font-size:15px;color:#35e0e3;margin:18px 0 8px;font-weight:700}
+  .gs-dk-foot{padding:18px clamp(18px,5vw,64px);background:#010405;color:#68888d;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+  /* Lightbox para ampliar capturas */
+  .gs-dk-lb{display:none;position:fixed;inset:0;z-index:9999;background:rgba(1,5,7,.92);padding:20px;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+  .gs-dk-lb.open{display:flex}
+  .gs-dk-lb img{max-width:95vw;max-height:82vh;border-radius:10px;border:1px solid #1b4d56;box-shadow:0 12px 40px rgba(0,0,0,.7)}
+  .gs-dk-lb-cap{color:#cde4e7;font-size:13px;text-align:center;max-width:760px}
+  .gs-dk-lb-close{position:absolute;top:16px;right:20px;background:#071d22;color:#35e0e3;border:1px solid #1b4d56;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+  @media (max-width:920px){
+    .gs-dk-ex-body{grid-template-columns:1fr}
+  }
+  @media (max-width:540px){
+    .gs-dk-ex{padding:14px}
+    .gs-dk-pre{font-size:11.8px;padding:12px}
+  }
+</style>
+
+<div class="gs-dk">
+  <!-- HERO -->
+  <div class="gs-dk-hero">
+    <div class="gs-dk-eyebrow">Introducción a la Ingeniería de Software · Sesión 10</div>
+    <div class="gs-dk-line"></div>
+    <h1><span>Elementos Básicos</span> de la Programación</h1>
+    <p class="gs-dk-sub">Fundamentos esenciales para construir software: variables, constantes, tipos de datos, operadores, pseudocódigo y su aplicación práctica en Python y Tkinter mediante Visual Studio Code.</p>
+    <div class="gs-dk-nav">
+      <a class="gs-dk-pill" href="#s10-intro">Introducción</a>
+      <a class="gs-dk-pill" href="#s10-vars">Variables y constantes</a>
+      <a class="gs-dk-pill" href="#s10-tipos">Tipos de datos</a>
+      <a class="gs-dk-pill" href="#s10-ops">Operadores</a>
+      <a class="gs-dk-pill" href="#s10-pseudo">Pseudocódigo</a>
+      <a class="gs-dk-pill" href="#s10-practica">Ejercicios (1–6)</a>
+      <a class="gs-dk-pill" href="#s10-cierre">Conclusión</a>
+    </div>
+  </div>
+
+  <!-- 01 INTRODUCCIÓN Y TEMARIO -->
+  <div class="gs-dk-sec" id="s10-intro">
+    <h2><span class="gs-dk-tag">01</span> Introducción y Temario</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Propósito de la sesión</h3>
+        <p>En la Semana 10 se estudiaron los <strong>elementos básicos de la programación</strong> que sostienen el desarrollo de cualquier programa informático. El propósito de la sesión fue comprender cómo se almacena, clasifica, transforma y valida la información antes y durante la codificación.</p>
+        <p>A partir de la teoría base y del diseño en pseudocódigo, estos conceptos se aplicaron en <strong>Visual Studio Code</strong> con Python, desarrollando seis ejercicios progresivos que abarcan entrada y salida por consola, estructuras condicionales e interfaces gráficas básicas con <strong>Tkinter</strong>.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Temario desarrollado</h3>
+        <ul>
+          <li><strong>1.</strong> Variables y constantes (concepto, buenas prácticas y ejemplos).</li>
+          <li><strong>2.</strong> Tipos de datos primitivos y su clasificación.</li>
+          <li><strong>3.</strong> Operadores aritméticos, relacionales y lógicos.</li>
+          <li><strong>4.</strong> Pseudocódigo como representación previa al código.</li>
+          <li><strong>5.</strong> Parte práctica en Visual Studio Code: 6 ejercicios en Python (consola y Tkinter).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 VARIABLES Y CONSTANTES -->
+  <div class="gs-dk-sec" id="s10-vars">
+    <h2><span class="gs-dk-tag">02</span> Variables y Constantes</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Variables</h3>
+        <p>Una <strong>variable</strong> es un espacio en la memoria de la computadora identificado por un nombre que permite almacenar datos cuyo valor puede cambiar durante la ejecución del programa. Toda variable posee un <strong>nombre</strong>, un <strong>tipo de dato</strong> y un <strong>valor</strong>.</p>
+        <ul>
+          <li>Usar nombres descriptivos, como <code>saldoCuenta</code> o <code>nivelRiesgo</code>.</li>
+          <li>Mantener uniformidad en los tipos de datos.</li>
+          <li>Declarar solo las variables necesarias para mejorar la eficiencia del código.</li>
+        </ul>
+        <pre class="gs-dk-pre solo"><code>edad = <span class="tk-nb">20</span>
+nombre = <span class="tk-st">"José"</span>
+promedio = <span class="tk-nb">16.5</span></code></pre>
+      </div>
+
+      <div class="gs-dk-card">
+        <h3>Constantes</h3>
+        <p>Una <strong>constante</strong> almacena un valor fijo que no debe modificarse mientras el programa se ejecuta. Se emplea para representar valores invariables como <code>PI</code>, límites o tasas porcentuales, aportando legibilidad, consistencia en los cálculos y menor riesgo de alteraciones accidentales.</p>
+        <ul>
+          <li>Escribir su nombre en <strong>MAYÚSCULAS</strong> para diferenciarla de las variables.</li>
+          <li>Documentar su propósito cuando el valor no sea evidente.</li>
+          <li>Centralizar su definición para evitar inconsistencias en el sistema.</li>
+        </ul>
+        <pre class="gs-dk-pre solo"><code>PI = <span class="tk-nb">3.1416</span>
+IGV = <span class="tk-nb">0.18</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 TIPOS DE DATOS -->
+  <div class="gs-dk-sec" id="s10-tipos">
+    <h2><span class="gs-dk-tag">03</span> Tipos de Datos</h2>
+    <div class="gs-dk-nota">
+      Los <strong>tipos de datos</strong> clasifican la información que manipula un programa. Permiten determinar si un valor corresponde a un número entero, un número decimal, un carácter individual, una cadena de texto o un valor lógico (verdadero o falso).
+    </div>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Qué guarda</th>
+            <th>Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Entero</strong> (<code>int</code>)</td>
+            <td>Números sin decimales</td>
+            <td><code>25</code></td>
+          </tr>
+          <tr>
+            <td><strong>Real</strong> (<code>float</code> / <code>double</code>)</td>
+            <td>Números con decimales</td>
+            <td><code>1.68</code></td>
+          </tr>
+          <tr>
+            <td><strong>Carácter</strong> (<code>char</code>)</td>
+            <td>Un solo símbolo</td>
+            <td><code>"A"</code></td>
+          </tr>
+          <tr>
+            <td><strong>Cadena</strong> (<code>string</code>)</td>
+            <td>Conjunto de caracteres</td>
+            <td><code>"José"</code></td>
+          </tr>
+          <tr>
+            <td><strong>Booleano</strong> (<code>bool</code>)</td>
+            <td>Verdadero o falso</td>
+            <td><code>TRUE</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 04 OPERADORES -->
+  <div class="gs-dk-sec" id="s10-ops">
+    <h2><span class="gs-dk-tag">04</span> Operadores</h2>
+
+    <h3 class="gs-dk-subsec">Operadores aritméticos</h3>
+    <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px">Realizan cálculos matemáticos con variables y constantes, como suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>), división (<code>/</code>), módulo y potencia.</p>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead>
+          <tr><th>#</th><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>+</code></td><td>Suma</td><td><code>5 + 3</code></td><td><code>8</code></td></tr>
+          <tr><td>2</td><td><code>-</code></td><td>Resta</td><td><code>10 - 4</code></td><td><code>6</code></td></tr>
+          <tr><td>3</td><td><code>*</code></td><td>Multiplicación</td><td><code>6 * 2</code></td><td><code>12</code></td></tr>
+          <tr><td>4</td><td><code>/</code></td><td>División</td><td><code>8 / 2</code></td><td><code>4</code></td></tr>
+          <tr><td>5</td><td><code>%</code></td><td>Módulo (residuo)</td><td><code>10 % 3</code></td><td><code>1</code></td></tr>
+          <tr><td>6</td><td><code>^</code></td><td>Potencia <em>(en Python se escribe <code>**</code>)</em></td><td><code>2 ^ 3</code></td><td><code>8</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gs-dk-grid">
+      <div>
+        <h3 class="gs-dk-subsec">Operadores relacionales</h3>
+        <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px">Comparan dos valores y devuelven un resultado booleano: verdadero o falso.</p>
+        <div class="gs-dk-tbl-wrap">
+          <table class="gs-dk-tbl">
+            <thead>
+              <tr><th>#</th><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><code>==</code></td><td>Igual a</td><td><code>5 == 5</code></td><td>Verdadero</td></tr>
+              <tr><td>2</td><td><code>!=</code></td><td>Diferente de</td><td><code>5 != 3</code></td><td>Verdadero</td></tr>
+              <tr><td>3</td><td><code>&gt;</code></td><td>Mayor que</td><td><code>8 &gt; 6</code></td><td>Verdadero</td></tr>
+              <tr><td>4</td><td><code>&lt;</code></td><td>Menor que</td><td><code>4 &lt; 9</code></td><td>Verdadero</td></tr>
+              <tr><td>5</td><td><code>&gt;=</code></td><td>Mayor o igual que</td><td><code>7 &gt;= 7</code></td><td>Verdadero</td></tr>
+              <tr><td>6</td><td><code>&lt;=</code></td><td>Menor o igual que</td><td><code>6 &lt;= 3</code></td><td>Falso</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="gs-dk-subsec">Operadores lógicos</h3>
+        <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px">Combinan o niegan expresiones booleanas; son clave en validaciones, reglas de negocio y autenticación.</p>
+        <div class="gs-dk-tbl-wrap">
+          <table class="gs-dk-tbl">
+            <thead>
+              <tr><th>#</th><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><code>AND</code></td><td>Verdadero si ambas condiciones son verdaderas</td><td><code>(5 &gt; 3) AND (8 &gt; 2)</code></td><td>Verdadero</td></tr>
+              <tr><td>2</td><td><code>OR</code></td><td>Verdadero si al menos una condición es verdadera</td><td><code>(5 &gt; 10) OR (4 &lt; 6)</code></td><td>Verdadero</td></tr>
+              <tr><td>3</td><td><code>NOT</code></td><td>Niega el valor lógico</td><td><code>NOT (5 &gt; 3)</code></td><td>Falso</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="gs-dk-subsec">Resumen de los 3 tipos de operadores</h3>
+    <div class="gs-dk-tbl-wrap">
+      <table class="gs-dk-tbl">
+        <thead>
+          <tr><th>#</th><th>Tipo</th><th>Función</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Aritméticos</strong></td><td>Realizan cálculos matemáticos (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>)</td></tr>
+          <tr><td>2</td><td><strong>Relacionales</strong></td><td>Comparan valores (<code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>)</td></tr>
+          <tr><td>3</td><td><strong>Lógicos</strong></td><td>Combinan o niegan condiciones (<code>AND</code>, <code>OR</code>, <code>NOT</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 05 PSEUDOCÓDIGO -->
+  <div class="gs-dk-sec" id="s10-pseudo">
+    <h2><span class="gs-dk-tag">05</span> Pseudocódigo</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>¿Qué es el pseudocódigo?</h3>
+        <p>Es una representación textual y estructurada de un algoritmo que permite planificar y comprender la lógica de una solución sin depender de la sintaxis estricta de un lenguaje de programación específico.</p>
+        <p>Emplea palabras clave estandarizadas para describir paso a paso la solución antes de pasar a la codificación:</p>
+        <div>
+          <span class="gs-dk-badge">INICIO</span>
+          <span class="gs-dk-badge">FIN</span>
+          <span class="gs-dk-badge">SI</span>
+          <span class="gs-dk-badge">MIENTRAS</span>
+          <span class="gs-dk-badge">REPETIR</span>
+          <span class="gs-dk-badge">MOSTRAR</span>
+        </div>
+      </div>
+
+      <div class="gs-dk-card">
+        <h3>Ejemplo: acceso con usuario y contraseña</h3>
+        <pre class="gs-dk-pre solo"><code><span class="tk-kw">INICIO</span>
+  Escribir <span class="tk-st">"Ingrese usuario:"</span>
+  Leer usuario
+  Escribir <span class="tk-st">"Ingrese contraseña:"</span>
+  Leer contraseña
+  <span class="tk-kw">SI</span> usuario = <span class="tk-st">"estudiante01"</span> <span class="tk-kw">Y</span> contraseña = <span class="tk-st">"1234"</span> <span class="tk-kw">ENTONCES</span>
+    Escribir <span class="tk-st">"Acceso concedido"</span>
+  <span class="tk-kw">SINO</span>
+    Escribir <span class="tk-st">"Acceso denegado"</span>
+  <span class="tk-kw">FIN SI</span>
+<span class="tk-kw">FIN</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 PARTE PRÁCTICA -->
+  <div class="gs-dk-sec" id="s10-practica">
+    <h2><span class="gs-dk-tag">06</span> Parte Práctica en Visual Studio Code (Ejercicios 1 al 6)</h2>
+    <p style="font-size:14px;color:#a5c0c4;margin:0 0 14px">Ejercicios desarrollados en Python durante la Sesión 10, conservando los códigos fuente y capturas de ejecución originales en su orden correspondiente.</p>
+
+    <!-- EJERCICIO 1 -->
+    <article class="gs-dk-ex" id="s10-e1">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">01</span> Ejercicio 1: Presentación del estudiante</h3>
+        <span class="gs-dk-file">ejercicio 1 presentación del estudiante.py</span>
+      </div>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px"><strong>Enunciado:</strong> Una institución académica necesita un pequeño programa que permita registrar los datos básicos de una estudiante de Ingeniería de Software y mostrar su información en pantalla.</p>
+      <div class="gs-dk-ex-meta">
+        <span class="gs-dk-badge">Declarar variables</span>
+        <span class="gs-dk-badge">Utilizar input()</span>
+        <span class="gs-dk-badge">Utilizar print()</span>
+        <span class="gs-dk-badge">Concatenar información</span>
+      </div>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0"><strong>Procedimiento:</strong> Se solicitan nombre, apellidos, edad (convertida a entero con <code>int()</code>), carrera y ciclo académico, y se presenta un reporte ordenado delimitado por líneas separadoras.</p>
+      <div class="gs-dk-ex-body">
+        <div class="gs-dk-code-wrap">
+          <div class="gs-dk-code-bar"><span>Python · Consola</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div>
+          <pre class="gs-dk-pre"><code><span class="tk-cm"># SOLICITAR EL NOMBRE DEL ESTUDIANTE</span>
+nombre = <span class="tk-bi">input</span>(<span class="tk-st">"Ingrese su nombre: "</span>)
+
+<span class="tk-cm"># SOLICITAR LOS APELLIDOS DEL ESTUDIANTE</span>
+apellidos = <span class="tk-bi">input</span>(<span class="tk-st">"Ingrese sus apellidos completos: "</span>)
+
+<span class="tk-cm"># SOLICITAR LA EDAD</span>
+edad = <span class="tk-bi">int</span>(<span class="tk-bi">input</span>(<span class="tk-st">"Ingrese su edad: "</span>))
+
+<span class="tk-cm"># SOLICITAR LA CARRERA</span>
+carrera = <span class="tk-bi">input</span>(<span class="tk-st">"Ingrese su carrera: "</span>)
+
+<span class="tk-cm"># SOLICITAR EL CICLO ACADÉMICO</span>
+ciclo = <span class="tk-bi">input</span>(<span class="tk-st">"Ingrese su ciclo académico: "</span>)
+
+<span class="tk-cm"># MOSTRAR UNA LÍNEA DE SEPARACIÓN</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"==============================================="</span>)
+
+<span class="tk-cm"># MOSTRAR EL TÍTULO DEL REPORTE</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"DATOS DEL ESTUDIANTE"</span>)
+
+<span class="tk-cm"># MOSTRAR EL NOMBRE Y LOS APELLIDOS COMPLETOS</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"Mis datos son:"</span>, nombre, apellidos)
+
+<span class="tk-cm"># MOSTRAR LA EDAD</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"La edad del estudiante es:"</span>, edad)
+
+<span class="tk-cm"># MOSTRAR LA CARRERA</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"La carrera del estudiante es:"</span>, carrera)
+
+<span class="tk-cm"># MOSTRAR EL CICLO</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"El ciclo del estudiante es:"</span>, ciclo)
+
+<span class="tk-cm"># MOSTRAR LA LÍNEA FINAL</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"==============================================="</span>)</code></pre>
+        </div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Consola</span></div>
+          <img src="../SEMANA10/CAPTURAS_RESULTADOS/EJERCICIO%201%20PRESENTACI%C3%93N%20DEL%20ESTUDIANTE%20-%20sesi%C3%B3n%2010.jpeg" alt="Ejecución del Ejercicio 1: Presentación del estudiante en consola" loading="lazy">
+          <figcaption>Salida en consola mostrando el registro e impresión de los datos personales y académicos del estudiante.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- EJERCICIO 2 -->
+    <article class="gs-dk-ex" id="s10-e2">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">02</span> Ejercicio 2: Calculadora básica</h3>
+        <span class="gs-dk-file">ejercicio 2 calculadora basica.py</span>
+      </div>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px"><strong>Enunciado:</strong> Un estudiante necesita una calculadora que le permita ingresar dos números y realizar las cuatro operaciones matemáticas básicas.</p>
+      <div class="gs-dk-ex-meta">
+        <span class="gs-dk-badge">Variables numéricas</span>
+        <span class="gs-dk-badge">Conversión con float()</span>
+        <span class="gs-dk-badge">Operadores aritméticos</span>
+        <span class="gs-dk-badge">Validación división entre cero</span>
+      </div>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0"><strong>Procedimiento:</strong> Se leen dos valores decimales con <code>float()</code>, se calculan suma, resta y multiplicación, y se usa una condición <code>if Numero2 != 0</code> para ejecutar la división de forma segura o mostrar un mensaje de advertencia.</p>
+      <div class="gs-dk-ex-body">
+        <div class="gs-dk-code-wrap">
+          <div class="gs-dk-code-bar"><span>Python · Consola</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div>
+          <pre class="gs-dk-pre"><code><span class="tk-cm"># SOLICITAR EL PRIMER NUMERO Y DE EHI EL SEGUNDO NUMERO AL USUARIO</span>
+Numero1 = <span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">"Ingrese primer numero: "</span>))
+Numero2 = <span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">"Ingrese segundo numero: "</span>))
+
+<span class="tk-cm"># REALIZAR LAS OPERACIONES BASICAS : + - * /</span>
+Suma=Numero1+Numero2
+Resta=Numero1-Numero2
+Multiplicacion=Numero1*Numero2
+<span class="tk-cm">#REALIZAR LA DIVISION</span>
+<span class="tk-cm">#LO PRIMERO ES VERIFICAR QUE EL SEGUNDO NUMERO NO SEA CERO</span>
+<span class="tk-kw">if</span> Numero2 != <span class="tk-nb">0</span>:
+    <span class="tk-cm">#REALIZAMOS LA DIVISION</span>
+    Division=Numero1/Numero2
+<span class="tk-cm">#MOSTRAMOS LOS RESULTADOS </span>
+<span class="tk-bi">print</span>(<span class="tk-st">"==============================================="</span>)
+<span class="tk-cm">#VISUALIZAMOS LOS RESULTADOS DE LAS OPERACIONES BASICAS </span>
+<span class="tk-bi">print</span>(<span class="tk-st">"La suma es:"</span>,Suma)
+<span class="tk-bi">print</span>(<span class="tk-st">"La resta es:"</span>,Resta)
+<span class="tk-bi">print</span>(<span class="tk-st">"La multiplicacion es:"</span>,Multiplicacion)
+<span class="tk-cm">#VERIFICAMOS SI SE PUEDE DIVIDIR</span>
+<span class="tk-kw">if</span> Numero2 != <span class="tk-nb">0</span>:
+    <span class="tk-cm">#MOSTRAMOS RESULADO DE DIVISION</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">"La division es:"</span>,Division)
+<span class="tk-cm">#EN CASO QUE EL SEGUDNO NUMERO ES CERO</span>
+<span class="tk-kw">else</span>:
+    <span class="tk-cm">#MOSTRAMOS UN MENJASE DE ADVERTENCIA </span>
+    <span class="tk-bi">print</span>(<span class="tk-st">"No se puede dividir entre cero"</span>)
+<span class="tk-cm">#FINALIZAMOS EL PROGRAMA </span>
+<span class="tk-bi">print</span>(<span class="tk-st">"==============================================="</span>)</code></pre>
+        </div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Consola</span></div>
+          <img src="../SEMANA10/CAPTURAS_RESULTADOS/EJERCICIO%202%20CALCULADORA%20B%C3%81SICA%20-%20sesi%C3%B3n%2010.jpeg" alt="Ejecución del Ejercicio 2: Calculadora básica con los números 10 y 2" loading="lazy">
+          <figcaption>Prueba en consola con los valores 10 y 2, obteniendo suma (12.0), resta (8.0), multiplicación (20.0) y división (5.0).</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- EJERCICIO 3 -->
+    <article class="gs-dk-ex" id="s10-e3">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">03</span> Ejercicio 3: Sistema de calificaciones</h3>
+        <span class="gs-dk-file">ejercicio 3 sistema de calificaciones.py</span>
+      </div>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px"><strong>Enunciado:</strong> Un docente necesita un programa que permita ingresar tres calificaciones de un estudiante, calcular su promedio e indicar si aprobó o desaprobó (escala de 0 a 20; nota mínima aprobatoria: 11).</p>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0"><strong>Procedimiento:</strong> Se ingresan tres notas decimales, se obtiene el promedio aritmético redondeado a 2 decimales con <code>round(Promedio, 2)</code> y se evalúa con el operador relacional <code>&gt;= 11</code> para mostrar <code>APROBADO</code> o <code>DESAPROBADO</code>.</p>
+      <div class="gs-dk-ex-body">
+        <div class="gs-dk-code-wrap">
+          <div class="gs-dk-code-bar"><span>Python · Consola</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div>
+          <pre class="gs-dk-pre"><code><span class="tk-cm"># SOLICITAMOS LA PRIMERA , SEGUNDA Y TERCENA NOTA</span>
+Nota1 = <span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">"Ingrese primera nota: "</span>))
+Nota2 = <span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">"Ingrese segunda nota: "</span>))
+Nota3 = <span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">"Ingrese tercera nota: "</span>))
+<span class="tk-cm">#CALCULAR EL PROMEDIO DE LAS 3 NOTAS </span>
+Promedio=(Nota1+Nota2+Nota3)/<span class="tk-nb">3</span>     <span class="tk-cm">#PUEDE SER UN NUMERO LARGO</span>
+<span class="tk-cm">#MOSTRAMOS EL PROMEDIO OBTENIDO</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"El promedio es:"</span>,<span class="tk-bi">round</span>(Promedio,<span class="tk-nb">2</span>))
+<span class="tk-cm">#VERIFICAMOS EL PROMEDIO SEA APROBATORIO</span>
+<span class="tk-kw">if</span> Promedio &gt;= <span class="tk-nb">11</span>:
+    <span class="tk-cm">#MOSTRAR MENSAJE DE APROBADO</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">"ESTADO:APROBADO"</span>)
+<span class="tk-cm">#SI EL PROMEDIO ES MENOR QUE 11</span>
+<span class="tk-kw">else</span>:
+    <span class="tk-cm">#MOSTRAR MENSAJE DE DESAPROBADO</span>
+    <span class="tk-bi">print</span>(<span class="tk-st">"ESTADO:DESAPROBADO"</span>)
+<span class="tk-cm">#FINALIZAMOS EL MENSAJE </span></code></pre>
+        </div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Consola</span></div>
+          <img src="../SEMANA10/CAPTURAS_RESULTADOS/EJERCICIO%203%20SISTEMA%20DE%20CALIFICACIONES%20-%20sesi%C3%B3n%2010.jpeg" alt="Ejecución del Ejercicio 3: Sistema de calificaciones con notas 12, 10 y 14" loading="lazy">
+          <figcaption>Ejecución con notas 12, 10 y 14: promedio 12.0 y resultado <code>ESTADO:APROBADO</code> (con notas 8, 9 y 10 resultaría 9.0, <code>DESAPROBADO</code>).</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- EJERCICIO 4 -->
+    <article class="gs-dk-ex" id="s10-e4">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">04</span> Ejercicio 4: Sistema de ventas</h3>
+        <span class="gs-dk-file">ejercicio 4 sistema de ventas.py</span>
+      </div>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px"><strong>Enunciado:</strong> Una pequeña tienda necesita calcular el importe de una compra. El usuario ingresará el nombre del producto, el precio unitario y la cantidad de unidades.</p>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0"><strong>Procedimiento:</strong> Se capturan el nombre (<code>str</code>), precio (<code>float</code>) y cantidad (<code>int</code>), se calcula el subtotal, el IGV del 18% (<code>subtotal * 0.18</code>) y el total final, mostrando el detalle redondeado a dos decimales.</p>
+      <div class="gs-dk-ex-body">
+        <div class="gs-dk-code-wrap">
+          <div class="gs-dk-code-bar"><span>Python · Consola</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div>
+          <pre class="gs-dk-pre"><code><span class="tk-cm">#==================================================</span>
+<span class="tk-cm">#ejercicio 4: sistema de ventas</span>
+<span class="tk-cm">#==================================================</span>
+<span class="tk-cm">#solicitamos el nombre del producto</span>
+producto=<span class="tk-bi">input</span>(<span class="tk-st">"ingrese el producto de tu elección: "</span>)
+<span class="tk-cm">#solicitamos el precio unitario</span>
+precio=<span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-st">"ingrese el precio: "</span>))
+<span class="tk-cm">#solicitamos la cantidad de unidades</span>
+cantidad=<span class="tk-bi">int</span>(<span class="tk-bi">input</span>(<span class="tk-st">"ingrese la cantidad: "</span>))
+<span class="tk-cm">#calculamos el subtotal de la compra</span>
+subtotal=precio*cantidad
+<span class="tk-cm">#calculamos el IGV de 18%</span>
+igv=subtotal*<span class="tk-nb">0.18</span>
+<span class="tk-cm">#CALCULAMOS EL TOTAL DE LA COMPRA</span>
+total=subtotal+igv
+<span class="tk-cm">#mostramos los datos de la compra</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"=================================================="</span>)
+<span class="tk-cm">#mostramos el nombre del producto</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"producto: "</span>, producto)
+<span class="tk-cm">#mostramos el precio del producto</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"precio: S/"</span>, precio)
+<span class="tk-cm">#mostramos la cantidad</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"cantidad: "</span>,cantidad)
+<span class="tk-cm">#mostramos el subtotal </span>
+<span class="tk-bi">print</span>(<span class="tk-st">"subtotal: "</span>,<span class="tk-bi">round</span>(subtotal,<span class="tk-nb">2</span>))
+<span class="tk-cm">#mostramos el igv</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"IGV: "</span>,<span class="tk-bi">round</span>(igv,<span class="tk-nb">2</span>))
+<span class="tk-cm">#mostramos el total</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"el total es: "</span>,<span class="tk-bi">round</span>(total,<span class="tk-nb">2</span>))
+<span class="tk-cm">#mostramos una linea final</span>
+<span class="tk-bi">print</span>(<span class="tk-st">"=================================================="</span>)</code></pre>
+        </div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Consola</span></div>
+          <img src="../SEMANA10/CAPTURAS_RESULTADOS/EJERCICIO%204%20%20SISTEMA%20DE%20VENTAS%20-%20sesi%C3%B3n%2010.jpeg" alt="Ejecución del Ejercicio 4: Sistema de ventas con producto miel, precio 50 y cantidad 3" loading="lazy">
+          <figcaption>Ejecución con el producto <em>miel</em>, precio S/ 50.0 y cantidad 3: subtotal S/ 150.0, IGV (18%) S/ 27.0 y total S/ 177.0.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- EJERCICIO 5 -->
+    <article class="gs-dk-ex" id="s10-e5">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">05</span> Ejercicio 5: Creamos la ventana Tkinter</h3>
+        <span class="gs-dk-file">ejercicio 5 creamos ventana tkinter.py</span>
+      </div>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px"><strong>Enunciado:</strong> Una institución educativa necesita una ventana de bienvenida para sus estudiantes de Ingeniería de Software que muestre una ventana principal, un título, un mensaje de bienvenida y un botón para cerrar la aplicación.</p>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0"><strong>Procedimiento:</strong> Se importa <code>tkinter as tk</code>, se instancia la ventana principal con tamaño <code>400x250</code> y fondo <code>lightblue</code>, se empaquetan dos etiquetas <code>tk.Label</code> y un botón <code>tk.Button</code> vinculado a la función <code>salir()</code> que invoca <code>destroy()</code>.</p>
+      <div class="gs-dk-ex-body">
+        <div class="gs-dk-code-wrap">
+          <div class="gs-dk-code-bar"><span>Python · Tkinter</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div>
+          <pre class="gs-dk-pre"><code><span class="tk-cm">#IMPORTAMOS LA BIBLIOTECA TKINTER</span>
+<span class="tk-kw">import</span> tkinter <span class="tk-kw">as</span> tk
+<span class="tk-cm">#CREAMOS LA VENTANA PRINCIPAL</span>
+reno=tk.Tk()
+<span class="tk-cm">#ESTABLECEMOS EL TITULO DE LA VENTANA</span>
+reno.title(<span class="tk-st">"MI PRIMERA APLICACION"</span>)
+<span class="tk-cm">#ESTABLECEMOS EL ANCHO Y LARGO DE LA VENTANA</span>
+reno.geometry(<span class="tk-st">"400x250"</span>)
+<span class="tk-cm">#ESTAVKECEMOS EL COLOR DE FONDO </span>
+reno.config(bg=<span class="tk-st">"lightblue"</span>)
+<span class="tk-cm">#CREAMOS UNA ETIQUETA CON UN MENSAJE </span>
+titulo=tk.Label(reno ,
+                text=<span class="tk-st">"BIENVENIDO RODOLFO"</span>,
+                font=(<span class="tk-st">"Arial"</span>,<span class="tk-nb">16</span>,<span class="tk-st">"bold"</span>),
+                bg=<span class="tk-st">"lightblue"</span>, <span class="tk-cm">#FONDO DE COLOR</span>
+                fg=<span class="tk-st">"darkblue"</span>)  <span class="tk-cm">#COLOR DE TEXTO</span>
+
+<span class="tk-cm">#UBICAMOS LA ETIQUETA EN LA VENTANA</span>
+titulo.pack(pady=<span class="tk-nb">30</span>)
+<span class="tk-cm">#CREAMOS LA SEGUNDA ETIQUETA</span>
+mensaje=tk.Label(reno,
+                 text=<span class="tk-st">"Ingenieria de Software - Primer ciclo"</span>,
+                 font=(<span class="tk-st">"Arial Narrow"</span>,<span class="tk-nb">11</span>),
+                 bg=<span class="tk-st">"lightblue"</span>)
+<span class="tk-cm">#UBICAMOS LA SEGUNDA ETIQUETA</span>
+mensaje.pack(pady=<span class="tk-nb">10</span>)
+<span class="tk-cm">#CREAMOS UNA FUNCION PARA CERRAR LA VENTANA</span>
+<span class="tk-kw">def</span> <span class="tk-fn">salir</span>():
+    <span class="tk-cm">#CERRAMOS LA APLICACION</span>
+    reno.destroy()
+<span class="tk-cm">#CREAMOS UN BOTON PARA SALIR </span>
+boton=tk.Button(reno,
+                text=<span class="tk-st">"Salir"</span>,
+                command=salir,bg=<span class="tk-st">"red"</span>,
+                fg=<span class="tk-st">"white"</span>,
+                font=(<span class="tk-st">"Tahoma"</span>,<span class="tk-nb">11</span>))
+<span class="tk-cm">#UBICAR EN LA VENTANA -&gt; RENO</span>
+boton.pack(pady=<span class="tk-nb">20</span>)
+<span class="tk-cm">#INICIAMOS Y MANTENEMOS LA VENTANA ACTIVA </span>
+reno.mainloop()</code></pre>
+        </div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Tkinter</span></div>
+          <img src="../SEMANA10/CAPTURAS_RESULTADOS/EJERCICIO%205%20CREAMOS%20LA%20VENTANA%20TKINTER%20-%20sesion%2010.png" alt="Ventana Tkinter de bienvenida con botón Salir" loading="lazy">
+          <figcaption>Ventana gráfica de bienvenida con el título, el subtítulo de la carrera y el botón rojo «Salir».</figcaption>
+        </figure>
+      </div>
+      <div class="gs-dk-nota gs-dk-nota-warn">
+        <strong>Observación de fidelidad:</strong> En el archivo fuente original el texto de la etiqueta dice <code>"BIENVENIDO RODOLFO"</code>, mientras que la captura original muestra el saludo genérico <code>"BIENVENIDO/A"</code>. Se conservan ambos materiales intactos tal como fueron entregados.
+      </div>
+    </article>
+
+    <!-- EJERCICIO 6 -->
+    <article class="gs-dk-ex" id="s10-e6">
+      <div class="gs-dk-card-top">
+        <h3><span class="gs-dk-num">06</span> Ejercicio 6: Sistema de Login</h3>
+        <span class="gs-dk-file">ejercicio 6  sistema de Login.txt</span>
+      </div>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0 0 8px"><strong>Enunciado:</strong> Una empresa de desarrollo de software necesita una pantalla de inicio de sesión para que sus trabajadores puedan ingresar al sistema solicitando usuario y contraseña (credenciales de prueba: usuario <code>admin</code>, contraseña <code>12345</code>).</p>
+      <p style="font-size:13.5px;color:#a5c0c4;margin:0"><strong>Procedimiento:</strong> Se construye una interfaz Tkinter con dos campos <code>tk.Entry</code> (enmascarando la contraseña con <code>show="*"</code>) y la función <code>validar_acceso()</code> que obtiene los valores con <code>.get()</code> y aplica los operadores relacional (<code>==</code>) y lógico (<code>and</code>) para responder con <code>messagebox.showinfo</code> o <code>messagebox.showerror</code>.</p>
+      <div class="gs-dk-ex-body">
+        <div class="gs-dk-code-wrap">
+          <div class="gs-dk-code-bar"><span>Python · Tkinter</span><button type="button" class="gs-dk-copy" data-copy>Copiar</button></div>
+          <pre class="gs-dk-pre"><code><span class="tk-cm">#IMPORTAMOS EL TKINTER</span>
+<span class="tk-kw">import</span> tkinter <span class="tk-kw">as</span> tk
+<span class="tk-cm">#IMPORTAMOS MESSAGEBOX PARA MOSTRAR MENSAJES</span>
+<span class="tk-kw">from</span> tkinter <span class="tk-kw">import</span> messagebox
+<span class="tk-cm">#CREAMOS LA VENTANA PRINCIPAL</span>
+LOQUESOY=tk.Tk()
+<span class="tk-cm">#ESTABLECER EL TITULO </span>
+LOQUESOY.title(<span class="tk-st">"Sistema de Login"</span>)
+<span class="tk-cm">#establecemos las dimensiones </span>
+LOQUESOY.geometry(<span class="tk-st">"400x300"</span>)
+<span class="tk-cm">#ESTABLECEMOS EL COLOR DE FONDO</span>
+LOQUESOY.configure(bg=<span class="tk-st">"lightgray"</span>)
+<span class="tk-cm">#CREAMOS UNA ETIQUETA PARA EL TITULO</span>
+titulo=tk.Label(
+    LOQUESOY,
+    text=<span class="tk-st">"INICIO DE SESION"</span>,
+    font=(<span class="tk-st">"Comic Sans MS"</span>,<span class="tk-nb">18</span>,<span class="tk-st">"bold"</span>),
+    bg=<span class="tk-st">"lightgray"</span>
+    )
+<span class="tk-cm">#UBICAMOS EL TITULO</span>
+titulo.pack(pady=<span class="tk-nb">20</span>) 
+
+<span class="tk-cm">#CREAMOS LA SEGUNDA ETIQUETA PARA EL USUARIO</span>
+etiqueta_usuario=tk.Label(
+    LOQUESOY,
+    text=<span class="tk-st">"Ingrese Usuario:"</span>,
+    bg=<span class="tk-st">"lightgray"</span>
+    )
+<span class="tk-cm">#UBICAMOS LA ETIQUETA DEL USUARIO </span>
+etiqueta_usuario.pack()
+<span class="tk-cm">#CREAMOS EL CAMPO DE ENTRADA DEL USUARIO </span>
+entrada_usuario=tk.Entry(
+    LOQUESOY,
+    width=<span class="tk-nb">30</span>
+    )
+<span class="tk-cm">#UBICAMOS EL CAMPO DE USUARIO </span>
+entrada_usuario.pack(pady=<span class="tk-nb">5</span>)
+<span class="tk-cm">#CREAMOS LA TERCERA ETIQUETA DE LA CONTRASEÑA</span>
+etiqueta_clave=tk.Label(
+    LOQUESOY,
+    text=<span class="tk-st">"Ingrese Contraseña:"</span>,
+    bg=<span class="tk-st">"lightgray"</span>
+    )
+<span class="tk-cm">#UBICAMOS LA ETIQUETA DE LA CONTRASEÑA</span>
+etiqueta_clave.pack()
+<span class="tk-cm">#CREAMOS EL CAMPO DE ENTRADA DE LA CONTRASEÑA</span>
+entrada_clave=tk.Entry(
+    LOQUESOY,
+    width=<span class="tk-nb">30</span>,
+    show=<span class="tk-st">"*"</span>
+    )
+<span class="tk-cm">#UBICAMOS EL CAMPO DE CONTRASEÑA</span>
+entrada_clave.pack(pady=<span class="tk-nb">5</span>)
+
+<span class="tk-cm">#CREAMOS LA FUNCION PARA VALIDAD ACCESO</span>
+<span class="tk-kw">def</span> <span class="tk-fn">validar_acceso</span>():
+    <span class="tk-cm">#OBTENER EL USUARIO INGRESADO</span>
+    usuario=entrada_usuario.get()
+    <span class="tk-cm">#OBTENER LA CONTRASEÑA INGRESADA</span>
+    clave=entrada_clave.get()    <span class="tk-cm">#get() CAPTURA O ATRAPA DATO</span>
+
+    <span class="tk-cm">#COMPARAMOS LOS DATOS INGRESADOS</span>
+    <span class="tk-kw">if</span> usuario==<span class="tk-st">"admin"</span> <span class="tk-kw">and</span> clave==<span class="tk-st">"12345"</span>:
+        <span class="tk-cm">#MOSTRAMOS UN MENSAJE DE ACCESO CORRECTO</span>
+        messagebox.showinfo(<span class="tk-st">"Acceso Permitido"</span>,<span class="tk-st">"Bienvenido al sistema"</span>)
+    <span class="tk-kw">else</span>:
+        <span class="tk-cm">#SI LOS DATOS FUERAN INCORRECTOS</span>
+        messagebox.showerror(<span class="tk-st">"Error"</span>,<span class="tk-st">"Usuario o contraseña incorrectos"</span>)
+
+<span class="tk-cm">#CREAMOS EL BOTON PARA INGRESAR </span>
+boton_ingresar=tk.Button(
+    LOQUESOY,
+    text=<span class="tk-st">"Ingresar"</span>,
+    command=validar_acceso,
+    bg=<span class="tk-st">"blue"</span>,
+    fg=<span class="tk-st">"white"</span>
+    )
+<span class="tk-cm">#UBICAMOS EL BOTON EN LA VENTANA</span>
+boton_ingresar.pack(pady=<span class="tk-nb">20</span>)
+<span class="tk-cm">#HACEMOS QUE LA VENTANA SE MANTENGA ACTIVA</span>
+LOQUESOY.mainloop()</code></pre>
+        </div>
+        <figure class="gs-dk-fig">
+          <div class="gs-dk-fig-head"><span>Captura de resultado</span><span>Tkinter</span></div>
+          <img src="../SEMANA10/CAPTURAS_RESULTADOS/EJERCICIO%206%20SISTEMA%20DE%20LOGIN%20-%20sesion%2010.png" alt="Ventana Tkinter del Sistema de Login con usuario admin y contraseña oculta" loading="lazy">
+          <figcaption>Ventana de inicio de sesión con el usuario <code>admin</code> y la contraseña enmascarada con asteriscos; al presionar «Ingresar» valida las credenciales con <code>and</code> y muestra el cuadro de acceso permitido.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </div>
+
+  <!-- 07 CONCLUSIÓN -->
+  <div class="gs-dk-sec" id="s10-cierre" style="border-bottom:none">
+    <h2><span class="gs-dk-tag">07</span> Conclusión</h2>
+    <div class="gs-dk-grid">
+      <div class="gs-dk-card">
+        <h3>Conocimientos y logros alcanzados</h3>
+        <p>Durante la Sesión 10 se consolidaron los pilares de la programación estructurada: declaración y tipado de variables, uso de constantes, aplicación de operadores aritméticos, relacionales y lógicos, y diseño previo en pseudocódigo.</p>
+        <p>Mediante los seis ejercicios en Python se transitó desde programas secuenciales de consola hasta validaciones condicionales y aplicaciones gráficas con Tkinter, evidenciando cómo la lógica del pseudocódigo (como el control de acceso) se traduce directamente a código funcional.</p>
+      </div>
+      <div class="gs-dk-card">
+        <h3>Relación con la Ingeniería de Software</h3>
+        <p>Aplicar buenas prácticas desde los fundamentos —nombres descriptivos, constantes centralizadas, validación de entradas como la división entre cero y verificación de credenciales— constituye la base de la calidad, mantenibilidad y seguridad del software en proyectos de mayor escala.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-dk-foot">
+    <span>Introducción a la Ingeniería de Software · Sesión 10: Elementos Básicos de la Programación</span>
+    <span>Universidad Autónoma del Perú</span>
+  </div>
+</div>
+
+<!-- LIGHTBOX PARA CAPTURAS -->
+<div class="gs-dk-lb" id="s10-lb" role="dialog" aria-modal="true" aria-label="Vista ampliada de captura">
+  <button type="button" class="gs-dk-lb-close" id="s10-lb-close">Cerrar ✕</button>
+  <img id="s10-lb-img" src="" alt="">
+  <div class="gs-dk-lb-cap" id="s10-lb-cap"></div>
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=btn.closest('.gs-dk-code-wrap').querySelector('pre');
+      if(!pre)return;
+      var txt=pre.textContent;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){
+          var orig=btn.textContent;btn.textContent='Copiado ✓';
+          setTimeout(function(){btn.textContent=orig},1600);
+        });
+      }
+    });
+  });
+  var lb=document.getElementById('s10-lb');
+  var lbImg=document.getElementById('s10-lb-img');
+  var lbCap=document.getElementById('s10-lb-cap');
+  var lbClose=document.getElementById('s10-lb-close');
+  if(!lb)return;
+  document.querySelectorAll('.gs-dk-fig img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;lbImg.alt=img.alt;
+      var fc=img.closest('figure').querySelector('figcaption');
+      lbCap.textContent=fc?fc.textContent:img.alt;
+      lb.classList.add('open');
+    });
+  });
+  function closeLb(){lb.classList.remove('open');lbImg.src='';}
+  lbClose.addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+})();
+</script>
+<!-- FIN DEL CODIGO -->

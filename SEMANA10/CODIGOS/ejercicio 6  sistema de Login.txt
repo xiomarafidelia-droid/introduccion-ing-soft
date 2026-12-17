@@ -1,0 +1,81 @@
+#IMPORTAMOS EL TKINTER
+import tkinter as tk
+#IMPORTAMOS MESSAGEBOX PARA MOSTRAR MENSAJES
+from tkinter import messagebox
+#CREAMOS LA VENTANA PRINCIPAL
+LOQUESOY=tk.Tk()
+#ESTABLECER EL TITULO 
+LOQUESOY.title("Sistema de Login")
+#establecemos las dimensiones 
+LOQUESOY.geometry("400x300")
+#ESTABLECEMOS EL COLOR DE FONDO
+LOQUESOY.configure(bg="lightgray")
+#CREAMOS UNA ETIQUETA PARA EL TITULO
+titulo=tk.Label(
+    LOQUESOY,
+    text="INICIO DE SESION",
+    font=("Comic Sans MS",18,"bold"),
+    bg="lightgray"
+    )
+#UBICAMOS EL TITULO
+titulo.pack(pady=20) 
+
+#CREAMOS LA SEGUNDA ETIQUETA PARA EL USUARIO
+etiqueta_usuario=tk.Label(
+    LOQUESOY,
+    text="Ingrese Usuario:",
+    bg="lightgray"
+    )
+#UBICAMOS LA ETIQUETA DEL USUARIO 
+etiqueta_usuario.pack()
+#CREAMOS EL CAMPO DE ENTRADA DEL USUARIO 
+entrada_usuario=tk.Entry(
+    LOQUESOY,
+    width=30
+    )
+#UBICAMOS EL CAMPO DE USUARIO 
+entrada_usuario.pack(pady=5)
+#CREAMOS LA TERCERA ETIQUETA DE LA CONTRASEÑA
+etiqueta_clave=tk.Label(
+    LOQUESOY,
+    text="Ingrese Contraseña:",
+    bg="lightgray"
+    )
+#UBICAMOS LA ETIQUETA DE LA CONTRASEÑA
+etiqueta_clave.pack()
+#CREAMOS EL CAMPO DE ENTRADA DE LA CONTRASEÑA
+entrada_clave=tk.Entry(
+    LOQUESOY,
+    width=30,
+    show="*"
+    )
+#UBICAMOS EL CAMPO DE CONTRASEÑA
+entrada_clave.pack(pady=5)
+
+#CREAMOS LA FUNCION PARA VALIDAD ACCESO
+def validar_acceso():
+    #OBTENER EL USUARIO INGRESADO
+    usuario=entrada_usuario.get()
+    #OBTENER LA CONTRASEÑA INGRESADA
+    clave=entrada_clave.get()    #get() CAPTURA O ATRAPA DATO
+
+    #COMPARAMOS LOS DATOS INGRESADOS
+    if usuario=="admin" and clave=="12345":
+        #MOSTRAMOS UN MENSAJE DE ACCESO CORRECTO
+        messagebox.showinfo("Acceso Permitido","Bienvenido al sistema")
+    else:
+        #SI LOS DATOS FUERAN INCORRECTOS
+        messagebox.showerror("Error","Usuario o contraseña incorrectos")
+
+#CREAMOS EL BOTON PARA INGRESAR 
+boton_ingresar=tk.Button(
+    LOQUESOY,
+    text="Ingresar",
+    command=validar_acceso,
+    bg="blue",
+    fg="white"
+    )
+#UBICAMOS EL BOTON EN LA VENTANA
+boton_ingresar.pack(pady=20)
+#HACEMOS QUE LA VENTANA SE MANTENGA ACTIVA
+LOQUESOY.mainloop()
